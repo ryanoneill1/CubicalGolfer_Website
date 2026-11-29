@@ -13,6 +13,19 @@
 //
 // After an application is approved, paste the real ID into `trackingParam` for
 // that program (and confirm commissionPct / cookieDays). See docs/affiliate-programs.md.
+//
+// RATES ARE NOT ALL EQUALLY TRUE (Sprint 290). Every program now carries
+// `rateConfidence`, `rateSource` and `caveats`. Read them before quoting any
+// revenue figure. As at 28 November 2026 only three of eight rates are
+// merchant-published (amazon, carlsplace, shopindoorgolf); Golf Galaxy — 88
+// products, a quarter of the catalogue — rests on a sub-network listing whose
+// peers disagree with it by 5x.
+//
+// And the `caveats` matter MORE than the headline rate. Carl's Place and Shop
+// Indoor Golf both pay on new or first-time customers only, which cuts realised
+// revenue by more than any rate difference between programs. Neither restriction
+// was recorded anywhere before this sprint, and both were missing from the
+// revenue model this file was used to build.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type ProgramKey =
@@ -34,6 +47,26 @@ export interface AffiliateProgram {
   trackingParam: string; // Affiliate ID appended by buildUrl(). '' = not yet approved (guard blocks use)
   signupUrl: string;     // Where to apply for / manage the program
   network: string;       // Affiliate network the program runs on
+
+  /* ── How much do we actually trust the two numbers above? ──────────────────
+   * Added Sprint 290. Before this, all eight programs stated a rate and a
+   * cookie window with identical authority, and four of them were wrong or
+   * unknowable. A revenue estimate built on "Golf Galaxy pays 8%" reads exactly
+   * like one built on "Amazon pays 3%", but only the second is a published fact
+   * — so the confidence has to live next to the figure, not in a research note
+   * that gets quoted from memory until it drifts.
+   *
+   *   'published'   — stated by the merchant or network itself. Trust it.
+   *   'unconfirmed' — a sub-network or directory listing only, or sources
+   *                   disagree. Usable for ranking work, never for a revenue
+   *                   claim without the caveat attached.
+   *   'unknown'     — no figure found. The number present is a placeholder.
+   */
+  rateConfidence?: 'published' | 'unconfirmed' | 'unknown';
+  rateSource?: string;   // Where the figure came from, so nobody re-researches it
+  caveats?: string[];    // Terms that change REALISED revenue — new-customer-only
+                         // rules, SKU whitelists, excluded categories. These move
+                         // the effective rate far more than the headline does.
 }
 
 export const PROGRAMS: Record<ProgramKey, AffiliateProgram> = {
@@ -59,6 +92,12 @@ export const PROGRAMS: Record<ProgramKey, AffiliateProgram> = {
     name: 'Amazon',
     commissionPct: 3,
     cookieDays: 1, // 24-hour cookie
+    rateConfidence: 'published',
+    rateSource: "Amazon's own Standard Commission Income Statement, read 28 Nov 2026: Sports & Outdoors = 3.00%",
+    caveats: [
+      '"All Other Categories" pays 4%. Launch-monitor electronics MAY be classified there rather than under Sports — a free 33% uplift on our highest-value Amazon items if so. Visible in the Associates earnings report by category; Ryan can check, Claude cannot.',
+      'The 24-hour window is the shortest in our stack and it lands hardest on exactly the products worth most: a $2,000 simulator is researched over weeks, not in an afternoon.',
+    ],
     baseUrl: 'https://www.amazon.com',
     trackingParam: 'cubicalgolfer-20', // Amazon Associates tag (live)
     signupUrl: 'https://affiliate-program.amazon.com/',
@@ -66,8 +105,20 @@ export const PROGRAMS: Record<ProgramKey, AffiliateProgram> = {
   },
   golfgalaxy: {
     name: 'Golf Galaxy',
+    // 8% / 14d is a FlexOffers SUB-NETWORK listing, not CJ's terms. Published
+    // figures across sources span 1.6%-8% and 3-14 days and contradict one
+    // another; golfgalaxy.com/s/affiliate-program 404s and the Dick's page
+    // renders nothing without JavaScript. 88 products route here, so this is the
+    // single biggest unknown in our economics. Answerable only by reading the CJ
+    // publisher terms, which needs Ryan's login.
     commissionPct: 8,
     cookieDays: 14,
+    rateConfidence: 'unconfirmed',
+    rateSource: 'FlexOffers listing for advertiser 194380 (sub-network, updated 4 Dec 2025). No primary source exists publicly.',
+    caveats: [
+      'Sources disagree by 5x on the rate (1.6%-8%) and 4.6x on the window (3-14 days). Do not quote a Golf Galaxy revenue figure without saying which end of the range it assumes.',
+      'Only documented exclusion is item quantity > 15. Whether clearance stock is commissionable is NOT published, and a meaningful share of our Golf Galaxy links are clearance-priced.',
+    ],
     baseUrl: 'https://www.golfgalaxy.com',
     trackingParam: '101736949', // CJ publisher/PID (live — already used by 21 entries)
     signupUrl: 'https://www.cj.com/',
@@ -75,17 +126,37 @@ export const PROGRAMS: Record<ProgramKey, AffiliateProgram> = {
   },
   playbetter: {
     name: 'PlayBetter',
-    commissionPct: 5, // TODO verify current rate with PlayBetter
-    cookieDays: 30, // TODO verify window
+    // 5% CONFIRMED from playbetter.com/pages/partners: "Entry-level partners
+    // start at 5% commission on most items and, based on quality of work, allow
+    // for commission upgrades up to 10%." Treat 5% as the rate and anything
+    // above it as upside to be earned, not assumed.
+    commissionPct: 5,
+    // NOT PUBLISHED ANYWHERE. The 30 below is a placeholder kept so arithmetic
+    // elsewhere does not divide by zero — it is NOT a researched figure, which
+    // is why rateConfidence is 'unconfirmed' rather than 'published' despite the
+    // rate itself being solid.
+    cookieDays: 30,
     baseUrl: 'https://www.playbetter.com',
     trackingParam: '2301:1333883', // live ghref value used in existing links
-    signupUrl: 'https://www.playbetter.com/pages/affiliate-program',
-    network: 'PlayBetter (direct / Impact)',
+    signupUrl: 'https://playbetter.com/pages/partners',
+    network: 'GrowthHero (Shopify affiliate app) — NOT CJ or Impact',
+    rateConfidence: 'unconfirmed', // rate is published; the cookie window is not
+    rateSource: 'playbetter.com/pages/partners, read 28 Nov 2026. Rate published; cookie window absent from the page and from every third-party source checked.',
+    caveats: [
+      'Their page says "some items, due to low margins, have reduced commissions for all partners" without naming them. On a launch-monitor-heavy site that almost certainly means the products we earn most from. 5% is an optimistic ceiling for simulator SKUs, not a floor.',
+      'Commission is only valid 60 days after purchase (their return window).',
+      'Network is GrowthHero, not CJ — this was recorded wrongly before Sprint 290, which matters for anyone trying to find the dashboard.',
+    ],
   },
   bushnell: {
     name: 'Bushnell',
-    commissionPct: 5, // TODO verify current rate with Bushnell/Impact
-    cookieDays: 30, // TODO verify window
+    // bushnellgolf.com/pages/affiliate-program confirms Impact as the network
+    // but publishes NO rate. The 5% is a FlexOffers sub-network listing, which
+    // also gives a 10-day cookie where this file says 30. Do not reuse the 6% /
+    // 30-day figure that some directories cite — that is the separate Bushnell
+    // HUNTING/OPTICS program, not Bushnell Golf.
+    commissionPct: 5,
+    cookieDays: 30,
     baseUrl: 'https://www.bushnellgolf.com',
     // Bushnell runs on Impact with PRE-GENERATED bushnell.pxf.io shortlinks that
     // are stored per-product in each entry's `url`. There is no appendable param,
@@ -94,31 +165,60 @@ export const PROGRAMS: Record<ProgramKey, AffiliateProgram> = {
     trackingParam: 'bushnell.pxf.io',
     signupUrl: 'https://bushnellgolf.com/pages/affiliate-program',
     network: 'Impact',
+    rateConfidence: 'unconfirmed',
+    rateSource: 'FlexOffers listing for advertiser 217570 (sub-network, updated 24 Feb 2025). Bushnell Golf publishes no rate; the Impact campaign page is robots-blocked.',
+    caveats: [
+      'The sub-network listing says 5% "when sales are on SKU golf list" — implying a commissionable-SKU whitelist whose contents are not published. The Launch Pro may or may not be on it.',
+      'Cookie window conflicts: 10 days per the sub-network listing, 30 claimed elsewhere. The 30 here is the more generous assumption and may be wrong.',
+    ],
   },
 
   // ── PENDING — paste trackingParam after approval; guard blocks use until then ─
   carlsplace: {
     name: "Carl's Place",
-    commissionPct: 15, // up to 15%
-    cookieDays: 30,
+    // "up to 15%" is a CEILING, published in their page title and meta; the
+    // actual rate is disclosed only after approval. On our economics this is
+    // still the most valuable program in the stack — $1,000/month is 2-4
+    // enclosure sales — so its terms deserve the most care.
+    commissionPct: 15,
+    cookieDays: 45, // CORRECTED Sprint 290: 30 -> 45. Stated twice on their page.
     baseUrl: 'https://www.carlofet.com', // Carl's Place storefront (impact screens, enclosures, DIY sim kits)
     trackingParam: '', // TODO: paste AvantLink affiliate ID here after approval (AvantLink merchant #29797)
     signupUrl: 'https://classic.avantlink.com/apply.php?merchant_id=29797',
     network: 'AvantLink (merchant 29797)',
+    rateConfidence: 'published',
+    rateSource: 'carlofet.com/become-an-affiliate, read 28 Nov 2026. "45-Day Cookie" badge plus the FAQ both state 45 days.',
+    caveats: [
+      'NEW CUSTOMERS ONLY — "Earn $$$ on orders from new customers you refer". A returning Carl\'s customer earns us nothing. This is a bigger haircut on the effective rate than any rate negotiation would be, and it was in neither of our earlier revenue models.',
+      'Commission is on the cart amount EXCLUDING tax and shipping. On a $3,000 enclosure with freight, that gap is material.',
+      '15% is the ceiling, not the standard rate. Model lower until the real rate is known.',
+      '"200+ eligible SKUs" implies an eligibility list, though the FAQ elsewhere says all products. Worth confirming at approval.',
+    ],
   },
   shopindoorgolf: {
     name: 'Shop Indoor Golf',
+    // Published as a RANGE: 0-7.5% on CJ. The 7.5 here is the top of it, so
+    // treat it as a best case — some SKUs pay nothing at all.
     commissionPct: 7.5,
-    cookieDays: 30, // published $2,300 AOV
+    cookieDays: 30,
     baseUrl: 'https://www.shopindoorgolf.com', // launch monitors, complete simulator packages
     trackingParam: '', // TODO: paste CJ publisher/PID here after approval
-    signupUrl: 'https://www.cj.com/',
+    signupUrl: 'https://shopindoorgolf.com/pages/shop-indoor-golf-affiliate-program',
     network: 'CJ Affiliate',
+    rateConfidence: 'published',
+    rateSource: 'shopindoorgolf.com affiliate page, read 28 Nov 2026: "CJ Affiliate / Commission: 0-7.5% / 30-Day Cookie". Stated AOV $2,300.',
+    caveats: [
+      'FIRST-TIME CUSTOMERS ONLY — "Existing customers are not tracked". Same haircut as Carl\'s Place.',
+      'The range STARTS at 0%, so some SKUs earn nothing. 7.5% is the top, not the rate.',
+      'They run a second, parallel program on Affiliatly at 0-10% / 30 days and you may only join ONE. Affiliatly pays more at the top; CJ gives network-level reporting. Worth a deliberate choice at application rather than defaulting.',
+    ],
   },
   '2ndswing': {
     name: '2nd Swing',
     commissionPct: 15, // 15% on new releases, 5% otherwise — headline is 15
     cookieDays: 30, // TODO verify Awin window
+    rateConfidence: 'unconfirmed',
+    rateSource: 'Not researched as of Sprint 290. Figures are from the original sprint that added the program.',
     baseUrl: 'https://www.2ndswing.com',
     trackingParam: '', // TODO: paste Awin affiliate ID (awinaffid) here after approval
     signupUrl: 'https://www.awin.com/',
@@ -128,6 +228,8 @@ export const PROGRAMS: Record<ProgramKey, AffiliateProgram> = {
     name: 'Vice Golf',
     commissionPct: 0, // TODO set rate after approval
     cookieDays: 0, // TODO set window after approval
+    rateConfidence: 'unknown',
+    rateSource: 'No figures yet — program not applied for.',
     baseUrl: 'https://www.vicegolf.com',
     trackingParam: '', // TODO: paste affiliate ID here after approval
     signupUrl: 'https://www.vicegolf.com/',
