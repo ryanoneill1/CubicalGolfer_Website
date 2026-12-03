@@ -65,6 +65,29 @@ export const AFFILIATE: Record<string, {
   // search for golf GPS accessories. No affiliate link is better than a wrong
   // one, so these route to the official site and earn zero.
   program?: 'amazon' | 'carlsplace' | 'shopindoorgolf' | 'golfgalaxy' | '2ndswing' | 'bushnell' | 'playbetter' | 'vice' | 'direct';
+
+  /* ── Has Ryan personally used this unit? ───────────────────────────────────
+   * Added Sprint A on his instruction, and the reason is worth recording: before
+   * this, 86 products carried testedStatus: 'research' and NOT ONE carried a
+   * positive marker. The data held only the negative, so the question "which of
+   * these have you actually hit balls with?" could not be answered from the repo
+   * at all — it had to be asked. A field that only ever records absence is a
+   * field that cannot be trusted either way.
+   *
+   * ABSENCE MEANS UNKNOWN, NOT UNTESTED. Only set this to true where Ryan has
+   * confirmed it. Never infer it from prose: a page mentioning "rounds" or
+   * "garage" near a product is not evidence, and reading it that way is how I
+   * reported the MLM2PRO as untested when nothing in the repo said so.
+   *
+   * THIS FIELD IS A RECORD, NOT A CLAIM. Nothing reads it at build time and no
+   * template should. Page-level testing assertions keep flowing through the
+   * article-level `tested` flag that validate-testing-claims.ts already polices
+   * (Rule 1: no page may both assert and deny first-hand testing, ceiling 0).
+   * Wiring this into the templates would create a second, competing source of
+   * truth about the site's most important claim — precisely the failure that
+   * validator exists to prevent.
+   */
+  tested?: true;
   commissionPct?: number;
   cookieDays?: number;
 }> = {
@@ -220,6 +243,7 @@ export const AFFILIATE: Record<string, {
 
   // Blue Tees Series 3 Max — search (ASIN varies by colour variant)
   'blue-tees-rainmaker': {
+    tested: true,
     recurring: '$79/year for the LAUNCH app after a free first year',
     // Golf Galaxy pays 8% to PlayBetter's 5%, but its listing is In-Store
     // Purchase Only, so an online click there cannot convert. PlayBetter is
@@ -2277,6 +2301,7 @@ export const AFFILIATE: Record<string, {
   // Rapsodo MLM2PRO — ASIN B0BTPZMCSF ✅ verified
   // FIXED: Was incorrectly mapped to arccos-caddie-sensors (B0B5TW3HNG).
   'rapsodo-mlm2pro': {
+    tested: true,
     asin: 'B0BTPZMCSF',
     url: 'https://www.playbetter.com/products/rapsodo-mlm-2-pro-golf-launch-monitor-simulator?ghref=2301%3A1333883',
     verifiedOn: '2026-11-15',
@@ -2322,6 +2347,7 @@ export const AFFILIATE: Record<string, {
   // In Stock, sold by the Voice Caddie Official Store. Absorbed the duplicate
   // 'voice-caddie-sc4-pro' record, which held a search URL and a $599 PlayBetter price.
   'swing-caddie-sc4-pro': {
+    tested: true,
     asin: 'B0DK24YKBD',
     url: 'https://www.playbetter.com/products/swing-caddie-sc4-portable-golf-launch-monitor?ghref=2301%3A1333883',
     program: 'playbetter',
@@ -2342,6 +2368,7 @@ export const AFFILIATE: Record<string, {
 
   // SkyTrak+ Launch Monitor — search (primarily sold direct / specialty retail)
   'skytrak-plus': {
+    tested: true,
     url: 'https://www.amazon.com/dp/B0C7HGQLF7?linkCode=ll1&tag=cubicalgolfer-20&language=en_US&ref_=as_li_ss_tl',
     asin: 'B0C7HGQLF7',
     verifiedOn: '2026-11-16',
@@ -2853,6 +2880,7 @@ export const AFFILIATE: Record<string, {
   // ── LAUNCH MONITORS ───────────────────────────────────────────────────────
 
   'garmin-approach-r10': {
+    tested: true,
     asin: 'B095QX1FSR',
     url: 'https://www.playbetter.com/products/garmin-approach-r10-portable-launch-monitor-simulator?ghref=2301%3A1333883',
     verifiedOn: '2026-11-15',
@@ -2892,6 +2920,7 @@ export const AFFILIATE: Record<string, {
   },
 
   'flightscope-mevo-gen2': {
+    tested: true,
     url: 'https://www.playbetter.com/products/flightscope-mevo-gen2-golf-launch-monitor?ghref=2301%3A1333883',
     verifiedOn: '2026-11-15',
     golfGalaxyUrl: 'https://www.amazon.com/FlightScope-Mevo-Gen2-Parameters-Simulation/dp/B0G1ZRXTJ4?linkCode=ll1&tag=cubicalgolfer-20&language=en_US&ref_=as_li_ss_tl',
@@ -3259,6 +3288,7 @@ export const AFFILIATE: Record<string, {
     ],
   },
   'square-golf-launch-monitor': {
+    tested: true,
     url: 'https://www.playbetter.com/products/square-golf-simulator-launch-monitor?ghref=2301%3A1333883',
     verifiedOn: '2026-09-03',
     golfGalaxyUrl: 'https://www.amazon.com/s?k=square+golf+launch+monitor&tag=cubicalgolfer-20',

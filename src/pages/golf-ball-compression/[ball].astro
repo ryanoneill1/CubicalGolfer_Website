@@ -139,6 +139,15 @@ const schemas = [breadcrumbSchema(meta.breadcrumbs), faqSchema(faq)];
       {ball.source && <> That figure comes from {ball.source.replace(/\s*\(.*\)$/, '')}.</>}
     </p>
 
+    <aside class="art-note">
+      <p>
+        The {ball.name} is one of 37 balls in our{' '}
+        <a href="/golf-ball-compression-chart/">full golf ball compression chart</a>{' '}
+        — every rating measured, sortable by brand, cover and price.
+        {brandChart && <> Or see just the <a href={brandChart}>{ball.brand} balls</a>.</>}
+      </p>
+    </aside>
+
     <h2>{ball.name} specifications</h2>
     <div class="table-wrap">
       <table class="cmp-table">
