@@ -22,6 +22,7 @@ const inputId = `strip-email${idSuffix}`;
 const thanksId = `strip-thanks${idSuffix}`;
 const disclaimerId = `email-disclaimer${idSuffix}`;
 const isInline = variant === 'inline';
+import Icon from './Icon.astro';
 ---
 
 <div class={isInline ? 'email-inline' : 'email-strip__inner'}>
@@ -56,7 +57,7 @@ const isInline = variant === 'inline';
       No spam. Unsubscribe any time. We email ~twice a month with gear updates.
     </p>
     <div class={isInline ? 'email-inline__thanks' : 'email-strip__thanks'} id={thanksId} hidden>
-      ✅ &nbsp;Check your inbox — the cheat sheet is on its way!
+      <Icon name="clipboard" /> &nbsp;Check your inbox — the cheat sheet is on its way!
     </div>
   </div>
 </div>

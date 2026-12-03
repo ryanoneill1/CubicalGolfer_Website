@@ -33,7 +33,30 @@ const DIST = join(process.cwd(), 'dist');
 // article and carries the same `emoji` card glyph every article carries, which renders
 // three times (card, hub tile, related list). This is not interface chrome creeping back
 // in — it is one more article. Same reason as the 408 -> 410 raise in Sprint 237.
-const CEILING = 1730;  // 1729 -> 1730 on 17 November 2026 (Sprint 254).
+const CEILING = 922;   // 1730 -> 922 on 3 December 2026 (Sprint 147).
+                       //
+                       // ── WHY THIS DROPPED 807 IN ONE SPRINT ────────────────────────
+                       // Four template expressions were each emitting one ✅ per page or
+                       // per table row, which multiplied across the site:
+                       //   EmailCapture.astro      success message, 347 pages  (-478)
+                       //   [...slug].astro         freshness banner, ~290 guides
+                       //   compare/[slug].astro    freshness banner, 55 pages
+                       //   compare/[slug].astro    winning spec cell, ~7 rows x 55
+                       // All four are now <Icon/>. The SOURCE files only ever held 141
+                       // glyphs — the 1,729 was four characters multiplied by pages, which
+                       // is why nobody could find "954 table cells" to fix: that figure in
+                       // the old task note was never measured and was simply wrong.
+                       //
+                       // This was not cosmetic work. At 1,729 against a 1,730 ceiling the
+                       // site had ONE glyph of headroom, and every new comparison page
+                       // emits about nine — so the ratchet had quietly become a hard stop
+                       // on the only content shape with evidence behind it (X-vs-Y queries
+                       // convert at 4.68% against 1.07% for "best X" roundups, measured on
+                       // our own data at the same positions). A guard that blocks the
+                       // strategy is worse than no guard, because it looks like diligence.
+                       //
+                       // Set from the figure the build reported, not from my estimate: I
+                       // predicted 347 from the EmailCapture change and it was 478.
                        //
                        // ── CORRECTION to the Sprint 252 note below ───────────────────
                        // That note claimed "every product row renders its own category

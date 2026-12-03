@@ -2223,4 +2223,80 @@ export const COMPARISONS: Comparison[] = [
       { slug: '/compare/titleist-pro-v1-vs-callaway-chrome-soft/', label: 'Pro V1 vs Chrome Soft' },
     ],
   },
+  {
+    slug:        'rapsodo-mlm2pro-vs-square-golf',
+    title:       'Rapsodo MLM2PRO vs Square Golf — Which Costs Less?',
+    description: 'Rapsodo MLM2PRO at \$549.99 against Square Golf at \$699.99 — but Rapsodo adds \$199.99/yr plus balls for spin. Three-year costs compared.',
+    productA:    'rapsodo-mlm2pro',
+    productB:    'square-golf-launch-monitor',
+    winner:      'square-golf-launch-monitor',
+    winnerReason: 'Square Golf stayed in the garage because it sits beside the ball instead of behind it, needs no extra room depth, and does not lock basic spin data behind a mandatory \$199.99-a-year subscription. The MLM2PRO is \$150.00 cheaper to buy, but over three years it costs \$499.97 more once Premium and RPT balls are counted.',
+    // Ryan confirmed on 3 December 2026 that he has personally used both units.
+    // This flag is what lets the template assert 'both products purchased' and
+    // 'launch monitor verified', so it is only ever set on his word.
+    tested:      true,
+    intro:       'These two land within \$150.00 of each other and get cross-shopped constantly, but they solve different problems. One is a radar unit that wants room behind the ball and sells you a subscription; the other is a camera that sits beside the ball and sells you nothing you do not ask for. Here is how they compare on the things that actually decide it — room depth, three-year cost, and whether you ever take it outdoors.',
+    verdict:     'Square Golf for a permanent indoor bay, the MLM2PRO if it also goes to the range. Buy Square Golf if you are building a permanent indoor garage or basement setup in a tighter space and you hate recurring subscriptions. Buy the Rapsodo MLM2PRO if you want one unit you can throw in your bag and take to the outdoor driving range.',
+    weekendGolfer: 'What annoyed me about the MLM2PRO: needing 14 to 16 feet of clear depth for the radar, plus buying special RPT dotted balls just to get accurate spin numbers, adds friction every single time you want to squeeze in a quick twenty minutes after work. That is the difference between a unit you use and one you mean to use.',
+    specs: [
+      { label: 'Price', a: '\$549.99', b: '\$699.99', winner: 'a' },
+      { label: 'How it reads the ball', a: 'Radar, behind the ball', b: 'Camera, beside the ball', winner: 'b' },
+      { label: 'Room depth needed', a: '14-16 ft clear', b: 'No extra depth', winner: 'b' },
+      { label: 'Mandatory subscription', a: '\$199.99/yr for spin and sim', b: 'None — credits optional', winner: 'b' },
+      { label: 'Special balls for spin', a: 'Yes, RPT balls', b: 'No', winner: 'b' },
+      { label: 'Outdoor range use', a: 'Yes, designed for it', b: 'Indoor only', winner: 'a' },
+      { label: 'Three-year cost', a: '\$1,199.96', b: '\$699.99 plus any credits', winner: 'b' },
+    ],
+    faq: [
+      { q: 'Is the Rapsodo MLM2PRO subscription mandatory?', a: 'For the things most buyers want, yes. Carry distance, ball speed, launch angle and swing speed work without it, but measured spin, the simulator courses and the practice modes sit behind Premium at \$199.99 a year. A 45-day trial is included and converts to a paid year unless you cancel.' },
+      { q: 'Do you really need special balls for the Rapsodo?', a: 'For accurate spin, yes — Rapsodo RPT balls carry a marking the unit reads. A starter set runs around \$50. Everything else measures fine with whatever ball you are playing.' },
+      { q: 'Which is cheaper over three years?', a: 'Square Golf, by \$499.97. The MLM2PRO is \$150.00 cheaper on the day you buy it, then \$199.99 a year plus balls closes that gap inside the first year and keeps going.' },
+      { q: 'Can Square Golf be used at the driving range?', a: 'No. It is an indoor unit. If outdoor range sessions matter to you, that settles the argument on its own and the MLM2PRO is your answer.' },
+    ],
+    related: [
+      { slug: '/best-golf-launch-monitors-2026/', label: 'Best golf launch monitors' },
+      { slug: '/best-launch-monitors-no-subscription/', label: 'Launch monitors with no subscription' },
+      { slug: '/rapsodo-mlm2pro-review/', label: 'Rapsodo MLM2PRO review' },
+    ],
+    datePublished: '2026-12-03',
+    dateModified:  '2026-12-03',
+  },
+  {
+    slug:        'skytrak-plus-vs-square-golf',
+    title:       'SkyTrak+ vs Square Golf — Cheaper Box, Bigger Bill',
+    description: 'SkyTrak+ vs Square Golf — \$595.00 against \$699.99. SkyTrak+ is the cheaper box; its annual software plan is where the money goes. Three-year costs compared.',
+    productA:    'skytrak-plus',
+    productB:    'square-golf-launch-monitor',
+    winner:      'square-golf-launch-monitor',
+    winnerReason: 'Square Golf for a weekend golfer watching the total bill. SkyTrak+ is \$104.99 cheaper as a box, and its dual Doppler radar adds club path and face angle that Square Golf cannot see. But its courses and practice features sit behind an annual plan, and Square Golf\'s credits are optional — so over three years the cheaper purchase can end up the more expensive system.',
+    // Ryan confirmed on 3 December 2026 that he has personally used both units.
+    // This flag is what lets the template assert 'both products purchased' and
+    // 'launch monitor verified', so it is only ever set on his word.
+    tested:      true,
+    intro:       'This is the comparison where the sticker price misleads. SkyTrak+ is the cheaper unit to buy at \$595.00 against \$699.99 — note that the widely available SkyTrak+ is now the previous generation, which is why it sits where it does. Both read the ball with a camera, so the real argument is about what you pay after the box arrives, and whether you need clubhead data at all.',
+    verdict:     'Square Golf for best value under a thousand dollars, SkyTrak+ if you want club data and will use it. Buy Square Golf if you want a photometric simulator with pay-as-you-go course credits and no annual commitment. Step up to SkyTrak+ if you specifically want dual Doppler clubhead data — club path and face angle — and plan to play full third-party simulator software heavily every week.',
+    weekendGolfer: 'SkyTrak+ has genuinely good club data. But once you add an annual software plan to unlock courses and practice features, the three-year cost climbs sharply, and none of it lowers a ten-handicapper\'s weekend score any faster. Club path and face angle are the kind of numbers that reward someone already working with a coach. If that is not you, you are paying yearly for a readout you will stop opening.',
+    specs: [
+      { label: 'Price', a: '\$595.00', b: '\$699.99', winner: 'a' },
+      { label: 'Generation', a: 'Previous generation', b: 'Current', winner: 'b' },
+      { label: 'How it reads the ball', a: 'Camera plus dual Doppler radar', b: 'Camera', winner: 'a' },
+      { label: 'Clubhead data', a: 'Club path and face angle', b: 'Not measured', winner: 'a' },
+      { label: 'Software cost', a: '\$129.99-\$599.99/yr by tier', b: 'Credits, pay as you go', winner: 'b' },
+      { label: 'Three-year cost, lowest tier', a: '\$984.97', b: '\$699.99 plus any credits', winner: 'b' },
+      { label: 'Three-year cost, top tier', a: '\$2,394.97', b: '\$699.99 plus any credits', winner: 'b' },
+    ],
+    faq: [
+      { q: 'Is SkyTrak+ cheaper than Square Golf?', a: 'As a purchase, yes — \$595.00 against \$699.99, a \$104.99 saving. Over three years it depends entirely on which software tier you pick: the entry plan puts it at about \$984.97, the top plan at about \$2,394.97, against \$699.99 plus whatever credits you choose to buy.' },
+      { q: 'How much does SkyTrak software cost?', a: 'Between \$129.99 and \$599.99 a year depending on tier and course library. SkyTrak does not publish a public price list and third-party figures disagree with each other, so treat any single number — including ours — as indicative and check before you buy.' },
+      { q: 'Do I need clubhead data?', a: 'Most weekend golfers do not. Club path and face angle are diagnostic numbers that pay off when someone is already working on a specific fault, usually with a coach. Ball data alone is enough to practise distance control and shot shape.' },
+      { q: 'Why is SkyTrak+ so much cheaper than it was?', a: 'The widely available SkyTrak+ is now the previous generation, which is why it sits near six hundred dollars rather than a thousand. That makes it good value as hardware — the software plan is the part to budget for.' },
+    ],
+    related: [
+      { slug: '/skytrak-plus-review/', label: 'SkyTrak+ review' },
+      { slug: '/best-golf-launch-monitors-2026/', label: 'Best golf launch monitors' },
+      { slug: '/launch-monitor-subscription-cost-comparison/', label: 'Launch monitor subscription costs compared' },
+    ],
+    datePublished: '2026-12-03',
+    dateModified:  '2026-12-03',
+  },
 ];
