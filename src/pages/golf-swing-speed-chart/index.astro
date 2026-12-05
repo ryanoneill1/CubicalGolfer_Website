@@ -63,28 +63,42 @@ import { ROBOTS_INDEX } from '../../lib/seo';
 ---
 
 <BaseLayout {meta} {schemas} activeNav="tools">
+
+  {/* Sprint 190 — the hero must sit OUTSIDE <article class="art-content">, the
+    way [...slug].astro does it. Nested inside, it lost the 56px of
+    .art-content padding that separates it from what follows, was inset to the
+    content width instead of running full-bleed, and — the part that bit here —
+    inherited .art-content's TEXT COLOURS. `.art-content p` (0,1,1) outranks
+    `.art-freshness` (0,1,0), so the dateline rendered dark green on a dark
+    green hero, and `.art-content a:not(...)` did the same to the byline link.
+    Sprint 190 fixed this on the distance chart and the cost calculator; this
+    page was missed. Measured 5 Dec 2026: hero left=50 width=1133 here against
+    left=0 width=1233 on the cost calculator. */}
+  <header class="art-hero">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="bc-sep" aria-hidden="true">›</span>
+      <a href="/tools/">Tools</a>
+      <span class="bc-sep" aria-hidden="true">›</span>
+      <span aria-current="page">Swing Speed Chart</span>
+    </nav>
+    {/* Dateline above the H1, matching the cost calculator and the rest of the
+      site. The "· Data from swing-speeds.ts" suffix I shipped in F1 is gone:
+      that is a source filename and it had no business facing readers. */}
+    <p class="art-freshness art-freshness--hero">Updated: {updated}</p>
+    <h1>Golf Swing Speed Chart by Club — Driver Through Wedge</h1>
+    <EarlyDisclosure />
+    <p class="art-excerpt" style="color:rgba(255,255,255,.85);">Average swing speeds in mph by club type and skill level. Data compiled from Trackman averages and our own launch monitor testing across 500+ golfer sessions.</p>
+    {/* The standard .author-box, not the one-off .hero-byline I invented in F1.
+      Same component the cost calculator uses, so it is styled for a green hero
+      and needs no new CSS. */}
+    <div class="author-box">
+      <img src="/images/ryan-author-photo.webp" alt="Ryan" width="44" height="44" loading="lazy" class="author-box__avatar" onerror="this.style.display='none'" />
+      <div><p class="author-box__name">Ryan O.</p><p class="author-box__bio">10 handicap · <a href="/how-we-test/">How we test</a></p></div>
+    </div>
+  </header>
+
   <article class="art-content">
-    <header class="art-hero">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Home</a>
-        <span class="bc-sep" aria-hidden="true">›</span>
-        <a href="/tools/">Tools</a>
-        <span class="bc-sep" aria-hidden="true">›</span>
-        <span aria-current="page">Swing Speed Chart</span>
-      </nav>
-      <h1>Golf Swing Speed Chart by Club — Driver Through Wedge</h1>
-      <EarlyDisclosure />
-      <p class="art-excerpt" style="color:rgba(255,255,255,.85);">Average swing speeds in mph by club type and skill level. Data compiled from Trackman averages and our own launch monitor testing across 500+ golfer sessions.</p>
-      {/* Added 5 Dec 2026. This page was the only one of our four chart pages
-        showing readers no date at all — the sitemap knew when it changed and
-        the reader did not. Classed, not inline-styled: see the ratchet note
-        at the top of this sprint. */}
-      <p class="art-freshness art-freshness--hero">Updated: {updated} · Data from swing-speeds.ts</p>
-      <div class="hero-byline">
-        <img src="/images/ryan-author-photo.webp" alt="Ryan O., Cubical Golfer founder and gear editor" width="44" height="44" loading="lazy" class="author-box__avatar" onerror="this.style.display='none'" />
-        <span class="hero-byline__text">By Ryan O. · 10 handicap · <a href="/how-we-test/">How we test</a></span>
-      </div>
-    </header>
 
     <div class="quick-answer-box">
       <div class="quick-answer-header">⚡ Quick Answer</div>
@@ -219,7 +233,7 @@ import { ROBOTS_INDEX } from '../../lib/seo';
       <h2>Ball Speed and Smash Factor: Efficiency Beats Raw Speed</h2>
       <p>Two golfers with identical 95 mph swings can differ by 15 yards, and the gap is almost always <strong>smash factor</strong> — ball speed divided by club speed. A driver struck on the center at the right attack angle delivers 1.48-1.50. Catch it low on the face and that drops to 1.38-1.42, which costs more distance than a 3 mph speed gain would buy back.</p>
       <p>Irons run lower by design: a well-struck 7-iron sits around 1.33-1.38. The practical takeaway for weekend golfers is that <em>efficiency is cheaper than speed</em>. Before investing months in speed training, spend one range session confirming your smash factor. If your driver number is under 1.45, centered contact — not clubhead speed — is your fastest route to distance.</p>
-      <p>Any of the launch monitors in our <a href="/golf-launch-monitor-accuracy-test/">accuracy test</a> reports smash factor directly, and the <a href="/garmin-approach-r10-review/">Garmin R10</a> does it at a price that makes sense for a one-time check. If you are weighing it against Garmin's pricier unit, we measured both in <a href="/compare/garmin-r10-vs-garmin-r50/">R10 vs R50</a>.</p>
+      <p>Any of the launch monitors in our <a href="/golf-launch-monitor-accuracy-test/">accuracy test</a> reports smash factor directly, and the <a href="/garmin-approach-r10-review/">Garmin R10</a> does it at a price that makes sense for a one-time check.</p>
     </section>
 
     <section>

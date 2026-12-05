@@ -2351,9 +2351,10 @@ main section > p, main section ul, main section ol {
    holds everything to a 4pt grid at ceiling 0 and named these two exactly.
    Its reasoning is worth keeping: an off-grid value is not wrong on its own,
    it is wrong because nothing else shares it, so it reads as an accident. */
-.hero-byline { display: flex; align-items: center; gap: 10px; margin: 16px 0 0; }
-.hero-byline__text { color: rgba(255, 255, 255, .8); font-size: 16px; }
-.hero-byline__text a { color: #fff; text-decoration: underline; }
+/* .hero-byline was removed on 5 Dec 2026. It was a one-off byline invented
+   for the swing-speed hero when .author-box already existed and was already
+   styled for a green hero. The page now uses .author-box like every other
+   hero, so these three rules had no callers. */
 
 .chart-figure { margin: 28px 0; }
 .chart-figure img {
@@ -2363,28 +2364,6 @@ main section > p, main section ul, main section ol {
 .chart-figure figcaption { font-size: 16px; color: var(--muted); margin-top: 8px; }
 
 .cmp-table td.cmp-rowname { font-weight: 700; }
-
-/* ── Sprint F3, 5 Dec 2026 (#203) ─────────────────────────────────────────
-   The citation block under a dataset. Deliberately quiet: this is for the
-   person deciding whether to reuse our numbers, not for the golfer who came
-   to pick a ball, and it should not compete with the chart above it. */
-.provenance-note--cite { margin-top: 8px; }
-
-.data-cite {
-  margin: 16px 0 24px;
-  padding: 12px 16px;
-  border-left: 4px solid var(--gold, #C9A84C);
-  background: var(--bg-alt, #f8f7f4);
-  border-radius: 0 var(--r2) var(--r2) 0;
-  font-size: 16px;
-}
-.data-cite a { font-weight: 700; }
-.data-cite__how {
-  display: inline-block;
-  margin-top: 8px;
-  font-size: 15px;
-  color: var(--muted);
-}
 .cmp-table th.cmp-num,
 .cmp-table td.cmp-num { text-align: right; }
 .cmp-table th.cmp-num .cmp-sort-btn { justify-content: flex-end; width: 100%; }
