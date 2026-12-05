@@ -101,10 +101,13 @@ const winnerAff  = c.winner === c.productA ? affA : affB;
 const categoryOf = (key: string): string => {
   const k = key.toLowerCase();
   if (/iron/.test(k))                              return 'irons';
-  if (/driver|qi35|paradym|g430-max|air-x/.test(k))return 'drivers';
+  // sim2-max / z-785 / darkspeed added 5 Dec 2026. Deliberately narrow:
+  // "sim2-max" not "sim2", because this rule runs BEFORE launch-monitors and a
+  // loose "sim" would swallow simulator keys.
+  if (/driver|qi35|paradym|g430-max|air-x|sim2-max|z-785|darkspeed/.test(k))return 'drivers';
   if (/putter|odyssey|scotty|lab-golf/.test(k))    return 'putters';
   if (/wedge|rtx|jaws|vokey/.test(k))              return 'wedges';
-  if (/ball|pro-v1|tp5|chrome|supersoft|duo-soft|e12|kirkland|tour-soft|tour-response/.test(k)) return 'balls';
+  if (/ball|pro-v1|tp5|chrome|supersoft|duo-soft|e12|kirkland|tour-soft|tour-response|core-soft/.test(k)) return 'balls';
   // Tested BEFORE rangefinders on purpose: the rangefinder test matches the
   // BRAND words "bushnell" and "blue-tees", so with the old ordering
   // bushnell-launch-pro and blue-tees-rainmaker — both launch monitors — never
@@ -113,9 +116,20 @@ const categoryOf = (key: string): string => {
   // rainmaker / sc4 / swing-caddie added 4 Dec 2026; the SC4 Pro previously
   // matched nothing, returned 'other', and was filtered out of sibling
   // matching entirely rather than merely put in the wrong bucket.
-  if (/mevo|skytrak|mlm2pro|launch|r10|r50|square-golf|gc3|lm1|rainmaker|sc4|swing-caddie/.test(k)) return 'launch-monitors';
-  if (/rangefinder|bushnell|nx9|blue-tees|z30|z82|300-pro/.test(k)) return 'rangefinders';
+  // trackman / foresight / gcquad / uneekor / ernest-sports / sc200 added
+  // 5 Dec 2026: six launch monitors, including every premium unit we stock,
+  // matched no rule at all and fell through to 'other' — so they were invisible
+  // to sibling matching. TrackMan and Foresight are the two most expensive
+  // products on the site.
+  if (/mevo|skytrak|mlm2pro|launch|r10|r50|square-golf|gc3|lm1|rainmaker|sc4|swing-caddie|trackman|foresight|gcquad|uneekor|ernest-sports|sc200/.test(k)) return 'launch-monitors';
+  // Tested BEFORE rangefinders from 5 Dec 2026. This rule already named
+  // ion-elite and never ran: the rangefinder rule matches the brand word
+  // "bushnell" and came first, so a Bushnell GPS WATCH was filed as a
+  // rangefinder. Same shape as the Launch Pro bug fixed on 4 Dec — a brand word
+  // in one category shadows every product of that brand in a later one.
   if (/watch|approach-s\d|ion-elite|shot-scope-v\d/.test(k))       return 'watches';
+  // coolshot added 5 Dec 2026 (Nikon Coolshot 50i GII matched nothing).
+  if (/rangefinder|bushnell|nx9|blue-tees|z30|z82|300-pro|coolshot/.test(k)) return 'rangefinders';
   if (/arccos|shot-scope/.test(k))                 return 'tracking';
   return 'other';
 };

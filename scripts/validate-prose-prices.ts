@@ -150,7 +150,12 @@ for (const a of sources) {
       const after = sentence.slice(at + name.length, at + name.length + 22);
 
       // Pattern A: name followed closely by a price.
-      const mA = after.match(/^[\s]*(?:\(|—|-|:)?\s*(?:is|costs?|retails? for|sells? for|at|for)?\s*~?\$\s*([0-9][0-9,]*)/);
+      // Cents included from 5 Dec 2026. Without them "$12.99/grip" captured
+      // "12" and the per-unit test below saw ".99/grip" — the leading full stop
+      // meant the /^\// check failed, so a per-grip figure was compared against
+      // the product's full price. Cents are optional, so integer prices behave
+      // exactly as before.
+      const mA = after.match(/^[\s]*(?:\(|—|-|:)?\s*(?:is|costs?|retails? for|sells? for|at|for)?\s*~?\$\s*([0-9][0-9,]*(?:\.[0-9]{2})?)/);
       // A "$199 Product" form was tried and removed. In a build list —
       // "Impact screen: $199 Fiberbuilt mat: $449" — the price BEFORE a product
       // name belongs to the previous line item, and that produced every
