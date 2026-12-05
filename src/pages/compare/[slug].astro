@@ -105,9 +105,17 @@ const categoryOf = (key: string): string => {
   if (/putter|odyssey|scotty|lab-golf/.test(k))    return 'putters';
   if (/wedge|rtx|jaws|vokey/.test(k))              return 'wedges';
   if (/ball|pro-v1|tp5|chrome|supersoft|duo-soft|e12|kirkland|tour-soft|tour-response/.test(k)) return 'balls';
+  // Tested BEFORE rangefinders on purpose: the rangefinder test matches the
+  // BRAND words "bushnell" and "blue-tees", so with the old ordering
+  // bushnell-launch-pro and blue-tees-rainmaker — both launch monitors — never
+  // reached this line. bushnell-tour-v7 is unaffected: it contains none of
+  // these words and still falls through to rangefinders.
+  // rainmaker / sc4 / swing-caddie added 4 Dec 2026; the SC4 Pro previously
+  // matched nothing, returned 'other', and was filtered out of sibling
+  // matching entirely rather than merely put in the wrong bucket.
+  if (/mevo|skytrak|mlm2pro|launch|r10|r50|square-golf|gc3|lm1|rainmaker|sc4|swing-caddie/.test(k)) return 'launch-monitors';
   if (/rangefinder|bushnell|nx9|blue-tees|z30|z82|300-pro/.test(k)) return 'rangefinders';
   if (/watch|approach-s\d|ion-elite|shot-scope-v\d/.test(k))       return 'watches';
-  if (/mevo|skytrak|mlm2pro|launch|r10|r50|square-golf|gc3|lm1/.test(k)) return 'launch-monitors';
   if (/arccos|shot-scope/.test(k))                 return 'tracking';
   return 'other';
 };
