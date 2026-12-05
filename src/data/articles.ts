@@ -4266,7 +4266,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
     datePublished: '2026-04-03',
     dateModified: '2026-07-21',
     relatedComparisons: [
-      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen 2' },
+      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen2' },
       { slug: '/compare/garmin-r10-vs-rapsodo-mlm2pro/', label: 'Garmin R10 vs Rapsodo MLM2PRO' },
       { slug: '/rapsodo-mlm2pro-vs-garmin-r50-vs-square-golf/', label: 'Garmin R50 vs Rapsodo MLM2PRO' },
     ],
@@ -5895,7 +5895,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
     dateModified: '2026-07-23',
     relatedComparisons: [
       { slug: '/compare/rapsodo-mlm2pro-vs-flightscope-mevo-plus/', label: 'Rapsodo MLM2PRO vs FlightScope Mevo+' },
-      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen 2' },
+      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen2' },
       { slug: '/compare/garmin-r10-vs-rapsodo-mlm2pro/', label: 'Garmin R10 vs Rapsodo MLM2PRO' },
       { slug: '/rapsodo-mlm2pro-vs-garmin-r50-vs-square-golf/', label: 'Garmin R50 vs Rapsodo MLM2PRO' },
     
@@ -5907,7 +5907,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
     excerpt: 'From $200 range tools to $5,000 simulator engines — the best golf launch monitors for every budget and goal in 2026.',
     ogImage: 'https://www.cubicalgolfer.com/images/og/best-golf-launch-monitors-2026.jpg',
     thumbnail: '/images/thumbnails/launch-monitors-thumb.webp',
-    updateLog: [{ date: 'Apr 16, 2026', note: 'Added FlightScope Mevo Gen 2 ($1,299); updated Garmin R10 to current $549 street price.' }, { date: 'Mar 12, 2026', note: 'Added indoor vs outdoor accuracy comparison table.' }, { date: 'Jan 20, 2026', note: 'Initial publication — 8 launch monitors tested from $200 to $5,000.' }],
+    updateLog: [{ date: 'Apr 16, 2026', note: 'Added FlightScope Mevo Gen2 ($1,299); updated Garmin R10 to current $549 street price.' }, { date: 'Mar 12, 2026', note: 'Added indoor vs outdoor accuracy comparison table.' }, { date: 'Jan 20, 2026', note: 'Initial publication — 8 launch monitors tested from $200 to $5,000.' }],
     intro: "Five years ago, the only way to get launch monitor data was a $22,000 TrackMan at your pro's studio. In 2026, you can get accurate carry distance, spin rate, and launch angle for under $500. We tested 8 launch monitors across indoor and outdoor sessions; the 6 in the table below earned a spot.",
     testingNotes: 'All launch monitors were independently purchased and tested across 20+ range sessions and indoor hitting bay setups. We cross-referenced each device against the other launch monitors in this test and against Arccos and Shot Scope on-course data for accuracy.',
     toc: [
@@ -5915,7 +5915,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
       'Best overall: Rapsodo MLM2PRO',
       'Best budget: Garmin Approach R10',
       'Best for simulators: Bushnell Launch Pro',
-      'Best premium portable: FlightScope Mevo Gen 2',
+      'Best premium portable: FlightScope Mevo Gen2',
       'Best under $200: Shot Scope LM1',
       'Best for range sessions: Swing Caddie SC4 Pro',
       'Best no-subscription value: Square Golf',
@@ -5930,7 +5930,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
         { name: 'Swing Caddie SC4 Pro', price: '$599.99', bestFor: 'Best Screen', feature1: 'Doppler Radar', feature2: '4.5/5', rating: 4.4, affiliateKey: 'swing-caddie-sc4-pro' },
         { name: 'SkyTrak+', price: '~$595', bestFor: 'Home Simulator', feature1: 'Photometric', feature2: '4.7/5', rating: 4.4, affiliateKey: 'skytrak-plus' },
         { name: 'Bushnell Launch Pro', price: '~$2,999', bestFor: 'Best Value Premium', feature1: 'Photometric (GC3)', feature2: '4.5/5', badge: 'STRONG PICK', rating: 4.5, affiliateKey: 'bushnell-launch-pro' },
-        { name: 'FlightScope Mevo Gen 2', price: '~$1,299', bestFor: 'Best Portable Premium', feature1: '3D Doppler', feature2: '4.7/5', rating: 4.7, affiliateKey: 'flightscope-mevo-gen2' },
+        { name: 'FlightScope Mevo Gen2', price: '~$1,299', bestFor: 'Best Portable Premium', feature1: '3D Doppler', feature2: '4.7/5', rating: 4.7, affiliateKey: 'flightscope-mevo-gen2' },
         {  rating: 4.1,affiliateKey: 'shot-scope-lm1', name: 'Shot Scope LM1', bestFor: 'Under $200', price: '~$199', feature1: '', feature2: '', winner: false },
         {  rating: 4.5,affiliateKey: 'square-golf-launch-monitor', name: 'Square Golf', bestFor: 'No subscription', price: '~$699', feature1: '', feature2: '', winner: false },
         {  rating: 4.6,affiliateKey: 'garmin-approach-r50', name: 'Garmin Approach R50', bestFor: 'Premium all-in-one', price: '$4,499.99', feature1: '', feature2: '', winner: false },
@@ -5970,9 +5970,9 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
         cons: ['$2,999 is a serious investment', 'Full club data requires additional purchase'],
       },
       {
-        h2: 'Best Premium Portable Launch Monitor: FlightScope Mevo Gen 2',
+        h2: 'Best Premium Portable Launch Monitor: FlightScope Mevo Gen2',
         rating: 4.7, affiliateKey: 'flightscope-mevo-gen2',
-        body: "The Mevo Gen 2 is the best all-rounder for golfers who want professional data both on the range and in a sim setup. FlightScope lists 20 data parameters, covering full ball data plus club speed, attack angle and spin loft. Club path and face angle are <em>not</em> in the base package — FlightScope sells those in an optional one-time Pro Package upgrade, so budget for it if those are the numbers you want. The FS Golf app records swing video with a data overlay, using either the unit's own camera or your phone. At $1,299 it undercuts the premium tier and justifies its price through versatility.\n\nBuilding a home setup? Our <a href=\"/apartment-golf-simulator-setup/\">apartment simulator guide</a> covers the full build.",
+        body: "The Mevo Gen2 is the best all-rounder for golfers who want professional data both on the range and in a sim setup. FlightScope lists 20 data parameters, covering full ball data plus club speed, attack angle and spin loft. Club path and face angle are <em>not</em> in the base package — FlightScope sells those in an optional one-time Pro Package upgrade, so budget for it if those are the numbers you want. The FS Golf app records swing video with a data overlay, using either the unit's own camera or your phone. At $1,299 it undercuts the premium tier and justifies its price through versatility.\n\nBuilding a home setup? Our <a href=\"/apartment-golf-simulator-setup/\">apartment simulator guide</a> covers the full build.",
         price: '~$1,299 at Amazon',
         pros: ['20 data parameters, including attack angle and spin loft', 'Built-in camera for swing video', 'No subscription — 8 E6 courses owned outright'],
         cons: ['$1,299 is nearly 2x the cost of the Rapsodo', 'Club path and face angle need the paid Pro Package upgrade'],
@@ -6000,7 +6000,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
         rating: 4.4,
         badge: 'SIM BUILDS',
         affiliateKey: 'skytrak-plus',
-        body: 'SkyTrak+ is the default answer in dedicated home-sim rooms for a reason: the dual photometric-and-radar design reads ball and club data indoors without needing yards of flight space, and the software ecosystem — courses, ranges, third-party sim platforms — is among the deepest available. It anchors our <a href="/compare/skytrak-plus-vs-flightscope-mevo-gen2/">SkyTrak+ vs Mevo Gen 2</a> breakdown on the simulator side of that decision.\n\nOur rating: 4.4/5 — cross-referenced from our <a href=\"/best-ai-golf-training-tools/\">published comparison data</a>, where this exact score already appears. Two things every buyer should price in: the software plans that unlock the full experience are a real recurring cost, and this unit rewards a permanent setup far more than bag-to-trunk portability.\n\nWho it fits: the committed sim builder with a dedicated space and a budget that survives the ~$595 sticker plus software.',
+        body: 'SkyTrak+ is the default answer in dedicated home-sim rooms for a reason: the dual photometric-and-radar design reads ball and club data indoors without needing yards of flight space, and the software ecosystem — courses, ranges, third-party sim platforms — is among the deepest available. It anchors our <a href="/compare/skytrak-plus-vs-flightscope-mevo-gen2/">SkyTrak+ vs Mevo Gen2</a> breakdown on the simulator side of that decision.\n\nOur rating: 4.4/5 — cross-referenced from our <a href=\"/best-ai-golf-training-tools/\">published comparison data</a>, where this exact score already appears. Two things every buyer should price in: the software plans that unlock the full experience are a real recurring cost, and this unit rewards a permanent setup far more than bag-to-trunk portability.\n\nWho it fits: the committed sim builder with a dedicated space and a budget that survives the ~$595 sticker plus software.',
       },
       { h2: 'Best Money-No-Object Launch Monitor: Garmin Approach R50',
         rating: 4.6,
@@ -6022,7 +6022,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
         price: '~$499',
         body: "The original Mevo is the smallest unit here \u2014 it genuinely fits in a pocket. Doppler radar returns 8 parameters including carry, ball speed and spin, but the base model has no simulator capability, which is the trade for the size. It suits a golfer who wants real numbers at the range without carrying a case. FlightScope enforces a minimum advertised price, so Amazon shows 'See price in cart' rather than the $499 list figure \u2014 add it to the basket to see what you actually pay.",
         pros: ['Smallest launch monitor in this guide \u2014 pocket-sized', 'Doppler radar covers 8 ball-flight parameters', 'No subscription needed to read your own data'],
-        cons: ['No simulator capability in the base model', 'Fewer metrics than the Mevo Gen 2 or the R10', 'Price hidden until checkout because of minimum advertised pricing'],
+        cons: ['No simulator capability in the base model', 'Fewer metrics than the Mevo Gen2 or the R10', 'Price hidden until checkout because of minimum advertised pricing'],
       },
       { h2: 'Keep reading', body: 'A launch monitor is most useful when you know what numbers to target. Our <a href=\'/best-golf-balls-2026/\'>ball guide</a> helps you pick the ball that matches your measured swing speed. If you want on-course tracking instead of range data, <a href=\'/best-golf-swing-analyzers/\'>swing analyzers</a> and <a href=\'/best-golf-apps/\'>shot-tracking apps</a> fill that gap.' },
     ],
@@ -6910,7 +6910,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
     dateModified: '2026-07-22',
     relatedComparisons: [
       { slug: '/compare/rapsodo-mlm2pro-vs-flightscope-mevo-plus/', label: 'Rapsodo MLM2PRO vs FlightScope Mevo+' },
-      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen 2' },
+      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen2' },
       { slug: '/compare/garmin-r10-vs-rapsodo-mlm2pro/', label: 'Garmin R10 vs Rapsodo MLM2PRO' },
       { slug: '/rapsodo-mlm2pro-vs-garmin-r50-vs-square-golf/', label: 'Garmin R50 vs Rapsodo MLM2PRO' },
     ],
@@ -7698,7 +7698,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
     datePublished: '2026-04-03',
     dateModified: '2026-07-23',
     relatedComparisons: [
-      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen 2' },
+      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen2' },
       { slug: '/compare/garmin-r10-vs-rapsodo-mlm2pro/', label: 'Garmin R10 vs Rapsodo MLM2PRO' },
       { slug: '/rapsodo-mlm2pro-vs-garmin-r50-vs-square-golf/', label: 'Garmin R50 vs Rapsodo MLM2PRO' },
       { slug: '/compare/garmin-r10-vs-garmin-r50/', label: 'Garmin R10 vs R50' },
@@ -7765,7 +7765,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
     datePublished: '2026-04-23',
     dateModified: '2026-07-21',
     relatedComparisons: [
-      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen 2' },
+      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen2' },
       { slug: '/compare/garmin-r10-vs-rapsodo-mlm2pro/', label: 'Garmin R10 vs Rapsodo MLM2PRO' },
       { slug: '/rapsodo-mlm2pro-vs-garmin-r50-vs-square-golf/', label: 'Garmin R50 vs Rapsodo MLM2PRO' },
     ],
@@ -7976,7 +7976,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
     datePublished: '2026-04-24',
     dateModified: '2026-07-21',
     relatedComparisons: [
-      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen 2' },
+      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen2' },
       { slug: '/compare/garmin-r10-vs-rapsodo-mlm2pro/', label: 'Garmin R10 vs Rapsodo MLM2PRO' },
       { slug: '/rapsodo-mlm2pro-vs-garmin-r50-vs-square-golf/', label: 'Garmin R50 vs Rapsodo MLM2PRO' },
     ],
@@ -8052,7 +8052,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
     datePublished: '2026-04-24',
     dateModified: '2026-07-21',
     relatedComparisons: [
-      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen 2' },
+      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen2' },
       { slug: '/compare/garmin-r10-vs-rapsodo-mlm2pro/', label: 'Garmin R10 vs Rapsodo MLM2PRO' },
       { slug: '/rapsodo-mlm2pro-vs-garmin-r50-vs-square-golf/', label: 'Garmin R50 vs Rapsodo MLM2PRO' },
     ],
@@ -8111,7 +8111,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
     datePublished: '2026-04-24',
     dateModified: '2026-07-21',
     relatedComparisons: [
-      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen 2' },
+      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen2' },
       { slug: '/compare/garmin-r10-vs-rapsodo-mlm2pro/', label: 'Garmin R10 vs Rapsodo MLM2PRO' },
       { slug: '/rapsodo-mlm2pro-vs-garmin-r50-vs-square-golf/', label: 'Garmin R50 vs Rapsodo MLM2PRO' },
     ],
@@ -10812,7 +10812,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
     datePublished: '2026-05-11',
     dateModified: '2026-07-21',
     relatedComparisons: [
-      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen 2' },
+      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen2' },
       { slug: '/compare/garmin-r10-vs-rapsodo-mlm2pro/', label: 'Garmin R10 vs Rapsodo MLM2PRO' },
       { slug: '/rapsodo-mlm2pro-vs-garmin-r50-vs-square-golf/', label: 'Garmin R50 vs Rapsodo MLM2PRO' },
     ],
@@ -11773,7 +11773,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
     datePublished: '2026-05-17',
     dateModified: '2026-07-21',
     relatedComparisons: [
-      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen 2' },
+      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen2' },
       { slug: '/compare/garmin-r10-vs-rapsodo-mlm2pro/', label: 'Garmin R10 vs Rapsodo MLM2PRO' },
       { slug: '/rapsodo-mlm2pro-vs-garmin-r50-vs-square-golf/', label: 'Garmin R50 vs Rapsodo MLM2PRO' },
     ],
@@ -11960,7 +11960,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
     datePublished: '2026-05-17',
     dateModified: '2026-07-21',
     relatedComparisons: [
-      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen 2' },
+      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen2' },
       { slug: '/compare/garmin-r10-vs-rapsodo-mlm2pro/', label: 'Garmin R10 vs Rapsodo MLM2PRO' },
       { slug: '/rapsodo-mlm2pro-vs-garmin-r50-vs-square-golf/', label: 'Garmin R50 vs Rapsodo MLM2PRO' },
     ],
@@ -12084,7 +12084,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
     datePublished: '2026-05-17',
     dateModified: '2026-07-21',
     relatedComparisons: [
-      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen 2' },
+      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen2' },
       { slug: '/compare/garmin-r10-vs-rapsodo-mlm2pro/', label: 'Garmin R10 vs Rapsodo MLM2PRO' },
       { slug: '/rapsodo-mlm2pro-vs-garmin-r50-vs-square-golf/', label: 'Garmin R50 vs Rapsodo MLM2PRO' },
     ],
@@ -12465,7 +12465,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
     datePublished: '2026-05-17',
     dateModified: '2026-07-21',
     relatedComparisons: [
-      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen 2' },
+      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen2' },
       { slug: '/compare/garmin-r10-vs-rapsodo-mlm2pro/', label: 'Garmin R10 vs Rapsodo MLM2PRO' },
       { slug: '/rapsodo-mlm2pro-vs-garmin-r50-vs-square-golf/', label: 'Garmin R50 vs Rapsodo MLM2PRO' },
     ],
@@ -12752,7 +12752,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
     datePublished: '2026-05-17',
     dateModified: '2026-07-21',
     relatedComparisons: [
-      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen 2' },
+      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen2' },
       { slug: '/compare/garmin-r10-vs-rapsodo-mlm2pro/', label: 'Garmin R10 vs Rapsodo MLM2PRO' },
       { slug: '/rapsodo-mlm2pro-vs-garmin-r50-vs-square-golf/', label: 'Garmin R50 vs Rapsodo MLM2PRO' },
     ],
@@ -14026,7 +14026,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
     datePublished: '2026-06-06',
     dateModified: '2026-07-23',
     relatedComparisons: [
-      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen 2' },
+      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen2' },
       { slug: '/compare/garmin-r10-vs-rapsodo-mlm2pro/', label: 'Garmin R10 vs Rapsodo MLM2PRO' },
       { slug: '/rapsodo-mlm2pro-vs-garmin-r50-vs-square-golf/', label: 'Garmin R50 vs Rapsodo MLM2PRO' },
       { slug: '/compare/garmin-r10-vs-garmin-r50/', label: 'Garmin R10 vs R50' },
@@ -14102,7 +14102,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
     datePublished: '2026-06-06',
     dateModified: '2026-07-11',
     relatedComparisons: [
-      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen 2' },
+      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen2' },
       { slug: '/compare/garmin-r10-vs-rapsodo-mlm2pro/', label: 'Garmin R10 vs Rapsodo MLM2PRO' },
       { slug: '/rapsodo-mlm2pro-vs-garmin-r50-vs-square-golf/', label: 'Garmin R50 vs Rapsodo MLM2PRO' },
     ],
@@ -14177,7 +14177,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
     datePublished: '2026-06-06',
     dateModified: '2026-07-22',
     relatedComparisons: [
-      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen 2' },
+      { slug: '/compare/skytrak-plus-vs-flightscope-mevo-gen2/', label: 'SkyTrak+ vs FlightScope Mevo Gen2' },
       { slug: '/compare/garmin-r10-vs-rapsodo-mlm2pro/', label: 'Garmin R10 vs Rapsodo MLM2PRO' },
       { slug: '/rapsodo-mlm2pro-vs-garmin-r50-vs-square-golf/', label: 'Garmin R50 vs Rapsodo MLM2PRO' },
     ],

@@ -2930,7 +2930,7 @@ export const AFFILIATE: Record<string, {
     priceNote: 'Regular price $1,299. Switched to PlayBetter 15 November 2026: $1,149.00 in stock, the same figure Amazon was discounting to, so the reader pays no more and the link pays 5% on a 30-day cookie instead of 3% on one day.',
     label: 'See Today\'s Price →',
     imgSrc: '/images/products/flightscope-mevo-gen2.webp',
-    imgAlt: 'FlightScope Mevo Gen 2 Launch Monitor',
+    imgAlt: 'FlightScope Mevo Gen2 Launch Monitor',
     benefits: [
       '3D Doppler radar for indoor and outdoor accuracy',
       '20 data parameters — club path and face angle need the paid Pro Package',
