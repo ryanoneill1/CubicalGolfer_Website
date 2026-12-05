@@ -550,7 +550,11 @@ export const COMPARISONS: Comparison[] = [
   {
     slug:        'titleist-pro-v1-vs-kirkland-signature',
     toc: ['The numbers side by side', 'Playing both on course', 'Distance comparison', 'Greenside spin and control', 'Feel and durability', 'Is the Pro V1 worth $36 more', 'Which ball for your game'],
-    title:       'Pro V1 vs Kirkland Golf Ball — Worth the $36 Difference?',
+    // TITLE TEST, 5 Dec 2026 (see sprintF2 notes). Searchers type "kirkland
+    // vs pro v1"; this led with "Pro V1 vs Kirkland". Baseline 233 imp, 0 cl,
+    // p12.9. Revert to the line below if position has not improved by 2 Jan:
+    //   title:       'Pro V1 vs Kirkland Golf Ball — Worth the $36 Difference?',
+    title:       'Kirkland vs Pro V1 — Worth the $36 Difference?',
     description: 'Titleist Pro V1 ($58 a dozen) vs Kirkland Signature (about $22 a dozen), tested over 150 shots. Is the premium ball really worth four times the price?',
     productA:    'titleist-pro-v1',
     productB:    'kirkland-signature',
