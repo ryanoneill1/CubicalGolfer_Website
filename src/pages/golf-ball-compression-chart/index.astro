@@ -235,11 +235,27 @@ const datasetSchema = {
   },
   license: 'https://creativecommons.org/licenses/by/4.0/',
   dateModified: updatedOn,
-  distribution: {
-    '@type': 'DataDownload',
-    encodingFormat: 'application/pdf',
-    contentUrl: 'https://www.cubicalgolfer.com/downloads/golf-ball-compression-chart-2026.pdf',
-  },
+  /* The PDF was the only download until 5 Dec 2026. A PDF is a picture of a
+     dataset, not a dataset — the CSV and JSON are the versions someone can
+     actually cite, parse or check. All three are generated from balls.ts by
+     scripts/generate-data-downloads.ts, so none can drift from the table. */
+  distribution: [
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'application/pdf',
+      contentUrl: 'https://www.cubicalgolfer.com/downloads/golf-ball-compression-chart-2026.pdf',
+    },
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'text/csv',
+      contentUrl: 'https://www.cubicalgolfer.com/data/golf-ball-compression-2026.csv',
+    },
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'application/json',
+      contentUrl: 'https://www.cubicalgolfer.com/data/golf-ball-compression-2026.json',
+    },
+  ],
   variableMeasured: [
     { '@type': 'PropertyValue', name: 'Compression Rating', minValue: 34, maxValue: 102 },
     { '@type': 'PropertyValue', name: 'Price Per Dozen (USD)', minValue: 17, maxValue: 58 },
@@ -439,6 +455,24 @@ import { ROBOTS_INDEX } from '../../lib/seo';
       </div>
       <p class="provenance-note">
         <strong>Where these numbers come from.</strong> There is no industry-standard compression test, so two honest sources can disagree by 20 points or more on the same ball. Manufacturers publish figures from their own rigs; independent labs publish gauge readings from theirs. Titleist and Costco publish nothing at all. This chart uses the manufacturer’s published figure wherever one exists, and an independent measurement where none does — the <strong>Source</strong> column says which, ball by ball, so you can tell a published spec from a measured reading. Numbers from different scales should not be compared directly.
+      </p>
+      {/* Added 5 Dec 2026 (#203). The counts are derived, never typed: a
+        hardcoded "21 measured" goes stale the moment a source is added, and
+        a stale provenance claim is worse than none. Six balls carry no
+        attribution and this says so — a dataset that overstates its own
+        sourcing is not worth citing. */}
+      <p class="provenance-note provenance-note--cite">
+        <strong>Of the {balls.length} balls charted:</strong> {balls.filter((b: any) => /measured/i.test(b.source || '')).length} carry an independent gauge measurement,
+        {' '}{balls.filter((b: any) => /published/i.test(b.source || '')).length} carry the manufacturer's published figure, and
+        {' '}{balls.filter((b: any) => !b.source).length} carry no attribution and are shown with an em-dash in the Source column.
+      </p>
+      <p class="data-cite">
+        <strong>Use this data.</strong> Free under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a> — reuse it anywhere with attribution.
+        Download <a href="/data/golf-ball-compression-2026.csv" download>CSV</a> ·
+        <a href="/data/golf-ball-compression-2026.json" download>JSON</a> ·
+        <a href="/downloads/golf-ball-compression-chart-2026.pdf" download>PDF</a>
+        <br />
+        <span class="data-cite__how">Cite as: Cubical Golfer, &ldquo;Golf Ball Compression Chart 2026&rdquo;, cubicalgolfer.com/golf-ball-compression-chart/, updated {updatedOn}.</span>
       </p>
       <div style="overflow-x:auto;">
         <table id="compression-data" class="cmp-table" style="width:100%;"><caption class="sr-only">Complete Golf Ball Compression Chart (2026 Data)</caption>

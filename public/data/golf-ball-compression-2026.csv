@@ -1,0 +1,38 @@
+name,brand,compression,cover,price_per_dozen_usd,swing_speed_min_mph,swing_speed_max_mph,source,discontinued
+TaylorMade Noodle,TaylorMade,69,Ionomer,15,65,85,MyGolfSpy Ball Lab (measured),false
+Callaway Supersoft,Callaway,44,Ionomer,27,0,80,MyGolfSpy Ball Lab (measured),false
+Wilson DUO Soft+,Wilson,46,Ionomer,25,0,80,MyGolfSpy Ball Lab (measured),false
+Titleist TruFeel,Titleist,70,Ionomer,25,65,85,MyGolfSpy 2026 (measured),false
+TaylorMade Soft Response,TaylorMade,50,Ionomer,25,70,85,,false
+Bridgestone e12 Contact,Bridgestone,61,Ionomer,30,70,90,MyGolfSpy Ball Lab (measured),false
+Vice Drive,Vice,95,Ionomer,20,95,115,Vice Golf (published),false
+Amazon Basics Core Soft,Amazon Basics,55,Ionomer,18,70,90,MyGolfSpy Ball Lab (measured),false
+Srixon Soft Feel,Srixon,60,Ionomer,25,75,95,Srixon (published),false
+Vice Pro Soft,Vice,65,Urethane,27,80,95,,false
+Titleist Tour Soft,Titleist,88,Ionomer,40,88,105,MyGolfSpy Ball Lab (measured),false
+Titleist Velocity,Titleist,84,Ionomer,30,85,110,MyGolfSpy Ball Lab (measured),false
+Callaway Warbird,Callaway,68,Ionomer,22,80,100,Callaway (published),false
+Bridgestone Tour B RX,Bridgestone,75,Urethane,40,85,100,MyGolfSpy Ball Lab (measured),false
+Wilson Chaos,Wilson,70,Ionomer,12,85,100,,false
+Pinnacle Rush,Pinnacle,72,Ionomer,22,85,105,,true
+Srixon Q-Star Tour,Srixon,67,Urethane,40,85,100,MyGolfSpy Ball Lab (measured),false
+Bridgestone e9 Long Drive,Bridgestone,75,Ionomer,27,88,105,Bridgestone (published),false
+Callaway Chrome Soft,Callaway,75,Urethane,45,88,105,Callaway (published),false
+Kirkland Signature,Kirkland,92,Urethane,22,90,110,MyGolfSpy Ball Lab (measured),false
+Titleist AVX,Titleist,77,Urethane,45,90,110,MyGolfSpy Ball Lab (measured),false
+TaylorMade Tour Response,TaylorMade,73,Urethane,38,85,100,MyGolfSpy Ball Lab (measured),false
+Titleist Tour Speed,Titleist,78,Urethane,35,90,105,,true
+Vice Pro,Vice,90,Urethane,39,90,110,Vice Golf (published),false
+TaylorMade TP5,TaylorMade,87,Urethane,58,95,115,MyGolfSpy Ball Lab (measured),false
+Titleist Pro V1,Titleist,93,Urethane,58,90,115,MyGolfSpy Ball Lab (measured),false
+Wilson Staff Model,Wilson,96,Urethane,40,95,115,MyGolfSpy Ball Lab (measured),false
+Srixon Z-Star,Srixon,85,Urethane,50,90,115,MyGolfSpy Ball Lab (measured),false
+Callaway Chrome Tour,Callaway,91,Urethane,58,95,120,MyGolfSpy Ball Lab (measured),false
+Bridgestone Tour B XS,Bridgestone,87,Urethane,55,95,115,MyGolfSpy Ball Lab (measured),false
+Vice Pro Plus,Vice,100,Urethane,35,100,120,Vice Golf (published),false
+Titleist Pro V1x,Titleist,101,Urethane,58,100,130,MyGolfSpy Ball Lab (measured),false
+TaylorMade TP5x,TaylorMade,97,Urethane,45,100,130,TaylorMade (published),false
+Bridgestone Tour B X,Bridgestone,98,Urethane,55,100,130,MyGolfSpy Ball Lab (measured),false
+Maxfli Tour X,Maxfli,100,Urethane,35,105,130,,false
+Maxfli Tour S,Maxfli,85,Urethane,40,85,100,Maxfli (published),false
+Srixon Z-Star XV,Srixon,102,Urethane,55,105,130,Srixon (published),false

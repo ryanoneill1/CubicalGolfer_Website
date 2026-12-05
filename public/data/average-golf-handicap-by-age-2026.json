@@ -1,0 +1,51 @@
+{
+  "name": "Average Golf Handicap by Age and Gender",
+  "description": "Average Handicap Index across six age bands for men and women, from the USGA 2025 Golf Scorecard.",
+  "url": "https://www.cubicalgolfer.com/average-golf-handicap/",
+  "creator": "Cubical Golfer",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "citation": "Cubical Golfer, \"Average Golf Handicap by Age and Gender\", https://www.cubicalgolfer.com/average-golf-handicap/",
+  "primarySource": {
+    "publisher": "United States Golf Association",
+    "title": "2025 Golf Scorecard",
+    "url": "https://www.usga.org/content/usga/home-page/handicapping/world-handicap-system/2024-revision/25-golf-scorecard.html",
+    "note": "The USGA publishes the overall averages and the index distribution. It does not publish an official age breakdown; the age bands here are compiled by Cubical Golfer from USGA handicapping statistics and are attributed as such."
+  },
+  "fields": [
+    "age_group",
+    "men_average_handicap_index",
+    "women_average_handicap_index"
+  ],
+  "bands": [
+    {
+      "ageGroup": "20–29",
+      "menAverageHandicapIndex": 12.1,
+      "womenAverageHandicapIndex": 24.1
+    },
+    {
+      "ageGroup": "30–39",
+      "menAverageHandicapIndex": 13.4,
+      "womenAverageHandicapIndex": 26.3
+    },
+    {
+      "ageGroup": "40–49",
+      "menAverageHandicapIndex": 14,
+      "womenAverageHandicapIndex": 27
+    },
+    {
+      "ageGroup": "50–59",
+      "menAverageHandicapIndex": 14.8,
+      "womenAverageHandicapIndex": 28.4
+    },
+    {
+      "ageGroup": "60–69",
+      "menAverageHandicapIndex": 15.6,
+      "womenAverageHandicapIndex": 30.2
+    },
+    {
+      "ageGroup": "70+",
+      "menAverageHandicapIndex": 17.2,
+      "womenAverageHandicapIndex": 33.1
+    }
+  ]
+}

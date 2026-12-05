@@ -1007,6 +1007,11 @@ export const ARTICLES: Article[] = [
       name: 'Average Golf Handicap by Age and Gender — USGA 2025',
       description: 'Average golf handicap index across six age bands for men and women, from the USGA 2025 Golf Scorecard, with the USGA index distribution ranges.',
       keywords: ['average golf handicap', 'handicap by age', 'USGA handicap index'],
+      // Added 5 Dec 2026 (#203). Generated from the age-band table in this
+      // record's own section body, so the download cannot disagree with the
+      // table a reader is looking at.
+      csv:  '/data/average-golf-handicap-by-age-2026.csv',
+      json: '/data/average-golf-handicap-by-age-2026.json',
     },
     recGearNote: 'The one tracker that logs every shot without you doing anything: screw the sensors into your grip ends once and the rest of the season records itself.',
     quickAnswerProduct: 'arccos-caddie-sensors',

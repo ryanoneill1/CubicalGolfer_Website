@@ -113,7 +113,7 @@ export interface Article {
   // absent, so no existing record changes. dateModified is NOT a field here
   // on purpose — the template passes the resolved article.dateModified, so a
   // dataset date cannot drift from the page date.
-  dataset?: { name: string; description: string; keywords?: string[]; pdf?: string };
+  dataset?: { name: string; description: string; keywords?: string[]; pdf?: string; csv?: string; json?: string };
   updateLog?:    Array<{ date: string; note: string }>;  // Visible changelog
   sources?:      Array<{ label: string; url: string }>;  // External citation links
   faq?:          FAQItem[];

@@ -386,7 +386,7 @@ export function collectionPageSchema(opts: {
 // exists for this dataset, which is how the compression chart surfaces for
 // "...chart pdf" queries — the site's highest-CTR query class at 17.8%,
 // against a 1.5% site average, because an AI Overview cannot hand over a file.
-export function datasetSchema(opts: { name: string; description: string; url: string; dateModified?: string; keywords?: string[]; pdf?: string }): object {
+export function datasetSchema(opts: { name: string; description: string; url: string; dateModified?: string; keywords?: string[]; pdf?: string; csv?: string; json?: string }): object {
   return {
     '@context': 'https://schema.org',
     '@type': 'Dataset',
@@ -397,7 +397,18 @@ export function datasetSchema(opts: { name: string; description: string; url: st
     license: `${DOMAIN}/terms/`,
     dateModified: opts.dateModified,
     keywords: opts.keywords,
-    ...(opts.pdf ? { distribution: { '@type': 'DataDownload', encodingFormat: 'application/pdf', contentUrl: `${DOMAIN}${opts.pdf}` } } : {}),
+    /* 5 Dec 2026 — distribution became a LIST. A Dataset whose only download
+       is a PDF is not really machine-readable, and the AI Overviews quoting our
+       compression figures credit sites that publish plainer data. Order is
+       pdf, csv, json; any subset may be omitted. */
+    ...(() => {
+      const d = [
+        opts.pdf  && { '@type': 'DataDownload', encodingFormat: 'application/pdf', contentUrl: `${DOMAIN}${opts.pdf}` },
+        opts.csv  && { '@type': 'DataDownload', encodingFormat: 'text/csv',        contentUrl: `${DOMAIN}${opts.csv}` },
+        opts.json && { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${DOMAIN}${opts.json}` },
+      ].filter(Boolean);
+      return d.length ? { distribution: d } : {};
+    })(),
   };
 }
 
