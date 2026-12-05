@@ -4,7 +4,13 @@ import { SWING_SPEEDS as speeds } from '../../data/swing-speeds';
 import { effectiveDateModified } from '../../lib/freshness';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getAffiliateLink } from '../../data/affiliate-links';
-import { breadcrumbSchema, faqSchema , datasetSchema } from '../../lib/schema';
+import { articleSchema, breadcrumbSchema, faqSchema , datasetSchema } from '../../lib/schema';
+
+/* One resolved date for this page, read by the Dataset schema, the Article
+   schema and the visible dateline below. Authored stamp is 2026-07-09;
+   effectiveDateModified takes the later of that and the content-hash lastmod,
+   so it moves forward when the page actually changes and never backward. */
+const updated = effectiveDateModified('/golf-swing-speed-chart/', '2026-07-09');
 
 const meta = {
   title: 'Golf Swing Speed Chart 2026 — By Club + Free PDF',
@@ -29,8 +35,27 @@ const faq = [
   { q: 'What shaft flex should I use for my swing speed?', a: 'Under 75 mph: Ladies or Senior flex. 75-85 mph: Senior or Regular flex. 85-95 mph: Regular flex. 95-105 mph: Stiff flex. 105+ mph: Extra Stiff. Most weekend golfers play shafts that are too stiff — if you are between flex categories, go with the softer option.' },
 ];
 
+const chartImageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ImageObject',
+  contentUrl: 'https://www.cubicalgolfer.com/images/charts/golf-swing-speed-chart-2026.webp',
+  url: 'https://www.cubicalgolfer.com/golf-swing-speed-chart/',
+  width: 1200,
+  height: 675,
+  name: 'Golf Swing Speed Chart 2026',
+  caption: 'Golf swing speed chart 2026: clubhead speed in mph for driver, 3-wood, 4-hybrid, 5-iron, 7-iron, 9-iron, pitching wedge and sand wedge across tour pro, scratch, mid-handicap, high-handicap and senior skill levels',
+  creditText: 'CubicalGolfer.com',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  acquireLicensePage: 'https://www.cubicalgolfer.com/golf-swing-speed-chart/',
+};
+
 const schemas = [
-  datasetSchema({ name: 'Golf Swing Speed Chart — Averages by Age & Handicap', description: 'Average driver swing speeds by age group, gender, and handicap band.', url: '/golf-swing-speed-chart/', dateModified: effectiveDateModified('/golf-swing-speed-chart/', '2026-07-09'), keywords: ['swing speed', 'driver speed by age'], pdf: '/downloads/golf-swing-speed-chart.pdf' }),breadcrumbSchema(meta.breadcrumbs), faqSchema(faq)];
+  chartImageSchema,
+  datasetSchema({ name: 'Golf Swing Speed Chart — Clubhead Speed by Club and Skill Level', description: 'Average clubhead speed in mph for all 11 clubs across five skill levels, from tour professional to senior.', url: '/golf-swing-speed-chart/', dateModified: updated, keywords: ['swing speed', 'clubhead speed by club', 'driver swing speed'], pdf: '/downloads/golf-swing-speed-chart.pdf' }),
+  articleSchema({ headline: meta.title, description: meta.description, datePublished: '2026-07-09', dateModified: updated, url: meta.canonical }),
+  breadcrumbSchema(meta.breadcrumbs),
+  faqSchema(faq),
+];
 
 import EarlyDisclosure from '../../components/EarlyDisclosure.astro';
 import { ROBOTS_INDEX } from '../../lib/seo';
@@ -50,6 +75,15 @@ import { ROBOTS_INDEX } from '../../lib/seo';
       <h1>Golf Swing Speed Chart by Club — Driver Through Wedge</h1>
       <EarlyDisclosure />
       <p class="art-excerpt" style="color:rgba(255,255,255,.85);">Average swing speeds in mph by club type and skill level. Data compiled from Trackman averages and our own launch monitor testing across 500+ golfer sessions.</p>
+      {/* Added 5 Dec 2026. This page was the only one of our four chart pages
+        showing readers no date at all — the sitemap knew when it changed and
+        the reader did not. Classed, not inline-styled: see the ratchet note
+        at the top of this sprint. */}
+      <p class="art-freshness art-freshness--hero">Updated: {updated} · Data from swing-speeds.ts</p>
+      <div class="hero-byline">
+        <img src="/images/ryan-author-photo.webp" alt="Ryan O., Cubical Golfer founder and gear editor" width="44" height="44" loading="lazy" class="author-box__avatar" onerror="this.style.display='none'" />
+        <span class="hero-byline__text">By Ryan O. · 10 handicap · <a href="/how-we-test/">How we test</a></span>
+      </div>
     </header>
 
     <div class="quick-answer-box">
@@ -60,6 +94,19 @@ import { ROBOTS_INDEX } from '../../lib/seo';
     </div>
 
 
+    {/* Added 5 Dec 2026. Generated from swing-speeds.ts by
+      scripts/generate-swing-speed-chart-image.ts, so the picture and the table
+      above can never disagree. The three other chart pages have had one of
+      these since Sprint 192; this page had no image at all. */}
+    <figure class="chart-figure">
+      <img src="/images/charts/golf-swing-speed-chart-2026.webp"
+           alt="Golf swing speed chart 2026 — clubhead speed in mph for driver through sand wedge across tour pro, scratch, mid-handicap, high-handicap and senior levels"
+           width="1200" height="675" loading="lazy" decoding="async" />
+      <figcaption>
+        Clubhead speed by club and skill level. <a href="/images/charts/golf-swing-speed-chart-2026-full.webp">Open the full chart</a> for all 11 clubs, or <a href="/downloads/golf-swing-speed-chart.pdf">download the printable PDF</a>.
+      </figcaption>
+    </figure>
+
     <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#FAF8F2;border:1px solid #E5E0D5;border-radius: var(--r2);padding:16px 18px;margin:22px 0;">
       <div>
         <p style="margin:0;font-weight:700;font-size:16px;color:#1a1a1a;">Download the Golf Swing Speed Chart (PDF)</p>
@@ -69,9 +116,23 @@ import { ROBOTS_INDEX } from '../../lib/seo';
     </div>
 
 
+    <nav class="toc" aria-label="Table of contents">
+      <p class="toc-heading">In this guide</p>
+      <ol>
+        <li><a href="#read-chart">How to Read This Chart</a></li>
+        <li><a href="#equipment">Why Swing Speed Matters for Equipment</a></li>
+        <li><a href="#increase-speed">How to Increase Your Swing Speed</a></li>
+        <li><a href="#shaft-flex">Shaft Flex by Swing Speed</a></li>
+        <li><a href="#ratio-ladder">Swing Speed by Club: The Ratio Ladder</a></li>
+        <li><a href="#measure-accurately">How to Measure Your Swing Speed Accurately</a></li>
+        <li><a href="#speed-and-age">Swing Speed and Age</a></li>
+        <li><a href="#faq">Frequently Asked Questions</a></li>
+      </ol>
+    </nav>
+
     <section>
       <div class="comparison-table-wrapper">
-        <table class="cmp-table" style="width:100%;"><caption class="sr-only">Golf swing speed data</caption>
+        <table class="cmp-table"><caption class="sr-only">Golf swing speed data</caption>
           <thead>
             <tr>
               <th scope="col">Club</th>
@@ -99,28 +160,28 @@ import { ROBOTS_INDEX } from '../../lib/seo';
     </section>
 
     <section>
-      <h2>How to Read This Chart</h2>
+      <h2 id="read-chart">How to Read This Chart</h2>
       <p>These are club head speed averages, not ball speed. Ball speed is typically 1.45-1.50x your club head speed for a driver (the "smash factor"). A 93 mph driver swing speed produces roughly 135-140 mph ball speed and 210-220 yards of carry.</p>
       <p>Notice how speed decreases predictably as clubs get shorter. Your 7-iron swing speed is roughly 77% of your driver speed. If your 7-iron speed is significantly higher or lower than this ratio, it suggests a swing inconsistency worth investigating with a <a href="/best-golf-launch-monitors-2026/">launch monitor</a> or instructor.</p>
       <p>The "Mid (10-18)" column represents the typical weekend golfer. If your speeds match this column, you are swinging at an average pace for your handicap range. If you are significantly slower, focus on <a href="/office-to-golf-course-playbook/">flexibility</a> and technique before chasing speed with training aids.</p>
     </section>
 
     <section>
-      <h2>Why Swing Speed Matters for Equipment</h2>
+      <h2 id="equipment">Why Swing Speed Matters for Equipment</h2>
       <p>Swing speed determines three critical equipment decisions: <strong>shaft flex</strong> (too stiff reduces distance, too soft reduces accuracy), <strong>golf ball compression</strong> (your speed must match the ball's compression for optimal energy transfer), and <strong>driver loft</strong> (slower speeds need more loft to maximize carry).</p>
       <p>Use our <a href="/golf-ball-compression-chart/">compression chart</a> to match your driver speed to the right ball. Use the <a href="/golf-club-distance-chart/">distance chart</a> to see expected carry distances at your speed. And if you are choosing between shaft flex options, the chart above tells you exactly where you fall.</p>
       <p>The most common mistake: weekend golfers play shafts that are too stiff and driver lofts that are too low because they overestimate their swing speed. If you have never measured your speed on a launch monitor, assume you are 5-10 mph slower than you think. This is not an insult — it is physics, and playing the right flex for your actual speed will gain you 10-15 yards with no swing change.</p>
     </section>
 
     <section>
-      <h2>How to Increase Your Swing Speed</h2>
+      <h2 id="increase-speed">How to Increase Your Swing Speed</h2>
       <p><strong>Flexibility (biggest gain):</strong> A proper <a href="/office-to-golf-course-playbook/">pre-round stretching routine</a> can add 3-5 mph immediately by allowing a fuller shoulder turn. Over time, regular flexibility work adds 5-8 mph. This is the cheapest, most effective speed gain available.</p>
       <p><strong>Speed training (moderate gain):</strong> Products like SuperSpeed Golf (3 weighted clubs, $140) and The Stack System ($299) use overspeed training to increase your neuromuscular speed ceiling. Typical gains are 5-8 mph over 6-8 weeks of consistent training. See our <a href="/best-swing-speed-trainer-over-40/">best speed trainers</a> review.</p>
       <p><strong>Equipment (small gain):</strong> A properly fitted driver with the right shaft flex and loft optimizes your existing speed but rarely adds speed itself. A lighter shaft (50-55g vs 65g) can add 1-2 mph. The diminishing returns here are real — always prioritize flexibility and training over equipment for speed gains.</p>
     </section>
 
     <section>
-      <h2>Shaft Flex by Swing Speed</h2>
+      <h2 id="shaft-flex">Shaft Flex by Swing Speed</h2>
       <p>Once you know your driver speed from the chart above, shaft flex is the first equipment decision it should drive. The bands below are the industry's common starting points — but note that flex is <strong>not standardized</strong> between manufacturers. One company's stiff can play like another's regular, which is why a fitting always beats a chart.</p>
       <table class="cmp-table" style="max-width:560px;">
         <caption class="sr-only">Recommended shaft flex by driver swing speed</caption>
@@ -137,7 +198,7 @@ import { ROBOTS_INDEX } from '../../lib/seo';
     </section>
 
     <section>
-      <h2>Swing Speed by Club: The Ratio Ladder</h2>
+      <h2 id="ratio-ladder">Swing Speed by Club: The Ratio Ladder</h2>
       <p>Your driver speed sets the ceiling, and every other club scales down from it in a surprisingly consistent pattern. Knowing the ratios lets you sanity-check any single measurement — and explains why chasing driver speed alone doesn't fix iron distances.</p>
       <table class="cmp-table" style="max-width:520px;">
         <caption class="sr-only">Typical swing speed as a percentage of driver speed, by club</caption>
@@ -168,7 +229,7 @@ import { ROBOTS_INDEX } from '../../lib/seo';
     </section>
 
     <section>
-      <h2>How to Measure Your Swing Speed Accurately</h2>
+      <h2 id="measure-accurately">How to Measure Your Swing Speed Accurately</h2>
       <p>One swing tells you almost nothing — speed varies 3-6 mph shot to shot even for consistent players. The protocol that produces a trustworthy number: warm up fully, then hit <strong>10 driver swings at your normal on-course effort</strong> (not hero swings), throw out the fastest and slowest, and average the remaining eight.</p>
       <div class="buy-row">
         <p class="buy-row__lead">Measure it at home:</p>
@@ -187,7 +248,7 @@ import { ROBOTS_INDEX } from '../../lib/seo';
     </section>
 
     <section>
-      <h2>Swing Speed and Age: What to Actually Expect</h2>
+      <h2 id="speed-and-age">Swing Speed and Age: What to Actually Expect</h2>
       <p>The age bands in the chart reflect a pattern seen consistently across measured populations: speed peaks in a golfer's 20s and early 30s, holds through the 40s for players who stay active, and then declines gradually — the commonly observed rate is somewhere around half a mph to a full mph per year after 50, with enormous individual variation. The variation is the point. The decline is driven far more by lost rotation and flexibility than by lost strength, which means it is the most trainable part of aging in golf.</p>
       <p>Practically, that changes the goal by decade. In your 30s and 40s, speed training builds a ceiling worth keeping. From the 50s on, the highest-return work is mobility — thoracic rotation and hip turn — because preserving a full backswing protects more speed than any gym session adds. Golfers in their 60s and 70s who maintain rotation routinely out-swing sedentary players twenty years younger, and equipment does the rest: the right flex, more loft, and a compression-matched ball recover most of what the calendar takes.</p>
     </section>

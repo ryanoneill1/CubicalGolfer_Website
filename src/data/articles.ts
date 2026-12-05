@@ -997,6 +997,17 @@ export const ARTICLES: Article[] = [
   {
     id: 'handicap',
     slug: '/average-golf-handicap/',
+    // Added 5 Dec 2026. This page publishes the USGA 2025 Golf Scorecard
+    // figures across six age bands for each gender and had no Dataset markup,
+    // while our two chart pages that do have it rank best. That is
+    // correlation, not proof — the reason to add it is that the page really
+    // does publish a dataset. No figure is repeated here: the table in the
+    // section body stays the single source.
+    dataset: {
+      name: 'Average Golf Handicap by Age and Gender — USGA 2025',
+      description: 'Average golf handicap index across six age bands for men and women, from the USGA 2025 Golf Scorecard, with the USGA index distribution ranges.',
+      keywords: ['average golf handicap', 'handicap by age', 'USGA handicap index'],
+    },
     recGearNote: 'The one tracker that logs every shot without you doing anything: screw the sensors into your grip ends once and the rest of the season records itself.',
     quickAnswerProduct: 'arccos-caddie-sensors',
     ogImage: 'https://www.cubicalgolfer.com/images/og/average-golf-handicap.jpg',
@@ -10848,7 +10859,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
         pros: ['No subscription', 'Camera-based (great indoors)', 'Club data included', 'Accurate spin readings'],
         cons: ['Newer brand — less track record', 'App still maturing'],
       },
-      { h2: '3-Year Cost Comparison', body: "Here is what each monitor actually costs when you include subscription fees over 3 years of ownership:\n\nShot Scope LM1: $199 + $0 = $199\nSwing Caddie SC4 Pro: $599 + $0 = $599\nSquare Golf: $699 + $0 = $699\nGarmin R10: $490 + $297 = $787\nRapsodo MLM2PRO: $599 + $597 = $1,196\nFlightScope Mevo Gen2: $1,299 + $0 = $1,299\n\nThe Mevo Gen2 and MLM2PRO cost nearly the same over 3 years, but the Mevo gives you 20 parameters versus 12 and includes 8 E6 courses outright. Neither charges a subscription; the Mevo's optional Pro Package is a one-time upgrade, not a recurring fee.\n\nIf you can wait until late November, our <a href=\"/black-friday-golf-deals/\">Black Friday golf deals</a> page lists the checked pre-sale price of the launch monitors we recommend — the number a real discount has to beat." , items: [
+      { h2: '3-Year Cost Comparison', body: "Here is what each monitor actually costs when you include subscription fees over 3 years of ownership. Same six figures as before, tabulated so the subscription column is readable at a glance rather than buried in a list:\n\n<div class=\"comparison-table-wrapper\"><table class=\"cmp-table\"><caption class=\"sr-only\">Three-year cost of ownership including subscription fees</caption><thead><tr><th scope=\"col\">Monitor</th><th class=\"cmp-num\" scope=\"col\">Device</th><th class=\"cmp-num\" scope=\"col\">3 yrs of fees</th><th class=\"cmp-num\" scope=\"col\">3-year total</th></tr></thead><tbody><tr><td class=\"cmp-rowname\">Shot Scope LM1</td><td class=\"cmp-num\">$199</td><td class=\"cmp-num\">$0</td><td class=\"cmp-num\">$199</td></tr><tr><td class=\"cmp-rowname\">Swing Caddie SC4 Pro</td><td class=\"cmp-num\">$599</td><td class=\"cmp-num\">$0</td><td class=\"cmp-num\">$599</td></tr><tr><td class=\"cmp-rowname\">Square Golf</td><td class=\"cmp-num\">$699</td><td class=\"cmp-num\">$0</td><td class=\"cmp-num\">$699</td></tr><tr><td class=\"cmp-rowname\">Garmin R10</td><td class=\"cmp-num\">$490</td><td class=\"cmp-num\">$297</td><td class=\"cmp-num\">$787</td></tr><tr><td class=\"cmp-rowname\">Rapsodo MLM2PRO</td><td class=\"cmp-num\">$599</td><td class=\"cmp-num\">$597</td><td class=\"cmp-num\">$1,196</td></tr><tr><td class=\"cmp-rowname\">FlightScope Mevo Gen2</td><td class=\"cmp-num\">$1,299</td><td class=\"cmp-num\">$0</td><td class=\"cmp-num\">$1,299</td></tr></tbody></table></div>\n\nThe Mevo Gen2 and MLM2PRO cost nearly the same over 3 years, but the Mevo gives you 20 parameters versus 12 and includes 8 E6 courses outright. Neither charges a subscription; the Mevo's optional Pro Package is a one-time upgrade, not a recurring fee.\n\nIf you can wait until late November, our <a href=\"/black-friday-golf-deals/\">Black Friday golf deals</a> page lists the checked pre-sale price of the launch monitors we recommend — the number a real discount has to beat." , items: [
         { name: 'Shot Scope LM1 ($199.99)', desc: '$199 over three years. Cheapest total cost of anything in the table.', rating: 4.3, affiliateKey: 'shot-scope-lm1' },
         { name: 'Swing Caddie SC4 Pro ($599.99)', desc: '$599 over three years — the same three-year outlay as a Rapsodo MLM2PRO at half the sticker, because none of it is subscription.', rating: 4.4, affiliateKey: 'swing-caddie-sc4-pro' },
         { name: 'Square Golf ($699)', desc: '$699 over three years, and the cheapest unit in the table with real simulator software included.', rating: 4.4, affiliateKey: 'square-golf-launch-monitor' },

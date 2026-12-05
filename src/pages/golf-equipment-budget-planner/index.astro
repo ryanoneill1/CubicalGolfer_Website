@@ -64,7 +64,10 @@ const products = {
       <a href="/gear-reviews/">Gear Reviews</a><span class="bc-sep" aria-hidden="true">›</span>
       <span aria-current="page">Budget Planner</span>
     </nav>
-    <p class="art-freshness" style="color:rgba(255,255,255,.6);">Updated May 2026 · Interactive Tool</p>
+    {/* Was the hardcoded "Updated May 2026" — one of six pages carrying it,
+      five of which I missed on the first pass because the date guard could
+      not see month-name dates. Resolved value now. */}
+    <p class="art-freshness art-freshness--hero">Updated: {effectiveDateModified('/golf-equipment-budget-planner/')} · Interactive Tool</p>
     <h1>Golf Equipment Budget Planner — What to Buy First</h1>
     <p class="art-excerpt" style="color:rgba(255,255,255,.85);">Pick your total budget. We'll show you exactly what to buy, in what order, with specific products and prices. Every recommendation tested by us.</p>
     <div class="author-box">

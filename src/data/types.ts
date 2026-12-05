@@ -107,6 +107,13 @@ export interface Article {
   // third-party testing — the page then says exactly that instead, and names
   // the outlets in `sources`. Mirrors Comparison.tested.
   tested?:       boolean;
+  // Dataset schema for articles that publish a real statistical table.
+  // Added 5 Dec 2026 for /average-golf-handicap/, which publishes 12 USGA
+  // age/gender bands and had no Dataset markup. Optional and inert when
+  // absent, so no existing record changes. dateModified is NOT a field here
+  // on purpose — the template passes the resolved article.dateModified, so a
+  // dataset date cannot drift from the page date.
+  dataset?: { name: string; description: string; keywords?: string[]; pdf?: string };
   updateLog?:    Array<{ date: string; note: string }>;  // Visible changelog
   sources?:      Array<{ label: string; url: string }>;  // External citation links
   faq?:          FAQItem[];

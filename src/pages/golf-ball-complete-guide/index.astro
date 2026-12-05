@@ -75,7 +75,10 @@ import { ROBOTS_INDEX } from '../../lib/seo';
       <a href="/gear-reviews/">Gear Reviews</a><span class="bc-sep" aria-hidden="true">›</span>
       <span aria-current="page">Golf Ball Guide</span>
     </nav>
-    <p class="art-freshness" style="color:rgba(255,255,255,.6);">Updated May 2026 · Comprehensive Guide</p>
+    {/* Was the hardcoded "Updated May 2026" — one of six pages carrying it,
+      five of which I missed on the first pass because the date guard could
+      not see month-name dates. Resolved value now. */}
+    <p class="art-freshness art-freshness--hero">Updated: {effectiveDateModified('/golf-ball-complete-guide/')} · Comprehensive Guide</p>
     <h1>Golf Ball Guide — Find Your Perfect Ball by Swing Speed</h1>
     <EarlyDisclosure />
     <p class="art-excerpt" style="color:rgba(255,255,255,.85);">Everything you need to know about golf balls: compression, covers, construction, and the right ball for your swing speed and handicap. Plus links to every golf ball guide on the site.</p>

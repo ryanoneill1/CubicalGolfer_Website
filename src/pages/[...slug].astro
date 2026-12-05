@@ -25,7 +25,7 @@ import { getSkipIf } from '../lib/skip-if';
 import { ARTICLES }  from '../data/articles';
 import { COMPARISONS } from '../data/comparisons';
 import { articleMeta } from '../lib/seo';
-import { articleSchema, faqSchema, breadcrumbSchema, howToSchema, buyingGuideProductSchema, reviewSchema, roundupItemListSchema } from '../lib/schema';
+import { articleSchema, faqSchema, breadcrumbSchema, howToSchema, buyingGuideProductSchema, reviewSchema, roundupItemListSchema, datasetSchema } from '../lib/schema';
 import { getMergedRelated, brandHubsFor } from '../lib/linking';
 import { getAffiliateLink } from '../data/affiliate-links';
 import { PRODUCT_DISPLAY } from '../data/product-names';
@@ -69,6 +69,19 @@ const schemas: object[] = [
   articleSchema(article),
   breadcrumbSchema(meta.breadcrumbs),
 ];
+/* Dataset schema for records that declare one. The date comes from the
+   resolved article.dateModified rather than the record, so it agrees with the
+   dateline and the Article schema by construction. */
+if (article.dataset) {
+  schemas.push(datasetSchema({
+    name:         article.dataset.name,
+    description:  article.dataset.description,
+    url:          article.slug,
+    dateModified: article.dateModified,
+    keywords:     article.dataset.keywords,
+    pdf:          article.dataset.pdf,
+  }));
+}
 if (article.faq && article.faq.length > 0) {
   schemas.push(faqSchema(article.faq));
 }
@@ -721,7 +734,13 @@ import Icon from '../components/Icon.astro';
       <details class="update-log" style="margin:16px 0 24px;border:1px solid var(--border);border-radius: var(--r2);background:#fff;font-size:16px;">
         <summary style="padding:10px 16px;cursor:pointer;font-weight:600;color:var(--muted);list-style:none;display:flex;align-items:center;gap:8px;">
           <Icon name="clipboard" />
-          Update Log — last updated {article.updateLog[0].date}
+          {/* 5 Dec 2026: was updateLog[0].date, the newest hand-written entry,
+            which disagreed with the dateline on any page where bytes changed
+            without someone writing a note — "Dec 5" vs "Apr 16" on the launch
+            monitor roundup. article.dateModified is the resolved content date
+            the dateline already prints, so the two can no longer differ.
+            Entry dates below are untouched: they are the actual log. */}
+          Update Log — last updated {article.dateModified}
           <span style="margin-left:auto;font-size:16px;color:var(--muted);opacity:.6;">▼</span>
         </summary>
         <div style="padding:4px 16px 14px;border-top:1px solid var(--border);">

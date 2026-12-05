@@ -22,7 +22,18 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-const CEILING = 1182;   // Sprint 205: 1225 → 1185 (five brand charts migrated to .brand-chart-*
+const CEILING = 1174;   // Sprint F (5 Dec 2026): 1182 → 1174. Eight provably redundant inline
+                       // styles drained — 2x style="width:100%" on .cmp-table, which
+                       // global.css:507 already sets (a literal no-op), and 6x the hero dateline
+                       // colour, now .art-freshness--hero. Nothing new was added: this sprint's
+                       // markup is classed. The first attempt added 5 and failed at 1187, which
+                       // is this ratchet doing its job.
+                       // Six more instances remain in four files and were LEFT ALONE: draining
+                       // them site-wide moved twelve pages' content hashes, which moved twelve
+                       // visible "Updated" dates — one by 47 days — for a refactor readers
+                       // cannot see. Sprint 149 hit the same thing on cookie-policy. Tidying is
+                       // not worth misdating a page; drain them in a sprint that edits them.
+                       // Sprint 205: 1225 → 1185 (five brand charts migrated to .brand-chart-*
                        // classes). Sprint 283: 1185 → 1182 — the distance chart's gapping
                        // buttons moved to the .buy-row classes that already existed for the
                        // compression chart, so two buy rows on that page are now the same

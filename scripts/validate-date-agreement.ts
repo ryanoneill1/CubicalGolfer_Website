@@ -64,6 +64,33 @@ for (const file of walk('dist')) {
     ...[...html.matchAll(/"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})/g)].map(m => m[1]),
     ...[...html.matchAll(/article:modified_time"\s+content="(\d{4}-\d{2}-\d{2})/g)].map(m => m[1]),
     ...[...html.matchAll(/(?:Updated|Last updated)[:\s]*<?\/?[a-z]*>?\s*(\d{4}-\d{2}-\d{2})/g)].map(m => m[1]),
+    /* 5 Dec 2026 — month-name dates in the PAGE DATELINE only.
+       Six pages printed "Updated May 2026" beside sitemap entries from October
+       to December and this guard never saw any of them: every pattern above
+       requires an ISO date, so dates.length stayed 0 and those pages were
+       skipped by the length check below rather than flagged. Seven months of
+       reader-visible drift, including on the highest-impression page on the
+       site, missed by the guard written to catch exactly that.
+
+       SCOPED TO .art-freshness ON PURPOSE. My first version matched the bare
+       words anywhere in the HTML and failed the build on 111 pages, because
+       BaseLayout's footer carries the site-wide boilerplate "Last updated
+       December 2026." on all 351 pages, and 50 more pages carry a
+       month-precision "Last updated: June 2026." in prose. Neither is a page
+       dateline and neither should be compared against a sitemap entry. The
+       dateline is what this guard is about, and .art-freshness is what marks
+       it. A guard that fires on boilerplate gets switched off, which is worse
+       than a guard with a hole.
+
+       Normalised to the FIRST of the month, the earliest the string can mean:
+       it can only make a stale badge look staler, never fresher, so the check
+       cannot be fooled into passing something it should fail. */
+    ...[...html.matchAll(/class="art-freshness[^"]*"[^>]*>\s*(?:Updated|Last updated)[:\s]*(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{4})/g)]
+      .map(m => {
+        const mm = String(['january','february','march','april','may','june','july',
+          'august','september','october','november','december'].indexOf(m[1].toLowerCase()) + 1).padStart(2, '0');
+        return `${m[2]}-${mm}-01`;
+      }),
   ];
   if (!dates.length) continue;
   checked++;

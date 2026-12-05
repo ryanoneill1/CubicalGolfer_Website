@@ -62,7 +62,10 @@ import { ROBOTS_INDEX } from '../../lib/seo';
       <a href="/golf-tech/">Golf Tech</a><span class="bc-sep" aria-hidden="true">›</span>
       <span aria-current="page">Launch Monitor Guide</span>
     </nav>
-    <p class="art-freshness" style="color:rgba(255,255,255,.6);">Updated May 2026 · Comprehensive Guide</p>
+    {/* Was the hardcoded "Updated May 2026" — one of six pages carrying it,
+      five of which I missed on the first pass because the date guard could
+      not see month-name dates. Resolved value now. */}
+    <p class="art-freshness art-freshness--hero">Updated: {effectiveDateModified('/launch-monitor-buying-guide/')} · Comprehensive Guide</p>
     <h1>Launch Monitor Buying Guide — Every Monitor Compared</h1>
     <EarlyDisclosure />
     <p class="art-excerpt" style="color:rgba(255,255,255,.85);">Every golf launch monitor from $199 to $22,000 compared for accuracy, subscriptions, simulator compatibility, and total 3-year cost. Find the right one for your game and budget.</p>

@@ -73,7 +73,10 @@ import { ROBOTS_INDEX } from '../../lib/seo';
       <a href="/golf-tech/">Golf Tech</a><span class="bc-sep" aria-hidden="true">›</span>
       <span aria-current="page">Golf Simulator Guide</span>
     </nav>
-    <p class="art-freshness" style="color:rgba(255,255,255,.6);">Updated May 2026 · Comprehensive Guide</p>
+    {/* Was the hardcoded "Updated May 2026" — one of six pages carrying it,
+      five of which I missed on the first pass because the date guard could
+      not see month-name dates. Resolved value now. */}
+    <p class="art-freshness art-freshness--hero">Updated: {effectiveDateModified('/golf-simulator-complete-guide/')} · Comprehensive Guide</p>
     <h1>Complete Golf Simulator Guide — From $700 to $10,000</h1>
     <EarlyDisclosure />
     <p class="art-excerpt" style="color:rgba(255,255,255,.85);">Everything you need to build a home golf simulator at any budget. Room requirements, monitors, projectors, screens, mats, software, and total costs — all in one guide.</p>

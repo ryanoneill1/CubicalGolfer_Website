@@ -2331,6 +2331,38 @@ main section > p, main section ul, main section ol {
  * of digits wobble. The header moves with its column so the two never disagree.
  * Which columns qualify is decided at build time — see src/lib/table-align.ts. */
 .cmp-table { font-variant-numeric: tabular-nums; }
+
+/* ── Sprint F, 5 Dec 2026 ─────────────────────────────────────────────────
+   Four classes that replace inline styles rather than adding more of them.
+   validate-inline-styles.ts is a ratchet and its own note says a repeated
+   style belongs here, where the next person can find it.
+
+   .art-freshness--hero  the muted dateline colour on a green hero. Was
+                         style="color:rgba(255,255,255,.6)" inline on seven
+                         pages; identical output, one definition.
+   .hero-byline          the author photo + byline row under a hero excerpt.
+   .chart-figure         a generated chart image with its caption.
+   .cmp-rowname          the bold first cell of a comparison row. Deliberately
+                         NOT <th scope="row">, which .cmp-table th paints green
+                         and uppercases — correct semantics, wrong appearance. */
+.art-freshness--hero { color: rgba(255, 255, 255, .6); }
+
+/* 16px and 28px, not the 14px and 26px I first wrote — validate-spacing-scale
+   holds everything to a 4pt grid at ceiling 0 and named these two exactly.
+   Its reasoning is worth keeping: an off-grid value is not wrong on its own,
+   it is wrong because nothing else shares it, so it reads as an accident. */
+.hero-byline { display: flex; align-items: center; gap: 10px; margin: 16px 0 0; }
+.hero-byline__text { color: rgba(255, 255, 255, .8); font-size: 16px; }
+.hero-byline__text a { color: #fff; text-decoration: underline; }
+
+.chart-figure { margin: 28px 0; }
+.chart-figure img {
+  width: 100%; height: auto;
+  border-radius: var(--r2); border: 1px solid var(--border);
+}
+.chart-figure figcaption { font-size: 16px; color: var(--muted); margin-top: 8px; }
+
+.cmp-table td.cmp-rowname { font-weight: 700; }
 .cmp-table th.cmp-num,
 .cmp-table td.cmp-num { text-align: right; }
 .cmp-table th.cmp-num .cmp-sort-btn { justify-content: flex-end; width: 100%; }

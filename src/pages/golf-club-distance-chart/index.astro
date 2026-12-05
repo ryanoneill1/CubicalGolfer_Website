@@ -93,7 +93,11 @@ const schemas = [
       <a href="/improve-your-golf-game/">Improve</a><span class="bc-sep" aria-hidden="true">›</span>
       <span aria-current="page">Distance Chart</span>
     </nav>
-    <p class="art-freshness" style="color:rgba(255,255,255,.6);">Updated May 2026 · Interactive Tool</p>
+    {/* Was the hardcoded string "Updated May 2026" while this page's own
+      schema said 2026-11-26 — seven months of drift, reader-visible, on the
+      page with the most impressions on the site. Resolved through
+      effectiveDateModified so it can only move forward with real changes. */}
+    <p class="art-freshness art-freshness--hero">Updated: {effectiveDateModified('/golf-club-distance-chart/', '2026-05-17')} · Interactive Tool</p>
     <h1>Golf Club Distance Chart — Enter Your Swing Speed</h1>
     <EarlyDisclosure />
     <p class="art-excerpt" style="color:rgba(255,255,255,.85);">Slide to your driver swing speed and instantly see estimated carry distances for every club. Spot gaps in your bag and know which clubs to add.</p>
@@ -141,7 +145,22 @@ const schemas = [
     <p style="background:var(--cream,#F4F1EA);border-left:3px solid var(--green,#1E3A28);border-radius: var(--r1);padding:12px 16px;font-size:16px;margin:0 0 16px;">Know your driver <strong>distance</strong> but not your swing speed? Our <a href="/club-distance-calculator/">golf club distance calculator</a> builds the same personalized chart from your driver carry instead.</p>
 
     <section id="calculator">
-      <h2>Your Driver Swing Speed</h2>
+      <nav class="toc" aria-label="Table of contents">
+        <p class="toc-heading">In this guide</p>
+        <ol>
+          <li><a href="#your-speed">Your Driver Swing Speed</a></li>
+          <li><a href="#find-your-speed">Don't Know Your Swing Speed?</a></li>
+          <li><a href="#full-chart">Full Distance Chart by Swing Speed</a></li>
+          <li><a href="#hybrid-distance-chart">Hybrid Distance Chart</a></li>
+          <li><a href="#why-different">Why Your Distances Don't Match</a></li>
+          <li><a href="#gapping">Run Your Own Gapping Session</a></li>
+          <li><a href="#typical-gaps">Typical Gaps Between Clubs</a></li>
+          <li><a href="#distance-card">Building Your Personal Distance Card</a></li>
+          <li><a href="#faq">Frequently Asked Questions</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="your-speed">Your Driver Swing Speed</h2>
       <div style="display:flex;align-items:center;gap:16px;margin:16px 0 8px;">
         <input type="range" id="speed-slider" min="60" max="120" value="90" step="1" style="flex:1;height:8px;accent-color:var(--green,#1E3A28);" />
         <div style="display:flex;align-items:baseline;gap:4px;">
@@ -192,7 +211,7 @@ const schemas = [
     </section>
 
     <section>
-      <h2>Don't Know Your Swing Speed?</h2>
+      <h2 id="find-your-speed">Don't Know Your Swing Speed?</h2>
       <p>The most accurate method: use a <a href="/best-golf-launch-monitors-2026/">launch monitor</a>. Budget options like the <a href="/best-launch-monitors-no-subscription/">Shot Scope LM1 ({getAffiliateLink('shot-scope-lm1').price})</a> display your speed on a built-in screen. Most golf stores also offer free swing speed checks.
       <div class="buy-row">
         <p class="buy-row__lead">Measure it yourself:</p>
@@ -235,10 +254,10 @@ const schemas = [
     </section>
 
     <section id="reference-table">
-      <h2>Golf Club Distance Chart by Swing Speed</h2>
+      <h2 id="full-chart">Golf Club Distance Chart by Swing Speed</h2>
       <p>Prefer a fixed reference? Carry distances (yards) for five driver swing-speed bands — from senior and slower swings at 75 mph to fast swings at 115 mph. Find your column using the estimator above, then read down for every club.</p>
       <div style="overflow-x:auto;">
-        <table class="cmp-table" style="width:100%;"><caption class="sr-only">Golf Club Distance Chart by Swing Speed</caption>
+        <table class="cmp-table"><caption class="sr-only">Golf Club Distance Chart by Swing Speed</caption>
           <thead><tr><th scope="col">Club</th>{TIERS.map(t => <th class="cmp-num" scope="col" style="">{t} mph</th>)}</tr></thead>
           <tbody>
             {refRows.map(r => (
@@ -287,7 +306,7 @@ const schemas = [
     </section>
 
     <section>
-      <h2>Why Your Distances Don't Match the Chart</h2>
+      <h2 id="why-different">Why Your Distances Don't Match the Chart</h2>
       <p>If your actual distances are 10-20 yards shorter than the chart above, you are not broken — you are normal. The chart shows <strong>carry distance</strong> (where the ball lands through the air), not total distance (carry + roll). On a firm fairway, add 10-20 yards of roll. On a soft morning fairway, your carry IS your total.</p>
       <p>The most common reason weekend golfers hit shorter than expected: swing speed drops with longer clubs. Your driver swing speed might be 95 mph, but your 5-iron swing speed is typically 80-85 mph. The chart accounts for this — each club row uses a proportionally reduced swing speed, not your driver speed for every club.</p>
       <p>Another factor: strike quality. Tour pros hit the center of the face 70-80% of the time. Weekend golfers hit it 30-40% of the time. Off-center hits lose 5-15 yards of carry. If your average is consistently 15 yards shorter than the chart, focus on strike consistency before changing clubs.</p>
@@ -301,7 +320,7 @@ const schemas = [
     </section>
 
     <section>
-      <h2>Run Your Own Gapping Session</h2>
+      <h2 id="gapping">Run Your Own Gapping Session</h2>
       <p>The chart above is a starting point; your real distances come from a <strong>gapping session</strong> — one focused hour that replaces guesswork with your own numbers for good. Here's the protocol we use:</p>
       <p><strong>1. Pick a calm day and warm up fully.</strong> Wind corrupts everything, and cold muscles swing 3-5 mph slow. <strong>2. Hit 8-10 balls per club</strong> at normal on-course effort, starting with wedges and working up. <strong>3. Record the median, not the best.</strong> Your flushed career 7-iron is not your 7-iron distance — the shot you hit six times out of ten is. <strong>4. Note carry separately from total</strong> if your measuring tool allows it; carry is what clears the bunker.</p>
       <p>A launch monitor makes this trivial — even a budget unit measures carry within a few yards outdoors — but an open range with known markers and honest median-keeping gets you 90% there. Write the numbers on a card, tape it inside your bag, and re-run the session each spring. Distances drift with speed, fitness, and ball changes more than most golfers expect.</p>
@@ -313,7 +332,7 @@ const schemas = [
       </div>
 
     <section>
-      <h2>Typical Gaps Between Clubs</h2>
+      <h2 id="typical-gaps">Typical Gaps Between Clubs</h2>
       <p>Healthy iron gapping runs <strong>10-15 yards per club</strong> through the set, tightening to 8-12 yards in the wedges, where a rule of thumb holds well: every 4 degrees of wedge loft is worth roughly 10-12 yards. When your gapping session breaks that pattern, the numbers are telling you something specific.</p>
       <p>A <strong>gap over 20 yards</strong> between two adjacent clubs means you're missing a club — most commonly between the pitching wedge and sand wedge, which is exactly the hole a gap wedge exists to fill. A <strong>gap under 6 yards</strong> means two clubs are doing one job; long irons and hybrids are the usual culprits, and it's why many golfers should carry one or the other, not both. And if your longest iron flies barely past the one below it, that's the classic sign the club has fallen below your launch threshold — a hybrid will restore the gap.</p>
       <p>The top of the bag is where gapping decisions get personal, and swing speed decides them. Below roughly 85 mph of driver speed, a 4-iron rarely flies high enough to hold its gap — a 4-hybrid or 7-wood covers the same yardage with usable height. Between 85 and 95, it's genuinely player's choice: hybrids forgive, driving irons flight lower in wind. Above 95, long irons come back into play. Whatever you choose, the test is the same one this whole page teaches: the club has to produce a distinct median carry with enough height to stop. If it can't, it's a decoration, not a gap-filler.</p>
@@ -338,7 +357,7 @@ const schemas = [
     </section>
 
     <section>
-      <h2>Building Your Personal Distance Card</h2>
+      <h2 id="distance-card">Building Your Personal Distance Card</h2>
       <p>The gapping session gives you data; a distance card turns it into decisions. Write each club's <strong>median carry</strong> — one number per club, no ranges — on a card that lives in your bag or a note on your phone. On the course, the workflow is three steps: get the yardage to carry the trouble (not to the pin), adjust for conditions, pick the club whose number covers it.</p>
       <p>The two adjustments worth doing in your head: temperature (a club shorter below 50°F than your summer numbers) and wind (the 1% per mph headwind rule above). Everything else — adrenaline, elevation on your home course, the ball you settled on — is already baked into your medians if you gapped honestly. Update the card each spring and any time you change balls. Most golfers who build one report the same thing: they stop coming up short, because the card doesn't remember career shots. It remembers real ones.</p>
     </section>
