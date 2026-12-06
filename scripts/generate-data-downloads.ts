@@ -44,9 +44,28 @@ const OUT = path.join(process.cwd(), 'public', 'data');
 const DOMAIN = 'https://www.cubicalgolfer.com';
 const LICENCE = 'https://creativecommons.org/licenses/by/4.0/';
 
+/* ASCII-fold typographic punctuation for CSV ONLY.
+ *
+ * 6 Dec 2026: the handicap CSV shipped "20–29" with a real en-dash. The bytes
+ * were valid UTF-8, but the browser rendered "20â€“29" because the response
+ * carried no charset and nosniff blocked it from guessing. The header is
+ * fixed separately — but Excel opening a downloaded CSV never reads headers
+ * at all, so the only fix that holds everywhere is to not emit the character.
+ *
+ * Typographic punctuation is for the page. A data export wants ASCII. This
+ * runs on every cell so a future column cannot reintroduce the problem.
+ * The JSON sibling is NOT folded: JSON is defined as UTF-8 and its prose
+ * reads better with real dashes and quotes. */
+const asciiFold = (s: string): string => s
+  .replace(/[\u2010-\u2015]/g, '-')   // hyphen, non-breaking hyphen, figure/en/em dash, horizontal bar
+  .replace(/[\u2018\u2019\u201B]/g, "'") // curly single quotes
+  .replace(/[\u201C\u201D\u201F]/g, '"') // curly double quotes
+  .replace(/\u2026/g, '...')            // ellipsis
+  .replace(/\u00A0/g, ' ');             // non-breaking space
+
 /** RFC 4180: wrap in quotes when the value contains a comma, quote or newline. */
 const csvCell = (v: unknown): string => {
-  const s = v === undefined || v === null ? '' : String(v);
+  const s = asciiFold(v === undefined || v === null ? '' : String(v));
   return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 const csvRow = (cells: unknown[]) => cells.map(csvCell).join(',');
@@ -176,5 +195,18 @@ const report = (f: string) => {
 console.log('Citable data downloads:');
 ['golf-ball-compression-2026.csv', 'golf-ball-compression-2026.json',
  'average-golf-handicap-by-age-2026.csv', 'average-golf-handicap-by-age-2026.json'].forEach(report);
+/* Fail the build if any CSV still contains a non-ASCII byte. Added 6 Dec
+   2026 after the en-dash shipped: asciiFold should make this unreachable,
+   which is exactly when a check is worth having. */
+for (const f of ['golf-ball-compression-2026.csv', 'average-golf-handicap-by-age-2026.csv']) {
+  const body = fs.readFileSync(path.join(OUT, f), 'utf8');
+  const bad = [...body].filter(ch => ch.charCodeAt(0) > 126);
+  if (bad.length) {
+    console.error(`\n❌ ${f} contains ${bad.length} non-ASCII character(s): ${[...new Set(bad)].join(' ')}`);
+    console.error('   A CSV served without a charset renders these as mojibake, and Excel\n   mangles them even when the header is right. Extend asciiFold().\n');
+    process.exit(1);
+  }
+}
 console.log(`✅ ${B.length} balls (${measured} measured · ${published} manufacturer-published · ${unsourced} unattributed)`);
+console.log('✅ Both CSVs are pure ASCII — safe in any browser, editor or spreadsheet.');
 console.log(`✅ ${bands.length} age bands parsed from the live article table — cannot drift from the page.`);
