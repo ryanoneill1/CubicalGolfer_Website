@@ -1830,7 +1830,7 @@ export const AFFILIATE: Record<string, {
   'ping-g430-max-driver': {
     url: 'https://www.dpbolvw.net/click-101736949-17026083?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fp%2Fping-g430-max-driver-22pngmg430mxdrltcdrv%2F22pngmg430mxdrltcdrv',
     program: 'golfgalaxy',
-    golfGalaxyUrl: 'https://www.amazon.com/s?k=ping-g430-max-driver&crid=1HU7Q4J68VJSR&sprefix=ping-g430-irons%2Caps%2C266&linkCode=ll2&tag=cubicalgolfer-20&linkId=851dc1f118c6e16c2e9e00068f21d081&language=en_US&ref_=as_li_ss_tl',
+    golfGalaxyUrl: 'https://www.amazon.com/s?k=Ping%20G430%20Max%20Driver&crid=1HU7Q4J68VJSR&sprefix=ping-g430-irons%2Caps%2C266&linkCode=ll2&tag=cubicalgolfer-20&linkId=851dc1f118c6e16c2e9e00068f21d081&language=en_US&ref_=as_li_ss_tl',
     retailer: 'Golf Galaxy',
     price: 'from ~$419',
     verifiedOn: '2026-11-15',
@@ -1967,7 +1967,7 @@ export const AFFILIATE: Record<string, {
 
   // Callaway Paradym Ai Smoke Max Irons (2024) — search (shaft/set config)
   'callaway-paradym-ai-smoke-max-irons': {
-    url: 'https://www.amazon.com/s?k=callaway-paradym-ai-smoke-max-irons&crid=28O9JXUM3YLK4&sprefix=callaway-paradym-ai-smoke-max-irons%2Caps%2C223&linkCode=ll2&tag=cubicalgolfer-20&linkId=9af1d0fce2ba7b72cb5355dbe4525b99&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=Callaway%20Paradym%20Ai%20Smoke%20Max%20Irons&crid=28O9JXUM3YLK4&sprefix=callaway-paradym-ai-smoke-max-irons%2Caps%2C223&linkCode=ll2&tag=cubicalgolfer-20&linkId=9af1d0fce2ba7b72cb5355dbe4525b99&language=en_US&ref_=as_li_ss_tl',
     program: 'amazon',
     golfGalaxyUrl: 'https://www.tkqlhce.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DCallaway%2520Paradym%2520AI%2520Smoke%2520Max%2520Irons%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     retailer: 'Amazon',
@@ -2581,7 +2581,7 @@ export const AFFILIATE: Record<string, {
 
   // Groove cleaning brush
   'groove-cleaning-brush': {
-    url: 'https://www.amazon.com/s?k=groove-cleaning-brush&crid=3DA64H3MOGEJE&sprefix=groove-cleaning-brush%2Caps%2C270&linkCode=ll2&tag=cubicalgolfer-20&linkId=9ac6a9d5598fdac69442500483e5a4f2&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=Groove%20Cleaning%20Brush&crid=3DA64H3MOGEJE&sprefix=groove-cleaning-brush%2Caps%2C270&linkCode=ll2&tag=cubicalgolfer-20&linkId=9ac6a9d5598fdac69442500483e5a4f2&language=en_US&ref_=as_li_ss_tl',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DGroove%2520Cleaning%2520Brush%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     program: 'amazon',
     retailer: 'Amazon',
@@ -2599,7 +2599,7 @@ export const AFFILIATE: Record<string, {
 
   // Magnetic hat clip ball markers
   'magnetic-ball-markers': {
-    url: 'https://www.amazon.com/s?k=magnetic-ball-markers&crid=220WWNXVYP0FD&sprefix=magnetic-ball-marker-desk%2Caps%2C271&linkCode=ll2&tag=cubicalgolfer-20&linkId=d55bb4829684e552451afe74f1ae3469&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=Magnetic%20Ball%20Markers&crid=220WWNXVYP0FD&sprefix=magnetic-ball-marker-desk%2Caps%2C271&linkCode=ll2&tag=cubicalgolfer-20&linkId=d55bb4829684e552451afe74f1ae3469&language=en_US&ref_=as_li_ss_tl',
     golfGalaxyUrl: 'https://www.tkqlhce.com/click-101736949-17026083?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3Dball%2520Markers%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26pageSize%3D48%26selectedStore%3D1521',
     program: 'amazon',
     retailer: 'Amazon',
@@ -2716,7 +2716,7 @@ export const AFFILIATE: Record<string, {
     ],
   },
   'scotty-cameron-phantom': {
-    url: 'https://www.amazon.com/s?k=scotty-cameron-phantom&crid=16726EA46FP7R&sprefix=rypstick-trainer%2Caps%2C243&linkCode=ll2&tag=cubicalgolfer-20&linkId=1464eccecd943e0623bab127841e999e&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=Scotty%20Cameron%20Phantom&crid=16726EA46FP7R&sprefix=rypstick-trainer%2Caps%2C243&linkCode=ll2&tag=cubicalgolfer-20&linkId=1464eccecd943e0623bab127841e999e&language=en_US&ref_=as_li_ss_tl',
     program: 'amazon',
     golfGalaxyUrl: 'https://www.tkqlhce.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DScotty%2520Cameron%2520Phantom%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     retailer: 'Amazon', price: '~$399',
@@ -2852,7 +2852,7 @@ export const AFFILIATE: Record<string, {
     ],
   },
   'skechers-go-golf': {
-    url: 'https://www.amazon.com/s?k=skechers-go-golf&crid=2A722I92PMVWE&sprefix=scotty-cameron-phantom-x%2Caps%2C255&linkCode=ll2&tag=cubicalgolfer-20&linkId=2977c6eb7f014d49fc6ec1b9576ac456&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=Skechers%20Go%20Golf&crid=2A722I92PMVWE&sprefix=scotty-cameron-phantom-x%2Caps%2C255&linkCode=ll2&tag=cubicalgolfer-20&linkId=2977c6eb7f014d49fc6ec1b9576ac456&language=en_US&ref_=as_li_ss_tl',
     program: 'amazon',
     golfGalaxyUrl: 'https://www.dpbolvw.net/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DSkechers%2520Go%2520Golf%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     retailer: 'Amazon', price: '~$85',
@@ -2904,7 +2904,7 @@ export const AFFILIATE: Record<string, {
     url: 'https://bushnell.pxf.io/4aLLGM',
     verifiedOn: '2026-11-26',
     program: 'bushnell',
-    golfGalaxyUrl: 'https://www.amazon.com/s?k=bushnell-launch-pro&crid=1O0RGUWVXD74&sprefix=bridgestone-tour-b-xs%2Caps%2C371&linkCode=ll2&tag=cubicalgolfer-20&linkId=5e4ac84f33ffe810257c4067a4602ec5&language=en_US&ref_=as_li_ss_tl',
+    golfGalaxyUrl: 'https://www.amazon.com/s?k=Bushnell%20Launch%20Pro&crid=1O0RGUWVXD74&sprefix=bridgestone-tour-b-xs%2Caps%2C371&linkCode=ll2&tag=cubicalgolfer-20&linkId=5e4ac84f33ffe810257c4067a4602ec5&language=en_US&ref_=as_li_ss_tl',
     retailer: 'Bushnell',
     primaryRetailer: 'direct',
     price: '~$2,999',
@@ -2976,7 +2976,7 @@ export const AFFILIATE: Record<string, {
 
   // ── Golf Desk Accessories ────────────────────────────────────────────────────
   'desktop-putting-set': {
-    url: 'https://www.amazon.com/s?k=desktop-putting-set&crid=2SO99R68XKKNW&sprefix=desktop-putting-set%2Caps%2C215&linkCode=ll2&tag=cubicalgolfer-20&linkId=8e124d388c75501b2ba2f926f0d1641c&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=Desktop%20Putting%20Set&crid=2SO99R68XKKNW&sprefix=desktop-putting-set%2Caps%2C215&linkCode=ll2&tag=cubicalgolfer-20&linkId=8e124d388c75501b2ba2f926f0d1641c&language=en_US&ref_=as_li_ss_tl',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DDesktop%2520Putting%2520Set%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     program: 'amazon',
     retailer: 'Amazon',
@@ -2992,7 +2992,7 @@ export const AFFILIATE: Record<string, {
     ],
   },
   'golf-themed-mug': {
-    url: 'https://www.amazon.com/s?k=golf-themed-mug&crid=RO7ZPJ9J3P8J&sprefix=golf-themed-mug%2Caps%2C275&linkCode=ll2&tag=cubicalgolfer-20&linkId=efffeef4eb6c69c0a4241f88d08559a2&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=Golf%20Themed%20Mug&crid=RO7ZPJ9J3P8J&sprefix=golf-themed-mug%2Caps%2C275&linkCode=ll2&tag=cubicalgolfer-20&linkId=efffeef4eb6c69c0a4241f88d08559a2&language=en_US&ref_=as_li_ss_tl',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DGolf%2520Themed%2520Mug%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     program: 'amazon',
     retailer: 'Amazon',
@@ -3003,7 +3003,7 @@ export const AFFILIATE: Record<string, {
     imgAlt: 'Funny Golf-Themed Coffee Mug',
   },
   'office-putting-mat': {
-    url: 'https://www.amazon.com/s?k=office-putting-mat&crid=VJWTEUOCXHQU&sprefix=office-putting-mat%2Caps%2C255&linkCode=ll2&tag=cubicalgolfer-20&linkId=5b0be7ead099d1674a9f848cfd62b607&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=Office%20Putting%20Mat&crid=VJWTEUOCXHQU&sprefix=office-putting-mat%2Caps%2C255&linkCode=ll2&tag=cubicalgolfer-20&linkId=5b0be7ead099d1674a9f848cfd62b607&language=en_US&ref_=as_li_ss_tl',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DOffice%2520Putting%2520Mat%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     program: 'amazon',
     retailer: 'Amazon',
@@ -3019,7 +3019,7 @@ export const AFFILIATE: Record<string, {
     ],
   },
   'mini-chipping-net': {
-    url: 'https://www.amazon.com/s?k=mini-chipping-net&crid=29JYND96LIHX3&sprefix=mgi-zip-navigator%2Caps%2C260&linkCode=ll2&tag=cubicalgolfer-20&linkId=42db4ca14f8cc4932f33e292be4382a6&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=Mini%20Chipping%20Net&crid=29JYND96LIHX3&sprefix=mgi-zip-navigator%2Caps%2C260&linkCode=ll2&tag=cubicalgolfer-20&linkId=42db4ca14f8cc4932f33e292be4382a6&language=en_US&ref_=as_li_ss_tl',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DMini%2520Chipping%2520Net%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     program: 'amazon',
     retailer: 'Amazon',
@@ -3030,7 +3030,7 @@ export const AFFILIATE: Record<string, {
     imgAlt: 'Mini Indoor Golf Chipping Net',
   },
   'golf-stress-ball': {
-    url: 'https://www.amazon.com/s?k=golf-stress-ball&crid=2JX3DSETQJ8U4&sprefix=golf-stress-ball%2Caps%2C243&linkCode=ll2&tag=cubicalgolfer-20&linkId=a76643de43cea5f8853651274483e968&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=Golf%20Stress%20Ball&crid=2JX3DSETQJ8U4&sprefix=golf-stress-ball%2Caps%2C243&linkCode=ll2&tag=cubicalgolfer-20&linkId=a76643de43cea5f8853651274483e968&language=en_US&ref_=as_li_ss_tl',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DGolf%2520Stress%2520Ball%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     program: 'amazon',
     retailer: 'Amazon',
@@ -3041,7 +3041,7 @@ export const AFFILIATE: Record<string, {
     imgAlt: 'Golf Ball Stress Ball Desk Toy',
   },
   'magnetic-ball-marker-desk': {
-    url: 'https://www.amazon.com/s?k=magnetic-ball-marker-desk&crid=3SQJM99NXSU5O&sprefix=magnetic-ball-marker-desk%2Caps%2C217&linkCode=ll2&tag=cubicalgolfer-20&linkId=fd88ddb04f2220a3c61e7abbac632964&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=Magnetic%20Ball%20Marker%20Desk&crid=3SQJM99NXSU5O&sprefix=magnetic-ball-marker-desk%2Caps%2C217&linkCode=ll2&tag=cubicalgolfer-20&linkId=fd88ddb04f2220a3c61e7abbac632964&language=en_US&ref_=as_li_ss_tl',
     golfGalaxyUrl: 'https://www.tkqlhce.com/click-101736949-17026083?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3Dball%2520Markers%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26pageSize%3D48%26selectedStore%3D1521',
     program: 'amazon',
     retailer: 'Amazon',
@@ -3052,7 +3052,7 @@ export const AFFILIATE: Record<string, {
     imgAlt: 'Magnetic Golf Ball Marker Set',
   },
   'golf-book-harvey-penick': {
-    url: 'https://www.amazon.com/s?k=golf-book-harvey-penick&crid=3J108VVJMVBBR&sprefix=golf-book-harvey-penick%2Caps%2C262&linkCode=ll2&tag=cubicalgolfer-20&linkId=e328b078617ac8e255700d736e9065f2&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=Golf%20Book%20Harvey%20Penick&crid=3J108VVJMVBBR&sprefix=golf-book-harvey-penick%2Caps%2C262&linkCode=ll2&tag=cubicalgolfer-20&linkId=e328b078617ac8e255700d736e9065f2&language=en_US&ref_=as_li_ss_tl',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DGolf%2520Book%2520Harvey%2520Penick%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     program: 'amazon',
     retailer: 'Amazon',
@@ -3063,7 +3063,7 @@ export const AFFILIATE: Record<string, {
     imgAlt: 'Harvey Penick Little Red Book',
   },
   'golf-mouse-pad': {
-    url: 'https://www.amazon.com/s?k=golf-mouse-pad&crid=1P6Z9YIWJPR05&sprefix=golf-mouse-pad%2Caps%2C242&linkCode=ll2&tag=cubicalgolfer-20&linkId=619a8a0bdd94118c8ec351533c435d43&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=Golf%20Mouse%20Pad&crid=1P6Z9YIWJPR05&sprefix=golf-mouse-pad%2Caps%2C242&linkCode=ll2&tag=cubicalgolfer-20&linkId=619a8a0bdd94118c8ec351533c435d43&language=en_US&ref_=as_li_ss_tl',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DGolf%2520Mouse%2520Pad%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     program: 'amazon',
     retailer: 'Amazon',
@@ -3109,7 +3109,7 @@ export const AFFILIATE: Record<string, {
       'Muffled, almost click-free off the putter',
     ],
   },
-'titleist-tour-speed': {
+  'titleist-tour-speed': {
     url: 'https://www.amazon.com/dp/B0CVFH3BY1?linkCode=ll1&tag=cubicalgolfer-20&language=en_US&ref_=as_li_ss_tl',
     program: 'amazon',
     golfGalaxyUrl: 'https://www.kqzyfj.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DTitleist%2520Tour%2520Speed%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
@@ -3239,7 +3239,7 @@ export const AFFILIATE: Record<string, {
     ],
   },
   'diy-impact-screen-enclosure': {
-    url: 'https://www.amazon.com/s?k=diy-impact-screen-enclosure&crid=3DO4TZMZBS9LO&sprefix=diy-impact-screen-enclosure%2Caps%2C180&linkCode=ll2&tag=cubicalgolfer-20&linkId=17c07ac51bd2dc771a8fcfe58f742b19&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=DIY%20Impact%20Screen%20Enclosure&crid=3DO4TZMZBS9LO&sprefix=diy-impact-screen-enclosure%2Caps%2C180&linkCode=ll2&tag=cubicalgolfer-20&linkId=17c07ac51bd2dc771a8fcfe58f742b19&language=en_US&ref_=as_li_ss_tl',
     program: 'amazon',
     retailer: 'Amazon',
     price: '~$299',
@@ -3307,7 +3307,7 @@ export const AFFILIATE: Record<string, {
     ],
   },
   'zero-restriction-rain-suit': {
-    url: 'https://www.amazon.com/s?k=zero-restriction-rain-suit&linkCode=ll2&tag=cubicalgolfer-20&linkId=bd9663f2ca52498eb97c4c436fac75d6&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=Zero%20Restriction%20Rain%20Suit&linkCode=ll2&tag=cubicalgolfer-20&linkId=bd9663f2ca52498eb97c4c436fac75d6&language=en_US&ref_=as_li_ss_tl',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DZero%2520Restriction%2520Rain%2520Suit%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     program: 'amazon',
     retailer: 'Amazon',
@@ -3341,7 +3341,7 @@ export const AFFILIATE: Record<string, {
 
   // ── New: gift guides + junior golf ────────────────────────────────────────
   'callaway-xj-junior-set': {
-    url: 'https://www.amazon.com/s?k=callaway-xj-junior-set&crid=34FFNM49JMUWP&sprefix=callaway-xj-junior-set%2Caps%2C228&linkCode=ll2&tag=cubicalgolfer-20&linkId=a51a505ea395f371acb4367f21a849c7&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=Callaway%20XJ%20Junior%20Set&crid=34FFNM49JMUWP&sprefix=callaway-xj-junior-set%2Caps%2C228&linkCode=ll2&tag=cubicalgolfer-20&linkId=a51a505ea395f371acb4367f21a849c7&language=en_US&ref_=as_li_ss_tl',
     verifiedOn: '2026-09-17',
     program: 'amazon',
     golfGalaxyUrl: 'https://www.dpbolvw.net/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DCallaway%2520XJ%2520Junior%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
@@ -3375,7 +3375,7 @@ export const AFFILIATE: Record<string, {
     ],
   },
   'taylormade-team-tm-junior': {
-    url: 'https://www.amazon.com/s?k=taylormade-team-tm-junior&crid=1XV7QEXEITCL1&sprefix=taylormade-team-tm-junior%2Caps%2C197&linkCode=ll2&tag=cubicalgolfer-20&linkId=da82011f67d7a798838a2728ffabc031&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=TaylorMade%20Team%20TM%20Junior&crid=1XV7QEXEITCL1&sprefix=taylormade-team-tm-junior%2Caps%2C197&linkCode=ll2&tag=cubicalgolfer-20&linkId=da82011f67d7a798838a2728ffabc031&language=en_US&ref_=as_li_ss_tl',
     verifiedOn: '2026-09-17',
     program: 'amazon',
     golfGalaxyUrl: 'https://www.anrdoezrs.net/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3Fcjdata%3DMXxOfDB8WXww%26searchTerm%3DTaylorMade%2520Team%2520TM%2520Junior%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
@@ -3408,7 +3408,7 @@ export const AFFILIATE: Record<string, {
     ],
   },
   'golf-towel-personalized': {
-    url: 'https://www.amazon.com/s?k=golf-towel-personalized&crid=1MZJBZOY73XP8&sprefix=golf-towel-personalized%2Caps%2C255&linkCode=ll2&tag=cubicalgolfer-20&linkId=032ba8b0f2ad3380634bca63d3f92951&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=Golf%20Towel%20Personalized&crid=1MZJBZOY73XP8&sprefix=golf-towel-personalized%2Caps%2C255&linkCode=ll2&tag=cubicalgolfer-20&linkId=032ba8b0f2ad3380634bca63d3f92951&language=en_US&ref_=as_li_ss_tl',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17026083?url=https%3A%2F%2Fwww.golfgalaxy.com%2Ff%2Fgolf-towels',
     program: 'amazon',
     retailer: 'Amazon',
@@ -3424,7 +3424,7 @@ export const AFFILIATE: Record<string, {
     ],
   },
   'women-golf-glove': {
-    url: 'https://www.amazon.com/s?k=women-golf-glove&i=sporting&crid=2MXVZLACDCIPO&sprefix=winn-dri-tac-oversize%2Csporting%2C155&linkCode=ll2&tag=cubicalgolfer-20&linkId=ee96955f01b69697bd7934b4fc4af086&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=Women%27s%20Golf%20Glove&i=sporting&crid=2MXVZLACDCIPO&sprefix=winn-dri-tac-oversize%2Csporting%2C155&linkCode=ll2&tag=cubicalgolfer-20&linkId=ee96955f01b69697bd7934b4fc4af086&language=en_US&ref_=as_li_ss_tl',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DWomen%2527s%2520Golf%2520Glove%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     program: 'amazon',
     retailer: 'Amazon',
@@ -3502,7 +3502,7 @@ export const AFFILIATE: Record<string, {
     benefits: ['Whippy shaft forces proper swing sequence', 'Eliminates casting and over-the-top move', 'Hit real balls — not just an air drill'],
   },
   'eyeline-speed-trap': {
-    url: 'https://www.amazon.com/s?k=eyeline-speed-trap&crid=3QQIO1QEIP9GU&sprefix=eyeline-speed-trap%2Caps%2C212&linkCode=ll2&tag=cubicalgolfer-20&linkId=9cd5b323332a89a7372967c87716a78f&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=Eyeline%20Speed%20Trap&crid=3QQIO1QEIP9GU&sprefix=eyeline-speed-trap%2Caps%2C212&linkCode=ll2&tag=cubicalgolfer-20&linkId=9cd5b323332a89a7372967c87716a78f&language=en_US&ref_=as_li_ss_tl',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DEyeline%2520Speed%2520Trap%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     program: 'amazon',
     retailer: 'Amazon',
@@ -3527,7 +3527,7 @@ export const AFFILIATE: Record<string, {
     benefits: ['3-club overspeed system proven to add 5-8% swing speed', 'Protocol takes 15 minutes 3x per week', 'Used by 700+ Tour pros'],
   },
   'the-stack-system': {
-    url: 'https://www.amazon.com/s?k=the-stack-system&crid=5PGR8SLS1ZLK&sprefix=taylormade-tp5x%2Caps%2C266&linkCode=ll2&tag=cubicalgolfer-20&linkId=bc6549a618ea0847e1fc73845f2e51e7&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=The%20Stack%20System&crid=5PGR8SLS1ZLK&sprefix=taylormade-tp5x%2Caps%2C266&linkCode=ll2&tag=cubicalgolfer-20&linkId=bc6549a618ea0847e1fc73845f2e51e7&language=en_US&ref_=as_li_ss_tl',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DThe%2520Stack%2520System%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     verifiedOn: '2026-09-17',
     program: 'amazon',
@@ -3540,7 +3540,7 @@ export const AFFILIATE: Record<string, {
     benefits: ['AI-powered app adjusts weight for each session', 'Interchangeable weight system for progressive overload', 'Tracks speed gains over time'],
   },
   'rypstick-trainer': {
-    url: 'https://www.amazon.com/s?k=rypstick-trainer&crid=31AQ20BV5BP9J&sprefix=rypstick-trainer%2Caps%2C240&linkCode=ll2&tag=cubicalgolfer-20&linkId=8ba2b26df8132a29217c8f2d88881a28&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=Rypstick%20Trainer&crid=31AQ20BV5BP9J&sprefix=rypstick-trainer%2Caps%2C240&linkCode=ll2&tag=cubicalgolfer-20&linkId=8ba2b26df8132a29217c8f2d88881a28&language=en_US&ref_=as_li_ss_tl',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DRypstick%2520Trainer%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     verifiedOn: '2026-09-17',
     program: 'amazon',
@@ -3553,7 +3553,7 @@ export const AFFILIATE: Record<string, {
     benefits: ['Adjustable weight from 325g to 420g', 'Click-in weight system — no screwing', 'Compact enough for travel'],
   },
   'callaway-reva-driver': {
-    url: 'https://www.amazon.com/s?k=callaway-reva-driver&crid=2EXRQ37CMNGO4&sprefix=callaway-reva-driver%2Caps%2C260&linkCode=ll2&tag=cubicalgolfer-20&linkId=daac30540553e88cd0d623d76195f6c6&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=Callaway%20Reva%20Driver&crid=2EXRQ37CMNGO4&sprefix=callaway-reva-driver%2Caps%2C260&linkCode=ll2&tag=cubicalgolfer-20&linkId=daac30540553e88cd0d623d76195f6c6&language=en_US&ref_=as_li_ss_tl',
     verifiedOn: '2026-09-03',
     program: 'amazon',
     golfGalaxyUrl: 'https://www.kqzyfj.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DCallaway%2520Reva%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
@@ -3626,7 +3626,7 @@ export const AFFILIATE: Record<string, {
     benefits: ['GORE-TEX waterproof for any weather', 'BIOM Natural Motion for walking comfort', 'Premium leather lasts 3+ seasons'],
   },
   'nike-air-max-90-golf': {
-    url: 'https://www.amazon.com/s?k=nike-air-max-90-golf&crid=1JWE4X03USP3I&sprefix=new-balance-breeze-v2%2Caps%2C270&linkCode=ll2&tag=cubicalgolfer-20&linkId=12367bd6920ef5a19590b4e0eed65fb5&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=Nike%20Air%20Max%2090%20Golf&crid=1JWE4X03USP3I&sprefix=new-balance-breeze-v2%2Caps%2C270&linkCode=ll2&tag=cubicalgolfer-20&linkId=12367bd6920ef5a19590b4e0eed65fb5&language=en_US&ref_=as_li_ss_tl',
     verifiedOn: '2026-09-17',
     program: 'amazon',
     golfGalaxyUrl: 'https://www.anrdoezrs.net/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DNike%2520Air%2520Max%252090%2520G%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
@@ -3640,7 +3640,7 @@ export const AFFILIATE: Record<string, {
   },
   // ── New: Cubicle-to-Course Playbook products ──────────────────────────
   'grip-trainer-steering-wheel': {
-    url: 'https://www.amazon.com/s?k=grip-trainer-steering-wheel&crid=12OEQCJ89GTDL&sprefix=grip-trainer-steering-wheel%2Caps%2C200&linkCode=ll2&tag=cubicalgolfer-20&linkId=80c8fb77423763932ada2adbfcc20a59&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=Grip%20Trainer%20Steering%20Wheel&crid=12OEQCJ89GTDL&sprefix=grip-trainer-steering-wheel%2Caps%2C200&linkCode=ll2&tag=cubicalgolfer-20&linkId=80c8fb77423763932ada2adbfcc20a59&language=en_US&ref_=as_li_ss_tl',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DGrip%2520Trainer%2520Steering%2520Wheel%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     program: 'amazon',
     retailer: 'Amazon',
@@ -3656,7 +3656,7 @@ export const AFFILIATE: Record<string, {
     ],
   },
   'theraband-flexbar': {
-    url: 'https://www.amazon.com/s?k=theraband-flexbar&crid=2BNUN4Z8356FM&sprefix=the-stack-system%2Caps%2C271&linkCode=ll2&tag=cubicalgolfer-20&linkId=36052761ebeb38e49e7be73c5dcca857&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=TheraBand%20Flexbar&crid=2BNUN4Z8356FM&sprefix=the-stack-system%2Caps%2C271&linkCode=ll2&tag=cubicalgolfer-20&linkId=36052761ebeb38e49e7be73c5dcca857&language=en_US&ref_=as_li_ss_tl',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DTheraBand%2520Flexbar%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     program: 'amazon',
     retailer: 'Amazon',
@@ -3820,7 +3820,7 @@ export const AFFILIATE: Record<string, {
     ],
   },
   'superstroke-traxion-grip': {
-    url: 'https://www.amazon.com/s?k=superstroke-traxion-grip&crid=12AH4NZ0M8BBK&sprefix=superstroke-s-tech%2Caps%2C254&linkCode=ll2&tag=cubicalgolfer-20&linkId=e994253eca4aeb635621c72ad78b35be&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=SuperStroke%20Traxion%20Grip&crid=12AH4NZ0M8BBK&sprefix=superstroke-s-tech%2Caps%2C254&linkCode=ll2&tag=cubicalgolfer-20&linkId=e994253eca4aeb635621c72ad78b35be&language=en_US&ref_=as_li_ss_tl',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DSuperStroke%2520Traxion%2520Grip%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     program: 'amazon',
     retailer: 'Amazon',
@@ -3837,7 +3837,7 @@ export const AFFILIATE: Record<string, {
   },
   // ── New: Wedge cluster products ───────────────────────────────────────
   'vokey-sm10-52': {
-    url: 'https://www.amazon.com/s?k=vokey-sm10-52&crid=2K0IGHSTPKV0I&sprefix=vice-drive%2Caps%2C281&linkCode=ll2&tag=cubicalgolfer-20&linkId=8058d42dd8839d1af62fca8fe3ddef15&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=Vokey%20SM10%2052&crid=2K0IGHSTPKV0I&sprefix=vice-drive%2Caps%2C281&linkCode=ll2&tag=cubicalgolfer-20&linkId=8058d42dd8839d1af62fca8fe3ddef15&language=en_US&ref_=as_li_ss_tl',
     program: 'amazon',
     golfGalaxyUrl: 'https://www.anrdoezrs.net/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DVokey%2520SM10%2520Wedge%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     retailer: 'Amazon',
@@ -3884,7 +3884,7 @@ export const AFFILIATE: Record<string, {
     ],
   },
   'mizuno-t24-52': {
-    url: 'https://www.amazon.com/s?k=mizuno-t24-52&crid=185CU5VGFRRJ7&sprefix=mizuno-t24-52%2Caps%2C233&linkCode=ll2&tag=cubicalgolfer-20&linkId=d8f1b625a25719f3813b2abba76be970&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=Mizuno%20T24%2052&crid=185CU5VGFRRJ7&sprefix=mizuno-t24-52%2Caps%2C233&linkCode=ll2&tag=cubicalgolfer-20&linkId=d8f1b625a25719f3813b2abba76be970&language=en_US&ref_=as_li_ss_tl',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DMizuno%2520T24%252052%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     verifiedOn: '2026-09-17',
     program: 'amazon',
@@ -3934,7 +3934,7 @@ export const AFFILIATE: Record<string, {
     ],
   },
   'golf-pride-tour-velvet-cord': {
-    url: 'https://www.amazon.com/s?k=golf-pride-tour-velvet-cord&crid=19CNSZ56XDLKV&sprefix=golf-pride-tour-velvet-cord%2Caps%2C232&linkCode=ll2&tag=cubicalgolfer-20&linkId=d0ae7e4c5c7b5c9a913b87868b41f5cb&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=Golf%20Pride%20Tour%20Velvet%20Cord&crid=19CNSZ56XDLKV&sprefix=golf-pride-tour-velvet-cord%2Caps%2C232&linkCode=ll2&tag=cubicalgolfer-20&linkId=d0ae7e4c5c7b5c9a913b87868b41f5cb&language=en_US&ref_=as_li_ss_tl',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DGolf%2520Pride%2520Tour%2520Velvet%2520Cord%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     program: 'amazon',
     retailer: 'Amazon',
@@ -3950,7 +3950,7 @@ export const AFFILIATE: Record<string, {
     ],
   },
   'lamkin-crossline-cord': {
-    url: 'https://www.amazon.com/s?k=lamkin-crossline-cord&crid=KHGGFDQE36GJ&sprefix=lamkin-crossline-cord%2Caps%2C285&linkCode=ll2&tag=cubicalgolfer-20&linkId=f1b570e4fe9c20af777de3d24cc7d59a&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=Lamkin%20Crossline%20Cord&crid=KHGGFDQE36GJ&sprefix=lamkin-crossline-cord%2Caps%2C285&linkCode=ll2&tag=cubicalgolfer-20&linkId=f1b570e4fe9c20af777de3d24cc7d59a&language=en_US&ref_=as_li_ss_tl',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DLamkin%2520Crossline%2520Cord%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     program: 'amazon',
     retailer: 'Amazon',
@@ -4067,7 +4067,7 @@ export const AFFILIATE: Record<string, {
     ],
   },
   'evnroll-er2': {
-    url: 'https://www.amazon.com/s?k=evnroll-er2&crid=15T4H7XDB4OUI&sprefix=evnroll-er2%2Caps%2C219&linkCode=ll2&tag=cubicalgolfer-20&linkId=593e2b287e2b9ea031db29ba722fc5e6&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=Evnroll%20ER2&crid=15T4H7XDB4OUI&sprefix=evnroll-er2%2Caps%2C219&linkCode=ll2&tag=cubicalgolfer-20&linkId=593e2b287e2b9ea031db29ba722fc5e6&language=en_US&ref_=as_li_ss_tl',
     program: 'amazon',
     golfGalaxyUrl: 'https://www.dpbolvw.net/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DEvnroll%2520ER2%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     retailer: 'Amazon',
@@ -4865,7 +4865,7 @@ export const AFFILIATE: Record<string, {
     imgAlt: 'Golf Pride Z-Grip cord golf grip',
   },
   'lamkin-sonar': {
-    url: 'https://www.amazon.com/s?k=lamkin-sonar&crid=RSHIC2W2C8UO&sprefix=lamkin-sonar%2Caps%2C278&linkCode=ll2&tag=cubicalgolfer-20&linkId=4e33bb6d36ea0f658f8227b8d7e46fcb&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=Lamkin%20Sonar&crid=RSHIC2W2C8UO&sprefix=lamkin-sonar%2Caps%2C278&linkCode=ll2&tag=cubicalgolfer-20&linkId=4e33bb6d36ea0f658f8227b8d7e46fcb&language=en_US&ref_=as_li_ss_tl',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DLamkin%2520Sonar%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     program: 'amazon',
     retailer: 'Amazon',
@@ -4983,8 +4983,8 @@ export const AFFILIATE: Record<string, {
     imgSrc: '/images/products/ping-hoofer-lite.webp', imgAlt: 'Ping Hoofer Lite stand bag',
     verifiedOn: '2026-09-24',
   },
-'footjoy-superlites-xp': {
-    url: 'https://www.amazon.com/s?k=footjoy-superlites-xp&crid=1CRSZRK0KVF53&sprefix=footjoy-superlites-xp%2Caps%2C229&linkCode=ll2&tag=cubicalgolfer-20&linkId=a100f53e45ccd76438dea36d36ce22fa&language=en_US&ref_=as_li_ss_tl',
+  'footjoy-superlites-xp': {
+    url: 'https://www.amazon.com/s?k=FootJoy%20Superlites%20XP&crid=1CRSZRK0KVF53&sprefix=footjoy-superlites-xp%2Caps%2C229&linkCode=ll2&tag=cubicalgolfer-20&linkId=a100f53e45ccd76438dea36d36ce22fa&language=en_US&ref_=as_li_ss_tl',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DFootJoy%2520Superlites%2520XP%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     program: 'amazon',
     retailer: 'Amazon', price: '~$90',
@@ -4992,7 +4992,7 @@ export const AFFILIATE: Record<string, {
     imgSrc: '/images/products/footjoy-superlites-xp.webp', imgAlt: 'FootJoy Superlites XP spikeless golf shoes',
   },
   'skechers-go-golf-arch-fit': {
-    url: 'https://www.amazon.com/s?k=skechers-go-golf-arch-fit&crid=25P3F1CDIRGS0&sprefix=skechers-go-golf-arch-fit%2Caps%2C271&linkCode=ll2&tag=cubicalgolfer-20&linkId=ba6e3e6e5d0e42ca95ca298e65ab02b1&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=Skechers%20Go%20Golf%20Arch%20Fit&crid=25P3F1CDIRGS0&sprefix=skechers-go-golf-arch-fit%2Caps%2C271&linkCode=ll2&tag=cubicalgolfer-20&linkId=ba6e3e6e5d0e42ca95ca298e65ab02b1&language=en_US&ref_=as_li_ss_tl',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DSkechers%2520Go%2520Golf%2520Arch%2520Fit%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     program: 'amazon',
     retailer: 'Amazon', price: '~$110',
@@ -5000,7 +5000,7 @@ export const AFFILIATE: Record<string, {
     imgSrc: '/images/products/skechers-go-golf-arch-fit.webp', imgAlt: 'Skechers GO GOLF Arch Fit golf shoes',
   },
   'new-balance-breeze-v2': {
-    url: 'https://www.amazon.com/s?k=new-balance-breeze-v2&crid=278HRMKBX9ISA&sprefix=new-balance-breeze-v2%2Caps%2C247&linkCode=ll2&tag=cubicalgolfer-20&linkId=15393b39856bdd0a54826cddfd78fd52&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=New%20Balance%20Breeze%20V2&crid=278HRMKBX9ISA&sprefix=new-balance-breeze-v2%2Caps%2C247&linkCode=ll2&tag=cubicalgolfer-20&linkId=15393b39856bdd0a54826cddfd78fd52&language=en_US&ref_=as_li_ss_tl',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DNew%2520Balance%2520Breeze%2520V2%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     program: 'amazon',
     retailer: 'Amazon', price: '~$85',
@@ -5065,7 +5065,7 @@ export const AFFILIATE: Record<string, {
     imgSrc: '/images/products/cleveland_launcher_xl.webp', imgAlt: 'Cleveland Launcher XL senior golf set',
   },
   'golf-pride-cp2-wrap-jumbo': {
-    url: 'https://www.amazon.com/s?k=golf-pride-cp2-wrap-jumbo&crid=33QL3B7X0U38O&sprefix=golf-mouse-pad%2Caps%2C234&linkCode=ll2&tag=cubicalgolfer-20&linkId=a4ab7e103b9a2ff8b5e878fc4f482bc5&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/s?k=Golf%20Pride%20CP2%20Wrap%20Jumbo&crid=33QL3B7X0U38O&sprefix=golf-mouse-pad%2Caps%2C234&linkCode=ll2&tag=cubicalgolfer-20&linkId=a4ab7e103b9a2ff8b5e878fc4f482bc5&language=en_US&ref_=as_li_ss_tl',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DGolf%2520Pride%2520CP2%2520Wrap%2520Jumbo%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     program: 'amazon',
     retailer: 'Amazon', price: '~$8',

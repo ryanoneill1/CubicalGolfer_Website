@@ -22,7 +22,8 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-const CEILING = 1174;   // Sprint F (5 Dec 2026): 1182 → 1174. Eight provably redundant inline
+const CEILING = 1172;   // Sprint G (6 Dec 2026): 1174 → 1172, locking in gains already in main.
+                        // Sprint F (5 Dec 2026): 1182 → 1174. Eight provably redundant inline
                        // styles drained — 2x style="width:100%" on .cmp-table, which
                        // global.css:507 already sets (a literal no-op), and 6x the hero dateline
                        // colour, now .art-freshness--hero. Nothing new was added: this sprint's

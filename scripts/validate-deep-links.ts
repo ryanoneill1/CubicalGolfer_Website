@@ -32,7 +32,8 @@ import { AFFILIATE } from '../src/data/affiliate-links';
 // four colours at one price. A search page is the correct destination there —
 // the reason is recorded in its priceNote, as this check asks. Raised for that
 // product, not to make a build pass.
-const CEILING = 90;          // measured Sprint 185 at 92; lowered to 90 in Sprint 248 after
+const CEILING = 84;          // Sprint G (6 Dec 2026): 90 -> 84, locking in gains already in main.
+                             // measured Sprint 185 at 92; lowered to 90 in Sprint 248 after
                              // Sprint 247 moved four sim products off Amazon search links onto
                              // PlayBetter product pages. Lower it, never raise it.
 const BOTH_CEILING = 60;     // products where BOTH links go to a search (was 61 pre-Sprint 248)

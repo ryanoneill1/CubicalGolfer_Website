@@ -28,6 +28,18 @@ while ((m = entryRe.exec(t))) {
   if (gg && /golfgalaxy/.test(gg) && !/(tkqlhce|anrdoezrs|jdoqocy|dpbolvw|kqzyfj)/.test(gg)) errs.push(`${key}: bare golfgalaxy secondary (no CJ wrapper)`);
   if (gg && /playbetter/.test(gg) && !/ghref=2301(%3A|:)1333883/.test(gg)) errs.push(`${key}: playbetter secondary missing ghref`);
 }
+// Sprint G: two records ('titleist-tour-speed', 'footjoy-superlites-xp') sat at
+// the wrong indent, so this file's ^  anchor skipped them entirely and they were
+// silently exempt from every check below for months. Count the keys a looser way
+// and fail if the strict parser saw fewer.
+const loose = (t.match(/^ *'[a-z0-9-]+': \{$/gm) || []).length;
+if (loose !== n) {
+  console.error(`\n\u274c Retailer integrity: parser saw ${n} entries but the file has ${loose}.`);
+  console.error('   A record is indented wrong, so it is skipped by every check here.');
+  console.error('   Every record key must sit at exactly two spaces.');
+  process.exit(1);
+}
+
 if (errs.length) {
   console.error(`\n❌ Retailer integrity: ${errs.length} issue(s):`);
   errs.slice(0, 20).forEach(e => console.error('   ' + e));
