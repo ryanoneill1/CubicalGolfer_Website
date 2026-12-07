@@ -152,12 +152,11 @@ const BRAND_MAP: [string, string][] = [
   ['taylormade qi35',                'taylormade-qi35-max'],
   ['callaway paradym ai smoke max irons', 'callaway-paradym-ai-smoke-max-irons'],
   ['callaway paradym ai smoke max iron', 'callaway-paradym-ai-smoke-max-irons'],
-  // Sprint H: Callaway's iron line is Standard / HL / MAX Fast — there is no
-  // 'Ai Smoke MAX' iron. Reader-facing copy now says 'Ai Smoke Irons', so these
-  // two entries must sit ABOVE the bare 'callaway paradym ai smoke' line, which
-  // maps to the DRIVER key.
-  ['callaway paradym ai smoke irons', 'callaway-paradym-ai-smoke-max-irons'],
-  ['callaway paradym ai smoke iron', 'callaway-paradym-ai-smoke-max-irons'],
+  // Sprint H: reader-facing copy says 'Ai Smoke MAX Fast Irons'. These entries
+  // must sit ABOVE the bare 'callaway paradym ai smoke' line, which maps to the
+  // DRIVER key, and above 'callaway paradym ai smoke max' for the same reason.
+  ['callaway paradym ai smoke max fast irons', 'callaway-paradym-ai-smoke-max-irons'],
+  ['callaway paradym ai smoke max fast', 'callaway-paradym-ai-smoke-max-irons'],
   ['callaway paradym ai smoke max', 'callaway-paradym-ai-smoke-max'],
   ['callaway paradym ai smoke',      'callaway-paradym-ai-smoke-max'],
   ['cobra aerojet max irons',          'cobra-aerojet-max-irons'],

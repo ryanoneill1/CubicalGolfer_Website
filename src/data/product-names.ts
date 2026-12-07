@@ -131,7 +131,7 @@ export const PRODUCT_DISPLAY: Record<string, string> = {
   'srixon-soft-feel': "Srixon Soft Feel",
   'vice-pro': "Vice Pro",
   'callaway-supersoft': "Callaway Supersoft",
-  'callaway-paradym-ai-smoke-max-irons': "Callaway Paradym Ai Smoke Irons",
+  'callaway-paradym-ai-smoke-max-irons': "Callaway Paradym Ai Smoke MAX Fast Irons",
   'titleist-t350': "Titleist T350",
   'titleist-t100': "Titleist T100",
   'ping-g430-irons': "Ping G430 Irons",

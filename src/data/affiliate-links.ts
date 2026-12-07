@@ -1965,21 +1965,25 @@ export const AFFILIATE: Record<string, {
 
   // ── IRONS ────────────────────────────────────────────────────────────────
 
-  // Callaway Paradym Ai Smoke Irons (2024) — direct ASIN B0CJ3WQRCQ (Sprint H).
-  // Callaway's iron line is Standard / HL / MAX Fast; there is no 'Ai Smoke MAX'
-  // iron. The old 'Max' here was borrowed from the DRIVER of that name.
+  // Callaway Paradym Ai Smoke MAX FAST Irons (2024).
+  // Sprint H first read the 'max' in this key as borrowed from the DRIVER and
+  // renamed everything to the Standard set + ASIN B0CJ3WQRCQ. Callaway's own
+  // spec page then showed that was wrong: our ~$772 matches the MAX Fast's
+  // $771.42 almost exactly (Standard is $799.99), and the seniors page targets
+  // under-85 mph, which Callaway rates 'slower to moderate' = MAX Fast. The key
+  // was a truncation of 'MAX Fast' all along. Search URL until the MAX Fast ASIN
+  // is in hand — B0CJ3WQRCQ is the STANDARD set and must not be used here.
   'callaway-paradym-ai-smoke-max-irons': {
-    url: 'https://www.amazon.com/dp/B0CJ3WQRCQ?linkCode=ll1&tag=cubicalgolfer-20&language=en_US&ref_=as_li_ss_tl',
-    asin: 'B0CJ3WQRCQ',
+    url: 'https://www.amazon.com/s?k=Callaway%20Paradym%20Ai%20Smoke%20MAX%20Fast%20Irons&linkCode=ll2&tag=cubicalgolfer-20&language=en_US&ref_=as_li_ss_tl',
     program: 'amazon',
     golfGalaxyUrl: 'https://www.tkqlhce.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DCallaway%2520Paradym%2520AI%2520Smoke%2520Max%2520Irons%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     retailer: 'Amazon',
     price: 'from ~$772',
     verifiedOn: '2026-09-07',
-    priceNote: 'Previous-year models drop 30-40% when new models release each January.',
+    priceNote: 'Callaway lists the MAX Fast at \$771.42 (from \$942.84), which is where our ~\$772 figure comes from. Previous-year models drop 30-40% when new models release each January.',
     label: 'See Today\'s Price →',
     imgSrc: '/images/products/callaway-paradym-ai-smoke-max-irons.webp',
-    imgAlt: 'Callaway Paradym Ai Smoke Irons',
+    imgAlt: 'Callaway Paradym Ai Smoke MAX Fast Irons',
   
     benefits: [
       'AI-designed Flash Face for distance on every club',
