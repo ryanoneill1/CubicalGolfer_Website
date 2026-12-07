@@ -1,10 +1,10 @@
-# Live URL check — 2026-11-30
+# Live URL check — 2026-12-07
 
-318 sitemap URLs checked against https://www.cubicalgolfer.com.
+324 sitemap URLs checked against https://www.cubicalgolfer.com.
 
 | Status | Count |
 |---|---|
-| OK | 318 |
+| OK | 324 |
 | REDIRECT | 0 |
 | CANONICAL | 0 |
 | GONE | 0 |
