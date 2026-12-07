@@ -2301,7 +2301,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
         { name: 'Vice Pro', bestFor: '90-105 mph', price: '~$39', feature1: '90', feature2: 'Urethane', winner: false, rating: 4.5, affiliateKey: 'vice-pro' },
         { name: 'TaylorMade TP5', bestFor: '95-110 mph', price: '$57.97/dz', feature1: '85', feature2: 'Urethane', winner: false, rating: 4.5, affiliateKey: 'taylormade-tp5' },
         { name: 'Titleist Pro V1', bestFor: '90-110 mph', price: '~$58', feature1: '87', feature2: 'Urethane', winner: false, rating: 4.9, affiliateKey: 'titleist-pro-v1' },
-        { name: 'Wilson Staff Model', bestFor: '95-110 mph', price: '~$35', feature1: '87', feature2: 'Urethane', winner: false , badge: 'STRONG PICK', rating: 4.2, affiliateKey: 'wilson-staff-model'},
+        { name: 'Wilson Staff Model', bestFor: '95-110 mph', price: '~$50', feature1: '87', feature2: 'Urethane', winner: false , badge: 'STRONG PICK', rating: 4.2, affiliateKey: 'wilson-staff-model'},
         { name: 'Srixon Z-Star', bestFor: '90-110 mph', price: '~$50', feature1: '88', feature2: 'Urethane', winner: false , rating: 4.5, affiliateKey: 'srixon-z-star'},
         { name: 'Callaway Chrome Tour', bestFor: '95-115 mph', price: '$57.99/dz', feature1: '91', feature2: 'Urethane', winner: false, rating: 4.7, affiliateKey: 'callaway-chrome-tour-2026' },
         { name: 'Bridgestone Tour B XS', bestFor: '95-110 mph', price: '~$55/dz', feature1: '90', feature2: 'Urethane', winner: false , rating: 4.5, affiliateKey: 'bridgestone-tour-b-xs'},
