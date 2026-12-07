@@ -24,3 +24,10 @@ Thumbs.db
 # Logs
 *.log
 npm-debug.log*
+
+# Build-generated, written into public/ before every deploy by
+# scripts/generate-llms-full.ts (build step 5) and checked by
+# scripts/validate-llms.ts (step 73). The committed copy served no purpose and
+# went stale against balls.ts, producing a ~270-line diff on every build.
+# Sprint H confirmed the LIVE file was always correct — only the repo copy drifted.
+public/llms-full.txt
