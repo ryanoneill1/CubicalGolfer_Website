@@ -1147,7 +1147,7 @@ export const ARTICLES: Article[] = [
       { h2: 'Track Your Stats to Find Your Leaks', body: 'You cannot fix what you do not measure. For one month, track three things on every round: fairways hit (out of 14), greens in regulation (out of 18), and total putts. After 4 rounds, your weakest category becomes obvious. If you hit fewer than 5 fairways, your driver or tee shot strategy needs work. If you hit fewer than 4 greens, your approach iron game is the problem. If you average more than 36 putts, putting is your biggest opportunity. Most 20-handicappers discover that putting is their worst category even though they spend the least time practicing it.' , items: [
         { name: 'Shot Scope V5 (~$210)', desc: 'Fairways, greens in regulation and putts — the exact three this section asks you to track, logged without a notebook and with no subscription.', rating: 4.4, affiliateKey: 'shot-scope-v5' },
         { name: 'Arccos Caddie Sensors ($249.99)', desc: 'The deeper version: strokes-gained across five categories rather than three counting stats.', rating: 4.2, affiliateKey: 'arccos-caddie-sensors' },
-        { name: 'Swing AI (free tier available)', desc: 'The no-hardware option if you want to try tracking before buying sensors.', rating: 4, affiliateKey: 'swing-ai' },
+        { name: 'The Grint (free tier available)', desc: 'The no-hardware option if you want to try tracking before buying sensors.', affiliateKey: 'the-grint' },
       ]},
     ],
     faq: [
