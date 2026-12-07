@@ -52,6 +52,14 @@ const ALT_ALLOWED: Record<string, string> = {
   // keys is a separate job. Truthful alt beats a matching slug.
   'wilson-duo-soft-plus': 'Wilson renamed Duo Soft Plus -> Duo Soft',
   'magnetic-ball-marker-desk': 'Key adds desk context the photo caption does not need.',
+  // Sprint H (7 Dec 2026): Callaway's Paradym Ai Smoke IRON line is
+  // Standard / HL / MAX Fast — there is no "Ai Smoke MAX" iron. The "max" in
+  // this key was borrowed from the DRIVER of that name, which is a real and
+  // separate product (callaway-paradym-ai-smoke-max). Reader-facing copy and
+  // alt text now say "Paradym Ai Smoke Irons", which is what the buyer sees on
+  // the listing (ASIN B0CJ3WQRCQ). Renaming the key is a separate job: it
+  // touches 8 files plus the image filename on disk.
+  'callaway-paradym-ai-smoke-max-irons': 'No "Ai Smoke MAX" iron exists; "max" in the key came from the driver.',
   'grip-trainer-steering-wheel': 'Key describes the shape; the alt uses the product name.',
   'taylormade-sim2-max': 'UNRESOLVED: key says sim2, alt says "SIM Max", links to /dp/B08QSKHMQG. Needs live verification before either side changes.',
   'callaway-chrome-tour': 'UNRESOLVED: unused stub with Chrome Soft alt and price but a Chrome Tour search. Redundant against callaway-chrome-soft and callaway-chrome-tour-2026.',

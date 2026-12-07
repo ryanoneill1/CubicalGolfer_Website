@@ -567,13 +567,13 @@ export const AFFILIATE: Record<string, {
     retailer: 'Golf Galaxy',
     price: '$1,099.99',
     verifiedOn: '2026-09-22',
-    priceNote: 'Replaces the Paradym Ai Smoke Max irons at the top of the Callaway line.',
+    priceNote: 'Replaces the Paradym Ai Smoke irons at the top of the Callaway line.',
     label: 'Check Price at Golf Galaxy →',
     imgSrc: '/images/products/callaway-quantum-max-irons.webp',
     imgAlt: 'Callaway Quantum Max Irons',
     benefits: [
         'Runner-up in MyGolfSpy 2026 super game-improvement iron testing',
-        'Succeeds the Paradym Ai Smoke Max irons, still available for less',
+        'Succeeds the Paradym Ai Smoke irons, still available for less',
         'Sold as a full set, not an individual iron',
       ],
   },
@@ -1965,9 +1965,12 @@ export const AFFILIATE: Record<string, {
 
   // ── IRONS ────────────────────────────────────────────────────────────────
 
-  // Callaway Paradym Ai Smoke Max Irons (2024) — search (shaft/set config)
+  // Callaway Paradym Ai Smoke Irons (2024) — direct ASIN B0CJ3WQRCQ (Sprint H).
+  // Callaway's iron line is Standard / HL / MAX Fast; there is no 'Ai Smoke MAX'
+  // iron. The old 'Max' here was borrowed from the DRIVER of that name.
   'callaway-paradym-ai-smoke-max-irons': {
-    url: 'https://www.amazon.com/s?k=Callaway%20Paradym%20Ai%20Smoke%20Max%20Irons&crid=28O9JXUM3YLK4&sprefix=callaway-paradym-ai-smoke-max-irons%2Caps%2C223&linkCode=ll2&tag=cubicalgolfer-20&linkId=9af1d0fce2ba7b72cb5355dbe4525b99&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/dp/B0CJ3WQRCQ?linkCode=ll1&tag=cubicalgolfer-20&language=en_US&ref_=as_li_ss_tl',
+    asin: 'B0CJ3WQRCQ',
     program: 'amazon',
     golfGalaxyUrl: 'https://www.tkqlhce.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DCallaway%2520Paradym%2520AI%2520Smoke%2520Max%2520Irons%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     retailer: 'Amazon',
@@ -1976,7 +1979,7 @@ export const AFFILIATE: Record<string, {
     priceNote: 'Previous-year models drop 30-40% when new models release each January.',
     label: 'See Today\'s Price →',
     imgSrc: '/images/products/callaway-paradym-ai-smoke-max-irons.webp',
-    imgAlt: 'Callaway Paradym Ai Smoke Max Irons',
+    imgAlt: 'Callaway Paradym Ai Smoke Irons',
   
     benefits: [
       'AI-designed Flash Face for distance on every club',
