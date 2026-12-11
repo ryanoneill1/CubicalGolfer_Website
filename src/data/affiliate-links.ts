@@ -5140,6 +5140,15 @@ export const AFFILIATE: Record<string, {
     label: 'Check Price at PlayBetter →',
     imgSrc: '/images/products/garmin-s70.webp', imgAlt: 'Garmin Approach S70 GPS golf watch',
   },
+  'garmin-approach-s50': {
+    url: 'https://www.playbetter.com/products/garmin-approach-s50-golf-gps-watch?ghref=2301%3A1333883',
+    verifiedOn: '2026-12-11',
+    program: 'playbetter',
+    retailer: 'PlayBetter',
+    price: '$349.99',
+    priceNote: 'Verified 11 December 2026 at PlayBetter: $349.99, in stock, against a $399.99 list. This is the model that sits between the Approach S44 at $249.99 and the S70 at $549.99 \u2014 a touchscreen with full colour course maps without the S70\'s AMOLED screen or virtual caddie.',
+    label: 'Check Price at PlayBetter \u2192',
+  },
   'titleist-gt2-driver': {
     url: 'https://www.amazon.com/dp/B0DHWNVBK8?linkCode=ll1&tag=cubicalgolfer-20&language=en_US&ref_=as_li_ss_tl',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DTitleist%2520GT2%2520Driver%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
