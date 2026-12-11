@@ -23,6 +23,7 @@ import EmailCapture  from '../components/EmailCapture.astro';
 import TrustCard     from '../components/TrustCard.astro';
 import { getSkipIf } from '../lib/skip-if';
 import { ARTICLES }  from '../data/articles';
+import { magnetForSlug } from '../data/lead-magnets';
 import { COMPARISONS } from '../data/comparisons';
 import { articleMeta } from '../lib/seo';
 import { articleSchema, faqSchema, breadcrumbSchema, howToSchema, buyingGuideProductSchema, reviewSchema, roundupItemListSchema, datasetSchema } from '../lib/schema';
@@ -1066,7 +1067,7 @@ import Icon from '../components/Icon.astro';
         </div>
         {showMidEmail && (
           <EmailCapture
-            heading="Before you decide — grab the cheat sheet"
+            magnet={magnetForSlug(article.slug)}
             variant="inline"
             idSuffix="-inline"
           />

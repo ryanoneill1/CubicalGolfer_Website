@@ -67,6 +67,13 @@ const GENERATORS = [
     ],
   },
   {
+    file: 'scripts/generate-simulator-checklist-pdf.ts',
+    mustReference: [
+      { token: 'lastmod-manifest.json', why: 'the Updated date must be read from the manifest, not typed' },
+      { token: '${SITE}${PAGE}', why: 'the footer must carry the full page path, not just the domain' },
+    ],
+  },
+  {
     file: 'scripts/generate-chart-pdfs.ts',
     mustReference: [
       { token: 'lastmod-manifest.json', why: 'the Updated date must be read from the manifest, not typed' },
@@ -86,6 +93,7 @@ const PDF_TO_PAGE: Record<string, string> = {
   'golf-swing-speed-chart.pdf': '/golf-swing-speed-chart/',
   'golf-wedge-setup-chart.pdf': '/how-to-buy-wedges-4-degree-rule/',
   'golf-bag-checklist.pdf': '/25-golf-accessories-every-golfer-should-own/',
+  'home-simulator-room-size-and-true-cost-checklist.pdf': '/launch-monitor-room-checker/',
 };
 
 /**

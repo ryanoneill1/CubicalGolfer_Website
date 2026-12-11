@@ -8,6 +8,11 @@
  * This keeps the key server-side — it never ships to the browser.
  */
 
+/** Magnet ids this endpoint will forward. Anything else is ignored rather than
+ *  trusted: the value arrives from the browser, so it is input, not fact. Keep in
+ *  step with LEAD_MAGNETS in src/data/lead-magnets.ts. */
+const ALLOWED_MAGNETS = new Set(['compression-cheat-sheet', 'simulator-checklist']);
+
 interface Env {
   CONVERTKIT_API_KEY: string;
 }
@@ -23,7 +28,7 @@ export const onRequestPost: PagesFunction<Env> = async (ctx) => {
   }
 
   // ── Parse and validate input ──
-  let body: { email?: string };
+  let body: { email?: string; magnet?: string };
   try {
     body = await ctx.request.json();
   } catch {
@@ -34,6 +39,9 @@ export const onRequestPost: PagesFunction<Env> = async (ctx) => {
   }
 
   const email = (body.email || '').trim().toLowerCase();
+  // Which lead magnet the reader asked for. Allowlisted, so a forged value
+  // cannot write arbitrary data into the ConvertKit record.
+  const magnet = ALLOWED_MAGNETS.has(body.magnet || '') ? body.magnet : undefined;
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return new Response(JSON.stringify({ error: 'Invalid email address' }), {
       status: 400,
@@ -59,6 +67,9 @@ export const onRequestPost: PagesFunction<Env> = async (ctx) => {
       body: JSON.stringify({
         api_key: apiKey,
         email: email,
+        // Custom field `magnet` — create it in ConvertKit (Subscribers →
+        // Custom Fields) so the delivery automation can branch on it.
+        ...(magnet ? { fields: { magnet } } : {}),
       }),
     });
 
