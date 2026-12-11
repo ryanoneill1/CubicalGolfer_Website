@@ -114,6 +114,15 @@ export const PROMO_WATCH: Record<string, Watch> = {
   'foresight-gcquad':            { regular: 15999.00, promo: 9999.00, seen: '2026-11-26',
                                    note: '26 Nov: 9999.00 holds against the 15999.00 compare-at — $6,000 off, still the largest dollar discount in the catalogue. The free bonus has CHANGED: it is now a 1-year Foresight+ Silver membership and a Course Pass, where on 24 Nov it was a Bushnell Pro X3 and LINK. No page quotes the bonus, so nothing needed correcting — recorded here so a future sweep does not treat the change as a page error. Registry stays at 15999, which is the compare-at on the live listing.',
                                    quotedOn: ['/how-much-does-golf-simulator-cost/'] },
+  // Added 11 December 2026: PlayBetter's holiday sale took exactly $500 off each
+  // SimStudio package. The registry keeps the pre-sale figure, so these entries
+  // make validate-promo-prices fail if a later sweep bakes the sale in.
+  'trackman-io-simstudio':            { regular: 16990.00, promo: 16490.00, seen: '2026-12-11',
+                                        note: '11 Dec: base config 16490.00 on a banner holiday sale, in stock, compare-at 17990.00. The 16990 here was read 16 Nov, exactly 500 above the sale.' },
+  'foresight-gc3-simstudio-complete': { regular: 6995.00, promo: 6495.00, seen: '2026-12-11',
+                                        note: '11 Dec: 6495.00 on the same holiday sale, in stock, compare-at 11125.00 (a permanently discounted list price, not a regular).' },
+  'square-golf-simstudio-complete':   { regular: 3694.99, promo: 3194.99, seen: '2026-12-11',
+                                        note: '11 Dec: 3194.99 on the same holiday sale, in stock, compare-at 4694.99.' },
   // bushnell-launch-pro is deliberately NOT listed here any more. Retired on
   // 11 December 2026: the $2,495 figure first seen at PlayBetter on 20 November
   // has held for three weeks and is now the price in Bushnell's own structured
