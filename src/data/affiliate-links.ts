@@ -355,14 +355,14 @@ export const AFFILIATE: Record<string, {
 
   // Garmin Approach S42 — search (multiple colourway variants)
   'garmin-approach-s44': {
-    url: 'https://www.amazon.com/dp/B0DRZ1WN36?linkCode=ll1&tag=cubicalgolfer-20&language=en_US&ref_=as_li_ss_tl',
-    verifiedOn: '2026-11-20',
-    golfGalaxyUrl: 'https://www.playbetter.com/products/garmin-approach-s44-golf-gps-watch?ghref=2301%3A1333883',
-    program: 'amazon',
-    retailer: 'Amazon',
+    url: 'https://www.playbetter.com/products/garmin-approach-s44-golf-gps-watch?ghref=2301%3A1333883',
+    verifiedOn: '2026-12-11',
+    golfGalaxyUrl: 'https://www.amazon.com/dp/B0DRZ1WN36?linkCode=ll1&tag=cubicalgolfer-20&language=en_US&ref_=as_li_ss_tl',
+    program: 'playbetter',
+    retailer: 'PlayBetter',
     price: '$249.99',
-    priceNote: 'BLACK FRIDAY, re-read 24 November 2026: AMAZON HAS NOW MATCHED at $249.99 — a Black Friday Deal, -17% against a $299.99 list price, in stock. On 20 Nov only PlayBetter had this figure — $50 off, and the PlayBetter button below is the cheaper one today. Note the Silver/Black colourway is out of stock there; Silver/Twilight is in. Amazon was $299.99 on 7 November, up from $289.00 in August. 4.3 stars across 521 reviews. Stock runs thin on individual colours — check the colour selector if the buy box shows only one left.',
-    label: 'Check Price at Amazon →',
+    priceNote: 'Verified 11 December 2026: $249.99 at PlayBetter, in stock, read from the product page\'s own structured data. PlayBetter is now the primary button because the price matches Amazon\'s and the commission is higher; Amazon stays as the second option below. Amazon matched $249.99 on 24 November against a $299.99 list. 4.3 stars across 521 reviews. Stock runs thin on individual colours — check the colour selector if the buy box shows only one left.',
+    label: 'Check Price at PlayBetter',
     imgSrc: '/images/products/garmin-approach-s44.webp',
     imgAlt: 'Garmin Approach S44 golf GPS smartwatch',
     benefits: [
@@ -2909,13 +2909,13 @@ export const AFFILIATE: Record<string, {
 
   'bushnell-launch-pro': {
     url: 'https://bushnell.pxf.io/4aLLGM',
-    verifiedOn: '2026-11-26',
+    verifiedOn: '2026-12-11',
     program: 'bushnell',
     golfGalaxyUrl: 'https://www.amazon.com/s?k=Bushnell%20Launch%20Pro&crid=1O0RGUWVXD74&sprefix=bridgestone-tour-b-xs%2Caps%2C371&linkCode=ll2&tag=cubicalgolfer-20&linkId=5e4ac84f33ffe810257c4067a4602ec5&language=en_US&ref_=as_li_ss_tl',
     retailer: 'Bushnell',
     primaryRetailer: 'direct',
-    price: '~$2,999',
-    priceNote: 'BLACK FRIDAY, read 26 November 2026: Bushnell’s own site now has it at $2,495, down from the $2,999.99 regular price — a $504.99 saving, in stock. On 20 November only PlayBetter had that figure; both have it today, and PlayBetter also carries the Circle B Edition at $2,495. Worth knowing before you hold out for better: it went as low as $1,995 earlier in November and has come back up since, so this discount moves in both directions, with the promo banner live and stock showing; the discount is capped by promo inventory rather than a date, so it can end without notice. Re-checked 13 November.',
+    price: '~$2,495',
+    priceNote: 'Verified 11 December 2026 direct from Bushnell: $2,495 is the standing price on their own product page, read from the page\'s own structured data rather than the marketing banner. This figure has now held since 20 November, so it is no longer a Black Friday promotion — it is simply what the unit costs. The earlier $2,495 regular price is gone from the listing. History: $1,995 on 7 November, $2,495 at PlayBetter only on 20 November, matched by Bushnell direct on 26 November. Club data and simulator play still require FSX software on top — $199/year for Silver, $499/year for Gold. The Launch Pro Simulator Bundle is priced separately at $4,199.99 against a $6,499.99 compare-at.',
     label: 'See Today\'s Price →',
     imgSrc: '/images/products/bushnell-launch-pro.webp',
     imgAlt: 'Bushnell Launch Pro Circle B Launch Monitor',

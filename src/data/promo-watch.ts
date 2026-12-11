@@ -114,10 +114,15 @@ export const PROMO_WATCH: Record<string, Watch> = {
   'foresight-gcquad':            { regular: 15999.00, promo: 9999.00, seen: '2026-11-26',
                                    note: '26 Nov: 9999.00 holds against the 15999.00 compare-at — $6,000 off, still the largest dollar discount in the catalogue. The free bonus has CHANGED: it is now a 1-year Foresight+ Silver membership and a Course Pass, where on 24 Nov it was a Bushnell Pro X3 and LINK. No page quotes the bonus, so nothing needed correcting — recorded here so a future sweep does not treat the change as a page error. Registry stays at 15999, which is the compare-at on the live listing.',
                                    quotedOn: ['/how-much-does-golf-simulator-cost/'] },
-  'bushnell-launch-pro':         { regular: 2999.99, promo: 2495.00, seen: '2026-11-26',
-                                   note: '26 Nov: BUSHNELL DIRECT HAS NOW MATCHED at 2495.00, down from the 2999.99 regular, in stock with Add to Cart. Bushnell direct is the PRIMARY retailer for this key, so the registry at ~2,999 is now 505 above what a reader pays by clicking our own button. Ryan decided on 26 Nov NOT to reprice the registry on Black Friday eve: 20 article records, 84 figures and 3 build totals derive from 2,999, the same cascade that made the SkyTrak+ its own sprint. THE REPRICE IS THE NEXT SPRINT, with skytrak-plus. Until then the live figure reaches readers through this entry\'s priceNote and through the two Black Friday pages, which were corrected today. History: 1995.00 on 7 Nov (a 1,000 saving), 2495.00 PlayBetter-only on 20 Nov. It has moved three times in three weeks, in both directions. The Launch Pro Simulator Bundle is separately at 4199.99 against 6499.99, a 2,300 cut — two BF figures said 4,499.99 and were fixed today.',
-                                   quotedOn: ['/best-golf-simulators/', '/bushnell-launch-pro-vs-skytrak-plus/',
-                                              '/black-friday-golf-deals/', '/black-friday-golf-launch-monitor-deals/'] },
+  // bushnell-launch-pro is deliberately NOT listed here any more. Retired on
+  // 11 December 2026: the $2,495 figure first seen at PlayBetter on 20 November
+  // has held for three weeks and is now the price in Bushnell's own structured
+  // data, with the $2,495 regular gone from the listing. Per this file's own
+  // rule, a promotion that becomes the standing price is a reprice, not a promo
+  // — so the registry moved to ~$2,495 and the watch entry goes. Price history
+  // worth keeping: $1,995 on 7 Nov, $2,495 PlayBetter-only on 20 Nov, matched by
+  // Bushnell direct on 26 Nov, still $2,495 on 11 Dec. It moved three times in
+  // three weeks, in both directions, so it is worth re-reading each sweep.
   // uneekor-eye-xo2 is deliberately NOT listed here. Adding it in the 20 Nov
   // sweep made validate-promo-prices fail, correctly: it would have asserted
   // 12700 as the regular price, and 7999 is the only figure we have ever seen

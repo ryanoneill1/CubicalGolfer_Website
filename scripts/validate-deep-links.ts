@@ -32,7 +32,8 @@ import { AFFILIATE } from '../src/data/affiliate-links';
 // four colours at one price. A search page is the correct destination there —
 // the reason is recorded in its priceNote, as this check asks. Raised for that
 // product, not to make a build pass.
-const CEILING = 84;          // Sprint G (6 Dec 2026): 90 -> 84, locking in gains already in main.
+const CEILING = 83;          // Sprint I (11 Dec 2026): 84 -> 83, locking in the garmin-approach-s44
+                             // flip onto a PlayBetter product page. Sprint G (6 Dec 2026): 90 -> 84.
                              // measured Sprint 185 at 92; lowered to 90 in Sprint 248 after
                              // Sprint 247 moved four sim products off Amazon search links onto
                              // PlayBetter product pages. Lower it, never raise it.
