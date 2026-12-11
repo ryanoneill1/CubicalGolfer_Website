@@ -5148,6 +5148,7 @@ export const AFFILIATE: Record<string, {
     price: '$349.99',
     priceNote: 'Verified 11 December 2026 at PlayBetter: $349.99, in stock, against a $399.99 list. This is the model that sits between the Approach S44 at $249.99 and the S70 at $549.99 \u2014 a touchscreen with full colour course maps without the S70\'s AMOLED screen or virtual caddie.',
     label: 'Check Price at PlayBetter \u2192',
+    imgSrc: '/images/products/garmin-s50.webp', imgAlt: 'Garmin Approach S50 GPS golf watch',
   },
   'titleist-gt2-driver': {
     url: 'https://www.amazon.com/dp/B0DHWNVBK8?linkCode=ll1&tag=cubicalgolfer-20&language=en_US&ref_=as_li_ss_tl',

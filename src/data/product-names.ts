@@ -313,6 +313,7 @@ export const PRODUCT_DISPLAY: Record<string, string> = {
   'callaway-300-pro': "Callaway 300 Pro",
   'bushnell-phantom-2': "Bushnell Phantom 3 Slope",
   'garmin-approach-s70': "Garmin Approach S70",
+  'garmin-approach-s50': "Garmin Approach S50",
   'titleist-gt2-driver': "Titleist GT2 Driver",
   'taylormade-sim2-max': "TaylorMade SIM2 Max Driver",
   'cleveland-launcher-xl': "Cleveland Launcher XL",
