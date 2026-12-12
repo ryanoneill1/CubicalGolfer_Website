@@ -4,6 +4,7 @@ import { CLUBS, TIERS, HYBRIDS } from '../../data/club-distances';
 import { effectiveDateModified } from '../../lib/freshness';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EarlyDisclosure from '../../components/EarlyDisclosure.astro';
+import ProductCard from '../../components/ProductCard.astro';
 import { getAffiliateLink } from '../../data/affiliate-links';
 import { articleSchema, faqSchema, breadcrumbSchema , datasetSchema } from '../../lib/schema';
 
@@ -112,7 +113,7 @@ const schemas = [
     <div class="quick-answer-box">
       <div class="quick-answer-header">⚡ Quick Answer</div>
       <p class="quick-answer-text">At 90 mph driver speed, expect roughly 214 yards of driver carry, 137 with a 7-iron and 105 with a pitching wedge. Slide to your own speed below for all 13 clubs. These are averages built from launch-monitor data — the only way to know <em>your</em> numbers is to measure them.</p>
-      <a href={getAffiliateLink('shot-scope-lm1').url} class="quick-answer-cta" target="_blank" rel="nofollow noopener sponsored" data-outbound={retailerOf(getAffiliateLink('shot-scope-lm1').url)} data-aff-name="Shot Scope LM1" data-cta-location="quick-answer" data-aff-name="Shot Scope Lm1">Cheapest way to measure: Shot Scope LM1 {getAffiliateLink('shot-scope-lm1').price} — Check Price →</a>
+      <a href={getAffiliateLink('shot-scope-lm1').url} class="quick-answer-cta" target="_blank" rel="nofollow noopener sponsored" data-outbound={retailerOf(getAffiliateLink('shot-scope-lm1').url)} data-aff-name="Shot Scope LM1" data-cta-location="quick-answer">Cheapest way to measure: Shot Scope LM1 {getAffiliateLink('shot-scope-lm1').price} — Check Price →</a>
       <p class="quick-answer-more">Want club data too? The <a href={getAffiliateLink('garmin-approach-r10').url} target="_blank" rel="nofollow noopener sponsored" data-outbound={retailerOf(getAffiliateLink('garmin-approach-r10').url)} data-aff-name="Garmin Approach R10" style="color:#fff;text-decoration:underline;">Garmin Approach R10 {getAffiliateLink('garmin-approach-r10').price}</a> adds spin and launch angle. Full chart below.</p>
     </div>
 
@@ -213,18 +214,41 @@ const schemas = [
     <section>
       <h2 id="find-your-speed">Don't Know Your Swing Speed?</h2>
       <p>The most accurate method: use a <a href="/best-golf-launch-monitors-2026/">launch monitor</a>. Budget options like the <a href="/best-launch-monitors-no-subscription/">Shot Scope LM1 ({getAffiliateLink('shot-scope-lm1').price})</a> display your speed on a built-in screen. Spending more does not always buy more — see <a href="/compare/garmin-r10-vs-garmin-r50/">Garmin R10 vs R50</a>. Most golf stores also offer free swing speed checks.
-      <div class="buy-row">
-        <p class="buy-row__lead">Measure it yourself:</p>
-        <div class="buy-row__list">
-          {[{ k: 'shot-scope-lm1', label: 'Shot Scope LM1' }, { k: 'garmin-approach-r10', label: 'Garmin Approach R10' }].map(it => (
-            <a href={getAffiliateLink(it.k).url} target="_blank" rel="nofollow noopener sponsored"
-               data-outbound={retailerOf(getAffiliateLink(it.k).url)} data-aff-name={it.label} data-cta-location="dont-know-speed"
-               class="buy-row__btn">
-              {it.label} <span class="buy-row__price">{getAffiliateLink(it.k).price}</span> →
-            </a>
-          ))}
-        </div>
-      </div></p>
+      </p>
+      {/* Sprint O experiment, 12 Dec 2026. These two placements were buy-rows of
+          bare text links -- the pattern this page converts at 0.7% with. The two
+          pages that convert at ~48% (/best-golf-driver-under-300/ and
+          /best-budget-putters-under-150/) render ProductCards instead. Cards here
+          and at hybrid-chart; quick-answer, gapping and gapping-session are
+          deliberately LEFT as bare links as within-page controls, so the same
+          traffic sees both patterns. Readout: GA4 cta_location, 'product-card'
+          against the explicit control labels, 30 days from deploy. Requires the
+          cta_location custom dimension to be registered in GA4 -- without it only
+          the page total is visible. Every price, URL and image comes from the
+          registry; nothing is retyped here. */}
+      <p class="buy-row__lead">Measure it yourself:</p>
+      <div class="product-card-grid">
+        {[{ k: 'shot-scope-lm1', label: 'Shot Scope LM1' }, { k: 'garmin-approach-r10', label: 'Garmin Approach R10' }].map(it => {
+          const aff = getAffiliateLink(it.k);
+          return (
+            <ProductCard
+              name={it.label}
+              price={aff.price}
+              retailer={aff.retailer}
+              url={aff.url}
+              label={aff.label}
+              imgSrc={aff.imgSrc}
+              imgAlt={aff.imgAlt ?? it.label}
+              benefits={aff.benefits}
+              priceNote={aff.priceNote || ''}
+              golfGalaxyUrl={(aff as any).golfGalaxyUrl || ''}
+              emoji=""{/* image-fallback glyph suppressed: all 4 images exist and
+                           ProductCard already falls back to placeholder.webp on error,
+                           so the emoji is dead code and would push the glyph ratchet up */}
+            />
+          );
+        })}
+      </div>
       <p><strong>Quick estimate from driver carry:</strong></p>
       <table class="cmp-table"><caption class="sr-only">Dont Know Your Swing Speed</caption>
         <thead><tr><th scope="col">Driver Carry</th><th class="cmp-num" scope="col">Estimated Speed</th></tr></thead>
@@ -295,12 +319,29 @@ const schemas = [
       <p>Read the table again and notice what is <em>not</em> there: a 5-hybrid carries the same number as a 5-iron. So does a 6-hybrid against a 6-iron. If you were expecting the hybrid to be ten yards longer, that figure comes from marketing copy rather than from a launch monitor.</p>
       <p>What the hybrid actually buys you is height and a softer landing. The centre of gravity sits lower and further back than in an iron, so the ball launches higher off the same loft and drops more steeply onto the green instead of running through it. On a long approach that is the difference between holding the surface and chasing into the back bunker — which matters more than a yardage number.</p>
       <p>The real gain is further up the bag. Our 13-club chart starts at the 5-iron because most weekend golfers have already given up on the 3- and 4-iron, and with good reason: those clubs need speed most amateurs do not have. A 3- or 4-hybrid covers that same distance from a clubhead that launches the ball without demanding a perfect strike. That is where a hybrid earns its place — not replacing a 7-iron you already hit well.</p>
-      <div class="buy-row">
-        <p class="buy-row__lead">Buy the two hybrids in this chart:</p>
-        <div class="buy-row__list">
-          <a href={getAffiliateLink('ping-g430-hybrid').url} target="_blank" rel="nofollow noopener sponsored" data-outbound={retailerOf(getAffiliateLink('ping-g430-hybrid').url)} data-aff-name="Ping G430 Hybrid" data-cta-location="hybrid-chart" class="buy-row__btn">Ping G430 Hybrid <span class="ball-buy-row__price">{getAffiliateLink('ping-g430-hybrid').price}</span> →</a>
-          <a href={getAffiliateLink('callaway-paradym-hybrid').url} target="_blank" rel="nofollow noopener sponsored" data-outbound={retailerOf(getAffiliateLink('callaway-paradym-hybrid').url)} data-aff-name="Callaway Paradym Hybrid" data-cta-location="hybrid-chart" class="buy-row__btn">Callaway Paradym Hybrid <span class="ball-buy-row__price">{getAffiliateLink('callaway-paradym-hybrid').price}</span> →</a>
-        </div>
+      <p class="buy-row__lead">Buy the two hybrids in this chart:</p>
+      <div class="product-card-grid">
+        {[{ k: 'ping-g430-hybrid', label: 'Ping G430 Hybrid' }, { k: 'callaway-paradym-hybrid', label: 'Callaway Paradym Hybrid' }].map(it => {
+          const aff = getAffiliateLink(it.k);
+          return (
+            <ProductCard
+              name={it.label}
+              price={aff.price}
+              retailer={aff.retailer}
+              url={aff.url}
+              label={aff.label}
+              imgSrc={aff.imgSrc}
+              imgAlt={aff.imgAlt ?? it.label}
+              benefits={aff.benefits}
+              priceNote={aff.priceNote || ''}
+              golfGalaxyUrl={(aff as any).golfGalaxyUrl || ''}
+              emoji=""{/* image-fallback glyph suppressed: all 4 images exist and
+                           ProductCard already falls back to placeholder.webp on error,
+                           so the emoji is dead code and would push the glyph ratchet up */}
+            />
+          );
+        })}
+      </div>
       </div>
       <p class="chart-note">Choosing between models: <a href="/best-hybrid-clubs-2026/">best hybrids 2026</a> · <a href="/hybrid-vs-long-iron/">hybrid vs long iron</a></p>
     </section>
