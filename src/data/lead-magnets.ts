@@ -14,12 +14,19 @@
  *
  * ── Delivery is a download, not an email (13 Dec 2026) ─────────────────────
  * The plan below — each form's own confirmation email carrying its own PDF
- * link — could not survive the move to Kit's v4 API. v4 is the only interface
- * this account's key works with, and it adds subscribers already confirmed,
- * so Kit sends no confirmation email at all. Rather than stay on a deprecated
- * v3 interface, delivery moved into the page: on a successful signup the form
- * is replaced by `thanks` plus a button to `file`. Hence `downloadLabel`.
- * `file` is therefore read by the SITE now, not by a Kit redirect.
+ * link — stopped being something to rely on when the signup moved to Kit's v4
+ * API, the only interface this account's key works with. v4 adds subscribers
+ * already active, so nobody has to click anything to be on the list. Delivery
+ * therefore moved into the page: on a successful signup the form is replaced
+ * by `thanks` plus a button to `file`. Hence `downloadLabel`. `file` is now
+ * read by the SITE, not only by a Kit redirect.
+ *
+ * CORRECTION (13 Dec, from the live records): an earlier version of this note
+ * said Kit sends no confirmation email on v4. Wrong — both forms have double
+ * opt-in on, so Kit still emails "Important: confirm your subscription", and
+ * the form-level subscription sits Unconfirmed until it is clicked. The PDF
+ * arrives instantly regardless. Turning that email off is a switch in Kit,
+ * not a change here.
  *
  * ── Why a form id rather than a custom field (12 Dec 2026) ─────────────────
  * Sprint M sent the magnet id to Kit as a `magnet` custom field so a delivery

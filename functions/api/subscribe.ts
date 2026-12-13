@@ -39,14 +39,26 @@
  *   2. POST /v4/forms/{form_id}/subscribers
  *
  * ── The consequence that changed the product (13 Dec 2026) ────────────────
- * v4 creates subscribers in state `active`. It does NOT send Kit's
- * confirmation email, and that email is what used to carry the PDF link.
- * So delivery moved into the browser: on success this endpoint simply reports
- * ok, and the page reveals a download button for the magnet's own PDF. Ryan
- * chose this over staying on v3 — instant delivery converts better than
- * confirm-then-wait, and it removes the dependency on Kit's email config.
- * The trade-off, recorded honestly: the list is no longer confirmed opt-in,
- * and someone could enter an address that is not theirs.
+ * v4 creates subscribers in state `active`, so they are on the list without
+ * clicking anything. Delivery therefore moved into the browser: on success
+ * this endpoint simply reports ok, and the page reveals a download button for
+ * the magnet's own PDF. Ryan chose this over staying on v3 — instant delivery
+ * converts better than confirm-then-wait.
+ *
+ * CORRECTION, from reading the live Kit records after the first real signups:
+ * this file previously claimed v4 "does NOT send Kit's confirmation email".
+ * That was wrong. Both forms have double opt-in switched on in Kit, and
+ * adding a subscriber to such a form still triggers "Important: confirm your
+ * subscription". So a signup gets the PDF instantly AND that email, and the
+ * FORM-level subscription stays Unconfirmed until they click it, even though
+ * the account-level record reads Confirmed. Harmless — the email's redirect
+ * points at the same PDF — but it is a real duplicate, and switching the
+ * forms' double opt-in off in Kit is what removes it. Nothing in this file
+ * controls that.
+ *
+ * The trade-off, recorded honestly: account-level opt-in is no longer
+ * confirmed by a click, and someone could enter an address that is not
+ * theirs.
  *
  * ── Why a form per magnet (12 Dec 2026) ───────────────────────────────────
  * Sprint M posted every signup to one form and attached the magnet id as a
@@ -119,19 +131,24 @@ export async function handleSubscribe(
   // Which form this signup lands in. Allowlisted via MAGNET_FORMS, so a forged
   // value cannot post to an arbitrary form — it simply falls back to the default.
   const formId = MAGNET_FORMS[body.magnet || ''] || DEFAULT_FORM;
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return new Response(JSON.stringify({ error: 'Invalid email address' }), {
-      status: 400,
-      headers: { 'Content-Type': 'application/json' },
-    });
-  }
-
   // ── Read API key from environment secret ──
+  // DELIBERATELY BEFORE the email check, so that a deliberately-invalid email
+  // tells the two failure modes apart from outside:
+  //   500 = the key is missing          400 = the endpoint is healthy
+  // That is what lets .github/workflows/deploy.yml probe this endpoint after
+  // every deploy without creating a subscriber. Keep this ordering.
   const apiKey = env.CONVERTKIT_API_KEY;
   if (!apiKey) {
     console.error('CONVERTKIT_API_KEY not set in environment');
     return new Response(JSON.stringify({ error: 'Server configuration error' }), {
       status: 500,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return new Response(JSON.stringify({ error: 'Invalid email address' }), {
+      status: 400,
       headers: { 'Content-Type': 'application/json' },
     });
   }
