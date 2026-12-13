@@ -9,9 +9,21 @@
  * signup from every page arrived identical and untagged. A second magnet would
  * have been delivered the first magnet's PDF and been impossible to measure.
  *
- * So: copy, file and tag live here, one record per magnet, and the `id` is the
- * value sent to ConvertKit in the `magnet` custom field. Add a magnet by adding
- * a record, not by editing a component.
+ * So: copy, file and form live here, one record per magnet. Add a magnet by
+ * adding a record, not by editing a component.
+ *
+ * ── Why a form id rather than a custom field (12 Dec 2026) ─────────────────
+ * Sprint M sent the magnet id to Kit as a `magnet` custom field so a delivery
+ * AUTOMATION could branch on it and send the right PDF. That design cannot
+ * work on this account: Kit's own pricing table lists "Visual automation
+ * builder", "Automated email sequences" and "Kit MCP" as Creator-plan
+ * features — Free: No. The branch had nowhere to run.
+ *
+ * What Free DOES include is unlimited forms and a per-form opt-in incentive.
+ * So the magnet now selects a FORM, and each form carries its own confirmation
+ * redirect straight to its own PDF. No automation, no custom field, no upgrade.
+ * The delivery is configured in Kit, not here; this file only decides which
+ * form a signup lands in.
  */
 export interface LeadMagnet {
   /** Sent to ConvertKit as the `magnet` custom field. Keep kebab-case and stable. */
@@ -21,8 +33,15 @@ export interface LeadMagnet {
   button: string;
   /** Shown in place of the form after a successful subscribe. */
   thanks: string;
-  /** Served from public/. The ConvertKit delivery email links to this. */
+  /** Served from public/. The Kit confirmation redirect points at this. */
   file: string;
+  /** The Kit form this magnet subscribes to. SOURCE OF TRUTH.
+   *  Mirrored in functions/api/subscribe.ts because a Pages Function is bundled
+   *  separately from src/ and no function here has ever imported across that
+   *  boundary; an unproven import would risk the live signup endpoint. The copy
+   *  is guarded: scripts/validate-magnet-form-ids.ts fails the build if the two
+   *  ever disagree, so the duplication cannot drift silently. */
+  formId: string;
 }
 
 export const LEAD_MAGNETS: Record<string, LeadMagnet> = {
@@ -33,6 +52,7 @@ export const LEAD_MAGNETS: Record<string, LeadMagnet> = {
     button: 'Send Me the PDF →',
     thanks: 'Check your inbox — the cheat sheet is on its way!',
     file: '/downloads/compression-cheat-sheet.pdf',
+    formId: '9359554',   // Kit "Cocoa form"
   },
   'simulator-checklist': {
     id: 'simulator-checklist',
@@ -41,6 +61,7 @@ export const LEAD_MAGNETS: Record<string, LeadMagnet> = {
     button: 'Send Me the Checklist →',
     thanks: 'Check your inbox — the simulator checklist is on its way!',
     file: '/downloads/home-simulator-room-size-and-true-cost-checklist.pdf',
+    formId: '10323074',  // Kit "Simulator Checklist"
   },
 };
 
