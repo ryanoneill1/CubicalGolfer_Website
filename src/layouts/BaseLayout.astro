@@ -382,12 +382,16 @@ import Icon from '../components/Icon.astro';
             return res.json();
           })
           .then(function (data) {
-            if (data && data.subscription) {
+            // The endpoint now answers { ok: true } rather than passing Kit's
+            // body through, because Kit v4 returns `subscriber` where v3
+            // returned `subscription`. Keying on our own flag means the page
+            // no longer breaks when Kit changes its response shape.
+            if (data && data.ok) {
               form.setAttribute('hidden', '');
               if (disclaimer) disclaimer.setAttribute('hidden', '');
               thanks.removeAttribute('hidden');
             } else {
-              throw new Error('no subscription');
+              throw new Error('not subscribed');
             }
           })
           .catch(function () {

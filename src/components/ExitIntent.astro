@@ -7,6 +7,8 @@
 //
 // The ball count is derived: it was typed as 35 while the chart held 36.
 import { CHART_BALL_COUNT } from '../data/ball-brands';
+import { LEAD_MAGNETS } from '../data/lead-magnets';
+const MAGNET = LEAD_MAGNETS['compression-cheat-sheet'];
 ---
 <div id="exit-intent" class="exit-intent" hidden>
   <div class="exit-intent__backdrop" id="exit-intent-backdrop"></div>
@@ -22,7 +24,10 @@ import { CHART_BALL_COUNT } from '../data/ball-brands';
     </form>
     <p class="exit-intent__disclaimer">No spam. Unsubscribe any time.</p>
     <button class="exit-intent__skip" id="exit-intent-skip">No thanks, I'll figure it out myself</button>
-    <p class="exit-intent__thanks" id="exit-intent-thanks" hidden>Check your inbox — the compression cheat sheet is on its way!</p>
+    <p class="exit-intent__thanks" id="exit-intent-thanks" hidden>
+      {MAGNET.thanks}
+      <a class="exit-intent__dl" href={MAGNET.file} target="_blank" rel="noopener">{MAGNET.downloadLabel}</a>
+    </p>
   </div>
 </div>
 
@@ -69,6 +74,11 @@ import { CHART_BALL_COUNT } from '../data/ball-brands';
   }
   .exit-intent__btn:hover { background: var(--green-mid); }
   .exit-intent__disclaimer { font-size: 16px; color: var(--muted); margin: 12px 0 0; }
+  .exit-intent__dl {
+    display: inline-block; margin-top: 12px; padding: 12px 20px;
+    background: var(--green, #1E3A28); color: #fff; border-radius: var(--r2);
+    font-size: 16px; font-weight: 700; text-decoration: none;
+  }
   .exit-intent__thanks {
     padding: 16px 20px; background: var(--green); border-radius: var(--r2);
     color: #fff; font-size: 16px; font-weight: 600; margin: 8px 0 0;
@@ -163,16 +173,16 @@ import { CHART_BALL_COUNT } from '../data/ball-brands';
       fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email })
+        body: JSON.stringify({ email: email, magnet: 'compression-cheat-sheet' })
       })
       .then(function(res) { if (!res.ok) throw new Error(res.status); return res.json(); })
       .then(function(data) {
-        if (data && data.subscription) {
+        if (data && data.ok) {
           exitForm.setAttribute('hidden', '');
           if (disclaimer) disclaimer.setAttribute('hidden', '');
           thanks.removeAttribute('hidden');
           localStorage.setItem(KEY, '1');
-        } else { throw new Error('no subscription'); }
+        } else { throw new Error('not subscribed'); }
       })
       .catch(function() {
         submitBtn.textContent = 'Send Me the Cheat Sheet';

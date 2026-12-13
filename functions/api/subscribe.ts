@@ -25,6 +25,29 @@
  * dependency) — nothing type-checked this file, which is part of why a dead
  * endpoint looked healthy for so long.
  *
+ * ── Why Kit API v4 (13 Dec 2026) ──────────────────────────────────────────
+ * This file used to POST api.convertkit.com/v3/forms/{id}/subscribe with the
+ * key in the body. That is Kit's v3 interface, which Kit has deprecated and
+ * will sunset, and v3 keys are a different thing from v4 keys: this account
+ * issues only a v4 key (kit_...), and v3 answered it with
+ * 401 "API Key not valid". So the call now goes to api.kit.com/v4 with the key
+ * in an X-Kit-Api-Key header.
+ *
+ * v4 needs TWO calls where v3 needed one, because adding someone to a form
+ * requires the subscriber to exist first:
+ *   1. POST /v4/subscribers            — an upsert, safe to repeat
+ *   2. POST /v4/forms/{form_id}/subscribers
+ *
+ * ── The consequence that changed the product (13 Dec 2026) ────────────────
+ * v4 creates subscribers in state `active`. It does NOT send Kit's
+ * confirmation email, and that email is what used to carry the PDF link.
+ * So delivery moved into the browser: on success this endpoint simply reports
+ * ok, and the page reveals a download button for the magnet's own PDF. Ryan
+ * chose this over staying on v3 — instant delivery converts better than
+ * confirm-then-wait, and it removes the dependency on Kit's email config.
+ * The trade-off, recorded honestly: the list is no longer confirmed opt-in,
+ * and someone could enter an address that is not theirs.
+ *
  * ── Why a form per magnet (12 Dec 2026) ───────────────────────────────────
  * Sprint M posted every signup to one form and attached the magnet id as a
  * `magnet` custom field, so a delivery automation could branch and send the
@@ -113,25 +136,50 @@ export async function handleSubscribe(
     });
   }
 
-  // ── Forward to ConvertKit ──
+  // ── Forward to Kit (v4) ──
+  const KIT = 'https://api.kit.com/v4';
+  const kitHeaders = {
+    'Content-Type': 'application/json; charset=utf-8',
+    'X-Kit-Api-Key': apiKey,
+  };
+
   try {
-    const ckResponse = await fetch(`https://api.convertkit.com/v3/forms/${formId}/subscribe`, {
+    // 1. Upsert the subscriber. v4 will not attach an unknown address to a
+    //    form, so this must succeed first. Repeat calls are harmless.
+    const created = await fetch(`${KIT}/subscribers`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json; charset=utf-8' },
-      body: JSON.stringify({
-        api_key: apiKey,
-        email: email,
-        // No `fields` payload. The old `magnet` custom field existed only to
-        // feed an automation this plan cannot run, and sending a field Kit does
-        // not have defined is a needless way for a subscribe to fail. The form
-        // itself now carries the magnet.
-      }),
+      headers: kitHeaders,
+      body: JSON.stringify({ email_address: email }),
     });
+    if (!created.ok) {
+      console.error('Kit create-subscriber failed', created.status, await created.text());
+      return new Response(JSON.stringify({ error: 'Subscription failed' }), {
+        status: 502,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
 
-    const ckData = await ckResponse.json();
+    // 2. Attach them to the form that represents this magnet. This is what
+    //    makes the signup countable per magnet inside Kit.
+    const attached = await fetch(`${KIT}/forms/${formId}/subscribers`, {
+      method: 'POST',
+      headers: kitHeaders,
+      body: JSON.stringify({ email_address: email }),
+    });
+    if (!attached.ok) {
+      console.error('Kit add-to-form failed (form ' + formId + ')', attached.status, await attached.text());
+      return new Response(JSON.stringify({ error: 'Subscription failed' }), {
+        status: 502,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
 
-    return new Response(JSON.stringify(ckData), {
-      status: ckResponse.status,
+    // Deliberately minimal. The browser needs to know only that it worked;
+    // it already knows which PDF to offer, from the magnet rendered into the
+    // page. Passing Kit's subscriber object through would leak account detail
+    // into the page for no benefit.
+    return new Response(JSON.stringify({ ok: true }), {
+      status: 200,
       headers: { 'Content-Type': 'application/json' },
     });
   } catch (err) {

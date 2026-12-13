@@ -12,6 +12,15 @@
  * So: copy, file and form live here, one record per magnet. Add a magnet by
  * adding a record, not by editing a component.
  *
+ * ── Delivery is a download, not an email (13 Dec 2026) ─────────────────────
+ * The plan below — each form's own confirmation email carrying its own PDF
+ * link — could not survive the move to Kit's v4 API. v4 is the only interface
+ * this account's key works with, and it adds subscribers already confirmed,
+ * so Kit sends no confirmation email at all. Rather than stay on a deprecated
+ * v3 interface, delivery moved into the page: on a successful signup the form
+ * is replaced by `thanks` plus a button to `file`. Hence `downloadLabel`.
+ * `file` is therefore read by the SITE now, not by a Kit redirect.
+ *
  * ── Why a form id rather than a custom field (12 Dec 2026) ─────────────────
  * Sprint M sent the magnet id to Kit as a `magnet` custom field so a delivery
  * AUTOMATION could branch on it and send the right PDF. That design cannot
@@ -33,14 +42,17 @@ export interface LeadMagnet {
   button: string;
   /** Shown in place of the form after a successful subscribe. */
   thanks: string;
-  /** Served from public/. The Kit confirmation redirect points at this. */
+  /** Label on the download button shown beside `thanks`. */
+  downloadLabel: string;
+  /** Served from public/. The download button beside `thanks` points at this. */
   file: string;
   /** The Kit form this magnet subscribes to. SOURCE OF TRUTH.
-   *  Mirrored in functions/api/subscribe.ts because a Pages Function is bundled
-   *  separately from src/ and no function here has ever imported across that
-   *  boundary; an unproven import would risk the live signup endpoint. The copy
-   *  is guarded: scripts/validate-magnet-form-ids.ts fails the build if the two
-   *  ever disagree, so the duplication cannot drift silently. */
+   *  Mirrored in functions/api/subscribe.ts. That mirror could now be collapsed
+   *  — the endpoint is a bundled Worker and CAN import from src/ — but it is
+   *  deliberately left alone while the signup path is being repaired, so that
+   *  each fix can be tested on its own. The copy is guarded meanwhile:
+   *  scripts/validate-magnet-form-ids.ts fails the build if the two ever
+   *  disagree, so the duplication cannot drift silently. */
   formId: string;
 }
 
@@ -50,7 +62,8 @@ export const LEAD_MAGNETS: Record<string, LeadMagnet> = {
     heading: 'Download the Golf Ball Compression Cheat Sheet',
     sub: 'One-page PDF: the single best pick in every category — rangefinder, GPS watch, ball, glove, putter — based on 15+ rounds of on-course testing. Print it, take it to the store, and stop second-guessing.',
     button: 'Send Me the PDF →',
-    thanks: 'Check your inbox — the cheat sheet is on its way!',
+    thanks: "You're on the list — your cheat sheet is ready.",
+    downloadLabel: 'Download the Cheat Sheet (PDF) →',
     file: '/downloads/compression-cheat-sheet.pdf',
     formId: '9359554',   // Kit "Cocoa form"
   },
@@ -59,7 +72,8 @@ export const LEAD_MAGNETS: Record<string, LeadMagnet> = {
     heading: 'Before you buy — get the room-size and true-cost checklist',
     sub: 'One page: the minimum ceiling height and room depth for every launch monitor we have tested, plus what a working setup actually costs once the screen, projector, mat and software are in — using the prices we verify each sweep, not sticker prices.',
     button: 'Send Me the Checklist →',
-    thanks: 'Check your inbox — the simulator checklist is on its way!',
+    thanks: "You're on the list — your checklist is ready.",
+    downloadLabel: 'Download the Checklist (PDF) →',
     file: '/downloads/home-simulator-room-size-and-true-cost-checklist.pdf',
     formId: '10323074',  // Kit "Simulator Checklist"
   },

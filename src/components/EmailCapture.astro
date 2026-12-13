@@ -66,6 +66,7 @@ import Icon from './Icon.astro';
     </p>
     <div class={isInline ? 'email-inline__thanks' : 'email-strip__thanks'} id={thanksId} hidden>
       <Icon name="clipboard" /> &nbsp;{copy.thanks}
+      <a class="email-thanks__dl" href={copy.file} target="_blank" rel="noopener">{copy.downloadLabel}</a>
     </div>
   </div>
 </div>
@@ -129,6 +130,18 @@ import Icon from './Icon.astro';
   color: var(--muted, #556B5C);
   margin: 8px 0 0;
 }
+.email-thanks__dl {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 12px 20px;
+  background: #fff;
+  color: var(--green, #1E3A28);
+  border-radius: var(--r2);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.email-thanks__dl:hover { background: var(--cream, #F7F4ED); }
 .email-inline__thanks {
   padding: 16px 20px;
   background: var(--green, #1E3A28);
