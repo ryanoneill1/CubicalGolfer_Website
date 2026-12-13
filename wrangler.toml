@@ -1,6 +1,16 @@
 name = "cubicalgolferwebsite"
+main = "worker/index.ts"
 compatibility_date = "2024-01-01"
 
 [assets]
 directory = "./dist"
 not_found_handling = "404-page"
+
+# Lets worker/index.ts hand unmatched requests back to the asset server, so the
+# 404 page keeps rendering from dist/ rather than from anything the script makes up.
+binding = "ASSETS"
+
+# The Worker runs FIRST only for /api/ paths. Every page, image, PDF, sitemap and
+# redirect keeps today's asset-first routing and never touches the script. Narrow
+# this further before widening it: everything here runs in front of a live site.
+run_worker_first = [ "/api/*" ]

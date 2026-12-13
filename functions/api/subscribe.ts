@@ -1,12 +1,29 @@
 /**
- * Cloudflare Pages Function — /api/subscribe
+ * Subscribe handler — backs POST /api/subscribe
  *
  * Proxies email subscriptions to Kit (formerly ConvertKit), routing each
  * signup to the FORM that carries the right lead magnet.
- * The API key is read from the CONVERTKIT_API_KEY environment secret
- * (set in Cloudflare Pages dashboard → Settings → Environment Variables).
+ * The API key is read from the CONVERTKIT_API_KEY environment secret.
+ * It stays server-side — it never ships to the browser.
  *
- * This keeps the key server-side — it never ships to the browser.
+ * ── Why this is not a Pages Function any more (13 Dec 2026) ───────────────
+ * It never was one, in effect. This file used to export `onRequestPost`, the
+ * Cloudflare PAGES convention: drop a file in functions/ and the platform routes
+ * to it. But this site does not deploy as Pages. .github/workflows/deploy.yml
+ * runs `wrangler deploy`, which publishes a WORKER with static assets, and a
+ * Workers deploy ignores functions/ completely. So the endpoint was never
+ * uploaded and never executed: POST /api/subscribe returned a bare 405 from the
+ * asset server, the browser handler in BaseLayout threw on !res.ok, reset the
+ * button and reddened the field — the signup form looked like it did nothing,
+ * because it did nothing. Every opt-in since this form shipped was lost.
+ *
+ * The fix is worker/index.ts, a real Worker entry point (`main` in
+ * wrangler.toml) that calls the function below. The file stays here so the
+ * diff stays small and scripts/validate-magnet-form-ids.ts keeps its path; the
+ * export is now a plain handler with no Pages types, since the Pages type
+ * `PagesFunction` was never even resolvable (@cloudflare/workers-types is not a
+ * dependency) — nothing type-checked this file, which is part of why a dead
+ * endpoint looked healthy for so long.
  *
  * ── Why a form per magnet (12 Dec 2026) ───────────────────────────────────
  * Sprint M posted every signup to one form and attached the magnet id as a
@@ -22,11 +39,14 @@
 /** Magnet id → Kit form id.
  *
  *  MIRROR, NOT SOURCE. The source of truth is `formId` on each record in
- *  src/data/lead-magnets.ts. It is copied here because a Pages Function is
- *  bundled separately from src/ and no function in this repo has ever imported
- *  across that boundary — an unproven import would put the live signup endpoint
- *  at risk for no reader benefit. scripts/validate-magnet-form-ids.ts reads both
- *  files and fails the build if they disagree, so the copy cannot drift silently.
+ *  src/data/lead-magnets.ts. It is copied here, and that copy is now the one
+ *  thing in this file that could reasonably be collapsed: as a bundled Worker
+ *  this module CAN import from src/, which was not true of the Pages Function
+ *  it replaced. That is deliberately left for a follow-up — this sprint's job
+ *  is to make a dead endpoint execute, and changing what it imports in the same
+ *  change would muddy the test of whether the routing fix worked.
+ *  scripts/validate-magnet-form-ids.ts reads both files and fails the build if
+ *  they disagree, so the copy cannot drift silently in the meantime.
  *
  *  Doubles as the allowlist: a magnet that is not a key here is ignored rather
  *  than trusted, because the value arrives from the browser and is input, not
@@ -42,13 +62,18 @@ const MAGNET_FORMS: Record<string, string> = {
  *  { email } behaves exactly as it did before this change. */
 const DEFAULT_FORM = MAGNET_FORMS['compression-cheat-sheet'];
 
-interface Env {
+export interface SubscribeEnv {
   CONVERTKIT_API_KEY: string;
 }
 
-export const onRequestPost: PagesFunction<Env> = async (ctx) => {
+/** Handle one POST to /api/subscribe. Method checking is the caller's job
+ *  (worker/index.ts); by the time we are here the request is a POST. */
+export async function handleSubscribe(
+  request: Request,
+  env: SubscribeEnv,
+): Promise<Response> {
   // ── CORS for same-origin (belt-and-suspenders) ──
-  const origin = ctx.request.headers.get('Origin') || '';
+  const origin = request.headers.get('Origin') || '';
   if (origin && !origin.includes('cubicalgolfer.com') && !origin.includes('localhost')) {
     return new Response(JSON.stringify({ error: 'Forbidden' }), {
       status: 403,
@@ -59,7 +84,7 @@ export const onRequestPost: PagesFunction<Env> = async (ctx) => {
   // ── Parse and validate input ──
   let body: { email?: string; magnet?: string };
   try {
-    body = await ctx.request.json();
+    body = (await request.json()) as { email?: string; magnet?: string };
   } catch {
     return new Response(JSON.stringify({ error: 'Invalid JSON' }), {
       status: 400,
@@ -79,7 +104,7 @@ export const onRequestPost: PagesFunction<Env> = async (ctx) => {
   }
 
   // ── Read API key from environment secret ──
-  const apiKey = ctx.env.CONVERTKIT_API_KEY;
+  const apiKey = env.CONVERTKIT_API_KEY;
   if (!apiKey) {
     console.error('CONVERTKIT_API_KEY not set in environment');
     return new Response(JSON.stringify({ error: 'Server configuration error' }), {
@@ -116,4 +141,4 @@ export const onRequestPost: PagesFunction<Env> = async (ctx) => {
       headers: { 'Content-Type': 'application/json' },
     });
   }
-};
+}
