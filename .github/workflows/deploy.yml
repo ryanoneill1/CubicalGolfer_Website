@@ -86,3 +86,22 @@ jobs:
             exit 1
           fi
           echo "All redirect probes passed."
+
+      # IndexNow: tells Bing, Yandex, Naver, Seznam and Yep that these URLs
+      # exist, within minutes rather than whenever a crawler next comes by.
+      # Google does not participate, so this does nothing for Google.
+      #
+      # scripts/notify-indexnow.ts has existed since it was written and was
+      # never called by anything: not by `build`, not by `build:prod`, and
+      # not by either workflow. It was only ever runnable by hand, and as far
+      # as the repo shows, never was. Every page this site has ever published
+      # reached Bing by crawl alone. Wired here on 20 December 2026.
+      #
+      # Placed AFTER the deploy and the redirect probes on purpose — notifying
+      # a search engine about a URL before it is live invites a crawl that
+      # 404s, which is worse than not notifying at all. It reads dist/, which
+      # the build step above leaves in place.
+      - name: Notify IndexNow
+        if: success()
+        run: npm run notify:indexnow
+        continue-on-error: true
