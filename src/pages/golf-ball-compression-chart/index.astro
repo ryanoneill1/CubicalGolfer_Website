@@ -648,7 +648,7 @@ import { ROBOTS_INDEX } from '../../lib/seo';
     <section>
       <h2 id="over-100">Best Golf Balls for Swing Speed Over 100 mph</h2>
       <p>Above 100 mph, you can compress any ball on the market. The choice becomes about spin, feel, and control rather than distance. Compression 85-102 is your range.</p>
-      <p>The <Fragment set:html={pill('Titleist Pro V1', { label: 'compression' })} /> remains the gold standard — consistent flight, excellent greenside spin, and the ball every tour player trusts. The <Fragment set:html={pill('TaylorMade TP5')} /> and <Fragment set:html={pill('Srixon Z-Star')} /> are the best alternatives. Budget pick: <Fragment set:html={pill('Vice Pro', { cover: true, label: 'compression' })} />.</p>
+      <p>The <Fragment set:html={pill('Titleist Pro V1', { label: 'compression' })} /> remains the gold standard — consistent flight, excellent greenside spin, and the ball every tour player trusts. The <Fragment set:html={pill('TaylorMade TP5')} /> and <Fragment set:html={pill('Srixon Z-Star')} /> are the best alternatives. Budget pick: <Fragment set:html={pill('Vice Pro', { cover: true, label: 'compression' })} />. If the shortlist comes down to two, our <a href="/compare/taylormade-tp5-vs-callaway-chrome-soft/">TP5 vs Chrome Soft</a> head-to-head separates them on spin and feel.</p>
       <div class="ball-buy-row">
         <p class="ball-buy-row__lead">Buy the over-100 mph picks:</p>
         <div class="ball-buy-row__list">
@@ -667,6 +667,7 @@ import { ROBOTS_INDEX } from '../../lib/seo';
     <section>
       <h2 id="by-brand">Golf Ball Compression Chart by Brand</h2>
       <p>Shopping one brand? Here is the compression of every Titleist, Callaway, TaylorMade, Srixon, Bridgestone, Vice, and Kirkland golf ball from the chart above, split out by brand and ranked softest to firmest.</p>
+      <p>Within-brand pairs are where the chart gets closest together, and two balls a point or two apart can still play differently. Bridgestone's e12 line is the clearest example — see <a href="/compare/bridgestone-e12-contact-vs-e12-straight/">e12 Contact vs e12 Straight</a> for which one suits which miss.</p>
       {brands.map(brand => {
         const brandBalls = balls.filter(b => b.brand === brand).sort((a, b) => a.compression - b.compression);
         const soft = brandBalls[0];
@@ -730,7 +731,7 @@ import { ROBOTS_INDEX } from '../../lib/seo';
          article, directly after the FAQ, where Ryan asked for them. -->
     <section>
       <h2 id="by-need">Skip the Chart — Pick by What You Need</h2>
-      <p>If you would rather not read 34 rows, these guides each narrow the field to one situation: <a href="/best-golf-balls-slow-swing-speed/">under 85&nbsp;mph</a>, <a href="/best-golf-balls-90-mph-swing-speed/">90–95&nbsp;mph</a>, <a href="/best-golf-balls-for-seniors/">seniors and over 60</a>, <a href="/best-golf-balls-for-distance/">maximum distance</a>, <a href="/best-golf-balls-under-30/">under $30 a dozen</a>, or the full ranking in <a href="/best-golf-balls-2026/">best golf balls 2026</a>.</p>
+      <p>If you would rather not read 34 rows, these guides each narrow the field to one situation: <a href="/best-golf-balls-slow-swing-speed/">under 85&nbsp;mph</a>, <a href="/best-golf-balls-90-mph-swing-speed/">90–95&nbsp;mph</a>, <a href="/best-golf-balls-for-seniors/">seniors and over 60</a>, <a href="/best-golf-balls-for-distance/">maximum distance</a>, <a href="/best-golf-balls-under-30/">under $30 a dozen</a>, <a href="/best-golf-balls-under-40/">under $40 a dozen</a>, <a href="/best-golf-ball-15-handicap/">a 15 handicap</a>, or the full ranking in <a href="/best-golf-balls-2026/">best golf balls 2026</a>.</p>
 
       <h2 id="brand-summary">Compression Chart by Brand — Quick Summary</h2>
       <p>Here is every ball on our chart grouped by manufacturer. This helps if you already play a brand and want to find the right compression within their lineup.</p>
