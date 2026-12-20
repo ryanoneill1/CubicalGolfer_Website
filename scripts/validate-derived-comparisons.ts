@@ -44,15 +44,19 @@ import fs from 'fs';
 import path from 'path';
 
 /**
- * Ratchet. Opens at 15 — the twelve unambiguous faults this guard found on its
- * first run are already corrected; these fifteen are the ones that are NOT
- * mine to fix unilaterally, each classified so nobody has to re-derive it:
+ * Ratchet. Opened at 15; now 13 — the twelve unambiguous faults this guard
+ * found on its first run are already corrected, and the two on
+ * skytrak-plus-vs-flightscope-mevo-gen2 were cleared on 20 December. These
+ * thirteen are the ones that are NOT mine to fix unilaterally, each
+ * classified so nobody has to re-derive it:
  *
- *   2  skytrak-plus-vs-flightscope-mevo-gen2 — NOT an arithmetic error. The
- *      page names the Mevo Gen2 winner BECAUSE it is "$800 cheaper"; the
- *      registry has SkyTrak+ $595 and Mevo $1,299, so the Mevo is $704 DEARER
- *      and the price advantage has reversed. winner, winnerReason, verdict and
- *      the FAQ all rest on it. Changing a recommendation is Ryan's call.
+ *   CLEARED 20 Dec — skytrak-plus-vs-flightscope-mevo-gen2 (was 2). The page
+ *      named the Mevo Gen2 winner BECAUSE it was "$800 cheaper", which the
+ *      registry contradicted in both direction and size. Ryan's call, taken:
+ *      the verdict is now conditional on indoor-vs-outdoor use and carries no
+ *      price tiebreak at all, so there is no derived figure left to drift.
+ *      That is the durable fix — a verdict resting on a price needs rechecking
+ *      every time either product reprices.
  *   6  cobra-aerojet-max-vs-ping-g430-max (3), bushnell-tour-v7-vs-callaway-
  *      300-pro (3) — the stated difference matches the page's OWN prices; the
  *      page prices disagree with the registry. Price drift, not arithmetic.
@@ -68,7 +72,7 @@ import path from 'path';
  *
  * Only ever edit downward.
  */
-const CEILING = 15;
+const CEILING = 13;
 
 const A = AFFILIATE as Record<string, any>;
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
