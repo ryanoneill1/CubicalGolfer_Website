@@ -2899,6 +2899,8 @@ export const AFFILIATE: Record<string, {
     label: 'See Today\'s Price →',
     imgSrc: '/images/products/garmin-approach-r10.webp',
     imgAlt: 'Garmin Approach R10 Portable Golf Launch Monitor',
+    recurring: 'Garmin Golf membership is optional — $99.99/year or $9.99/month, after a 30-day trial. Every launch metric the R10 measures is free in the Garmin Golf app; the membership buys the extras listed in paidFeatures.',
+    paidFeatures: ['Home Tee Hero', 'Green Contour'],
     benefits: [
       'Tracks 14+ data metrics including spin and launch angle',
       'Works indoors and outdoors — waterproof and pocket-sized',
@@ -3271,10 +3273,12 @@ export const AFFILIATE: Record<string, {
     label: 'See Today\'s Price →',
     imgSrc: '/images/products/garmin-approach-r50.webp',
     imgAlt: 'Garmin Approach R50 launch monitor',
+    recurring: 'Garmin Golf membership is optional — $99.99/year or $9.99/month, after a 30-day trial. Every launch metric the R50 measures is free in the Garmin Golf app; the membership buys the extras listed in paidFeatures.',
+    paidFeatures: ['Home Tee Hero', 'Green Contour'],
     benefits: [
       'Dual radar for improved indoor accuracy over R10',
-      'Free Garmin Golf app — no subscription required',
-      'E6 Connect and Home Tee Hero simulator compatible',
+      'Every launch metric free in the Garmin Golf app — nothing to renew to read your numbers',
+      'E6 Connect and GSPro ready; Home Tee Hero needs the Garmin Golf membership',
     ],
   },
   'square-golf-omni': {

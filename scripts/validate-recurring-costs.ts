@@ -103,6 +103,21 @@ function sources(): Array<{ file: string; text: string }> {
   return out;
 }
 
+/**
+ * Simulator software that bills separately from the hardware. The R10 is the
+ * reason this list exists: once it declared a `recurring` field, the forward
+ * window started reading "Garmin R10ldots + $250/year GSPro" as a claim about
+ * Garmin's own membership. GSPro, E6 and the rest are other companies'
+ * products, named right beside ours, and their fee is theirs. A figure
+ * touching one of these names is attributed, not misstated.
+ *
+ * Deliberately narrow: only software the registry does NOT own a record for.
+ * Anything we sell has its own `recurring` field and must be checked, not
+ * excused.
+ */
+const THIRD_PARTY_SOFTWARE =
+  /\b(?:GSPro|E6\s*Connect|E6|Awesome\s*Golf|TGC\s*2019|The\s*Golf\s*Club|Creative\s*Golf|Perfect\s*Parallel)\b/i;
+
 /** A figure introduced by one of these is a comparison, not this product's fee. */
 const LEAD_QUALIFIER =
   /\b(?:saves?|saving|versus|vs\.?|compared to|instead of|rather than|beats?|than|unlike|no|without|avoids?|free of)\s+(?:about\s+|roughly\s+|around\s+)?~?\$?$/i;
@@ -114,6 +129,11 @@ let checked = 0;
 for (const { file, text } of sources()) {
   for (const w of watched) {
     for (const name of w.names) {
+      // A display name that already names third-party software — the row
+      // 'GSPro + R10 ($250/yr)' is one — attributes any fee that follows it
+      // to that software. The window below starts AFTER the name, so this has
+      // to be tested on the name itself or it is invisible.
+      if (THIRD_PARTY_SOFTWARE.test(name)) continue;
       for (const h of text.matchAll(new RegExp(esc(name), 'g'))) {
         const from = h.index! + name.length;
         // a longer product name starting here is a different product
@@ -139,6 +159,10 @@ for (const { file, text } of sources()) {
         const m = win.match(/\$\s*([0-9][0-9,]*(?:\.[0-9]{2})?)\s*(?:\/\s*(?:yr|year|mo|month)|\s*(?:a|per)\s+(?:year|month)|\s*annually)/i);
         if (!m) continue;
         if (LEAD_QUALIFIER.test(win.slice(0, m.index))) continue;
+
+        // Attributed to someone else's software in the same breath.
+        const around = win.slice(Math.max(0, m.index! - 34), m.index! + m[0].length + 34);
+        if (THIRD_PARTY_SOFTWARE.test(around)) continue;
 
         checked++;
         const said = m[1].replace(/,/g, '');
@@ -195,6 +219,9 @@ for (const a of ARTICLES as any[]) {
       if (!v) continue;
       const m = String(v).match(/\$\s*([0-9][0-9,]*(?:\.[0-9]{2})?)\s*(?:\/\s*(?:yr|year|mo|month)|\s*(?:a|per)\s+(?:year|month))/i);
       if (!m) continue;
+      // The row's own NAME can carry the attribution — one row is literally
+      // called 'GSPro + R10 ($250/yr)', where the fee is GSPro's, not Garmin's.
+      if (THIRD_PARTY_SOFTWARE.test(String(v)) || THIRD_PARTY_SOFTWARE.test(String(r.name ?? ''))) continue;
       checked++;
       const said = m[1].replace(/,/g, '');
       if (w.allowed.has(said)) continue;
@@ -210,6 +237,82 @@ for (const a of ARTICLES as any[]) {
       });
     }
   }
+}
+
+/* ── Free-claim pass: a feature behind the paywall is never "free" ───────
+ * Sprint T (20 Dec 2026). The two passes above both ask "is this NUMBER
+ * right". Neither can see the fault that actually cost us: five pages said
+ * the Garmin R10 came with a "free Home Tee Hero simulator", and one said the
+ * membership "unlocks spin data". Garmin's own support FAQ says the opposite
+ * on both counts — Home Tee Hero needs an active Garmin Golf membership, and
+ * every launch metric is free without one. There was no wrong number to find,
+ * so a price guard was never going to find it.
+ *
+ * Worse, `garmin-approach-r10` declared no `recurring` field at all, so not
+ * one of its twenty subscription claims was being watched by anything. The
+ * registry now declares the membership AND the features that sit behind it.
+ *
+ * The rule: anywhere a paidFeature is named, the surrounding text may not
+ * call it free unless it also says what it costs or that it is required.
+ * A free TRIAL is not a free feature, so "30-day free trial" is allowed.
+ */
+const FREE_CEILING = 0;
+
+const FREE_TOKEN =
+  /\b(?:free|no subscription|no additional cost|at no (?:extra )?cost|without a (?:subscription|membership)|no ongoing (?:cost|fee)s?|subscription[-\s]free|included free)\b/i;
+/** Saying what it costs, or that it is required, makes the mention correct. */
+const PRICED_OK =
+  /\b(?:membership|subscription required|requires?|needs?|renew|active|paid|premium|\$\s*[0-9])/i;
+/** A free trial of a paid feature is a true statement about a paid feature. */
+const TRIAL = /\bfree\s+(?:[0-9]+[-\s]day\s+)?trial\b|\btrial\b/i;
+
+type FreeFault = { file: string; key: string; feature: string; quote: string };
+const freeFaults: FreeFault[] = [];
+const freeSeen = new Set<string>();
+let freeChecked = 0;
+
+for (const { file, text } of sources()) {
+  for (const w of watched) {
+    const feats: string[] = (A[w.key].paidFeatures ?? []).map(String);
+    for (const feat of feats) {
+      for (const h of text.matchAll(new RegExp(esc(feat), 'g'))) {
+        const at = h.index!;
+        let lo = Math.max(0, at - 110);
+        let hi = Math.min(text.length, at + feat.length + 110);
+        // Never read across a structural edge — the same lesson the passes
+        // above learned: a neighbouring field is not this sentence.
+        for (const edge of ['],', '};', '},', '];', '\n']) {
+          const b = text.lastIndexOf(edge, at); if (b > lo) lo = b + edge.length;
+          const f = text.indexOf(edge, at + feat.length);
+          if (f >= 0 && f < hi) hi = f;
+        }
+        const win = text.slice(lo, hi);
+        freeChecked++;
+        if (!FREE_TOKEN.test(win)) continue;
+        if (PRICED_OK.test(win)) continue;
+        if (TRIAL.test(win)) continue;
+        // The R10 and the R50 both gate Home Tee Hero, so one sentence would
+        // otherwise be reported twice and inflate the ratchet.
+        if (freeSeen.has(`${file}:${at}:${feat}`)) continue;
+        freeSeen.add(`${file}:${at}:${feat}`);
+        freeFaults.push({
+          file, key: w.key, feature: feat,
+          quote: win.replace(/\s+/g, ' ').trim().slice(0, 160),
+        });
+      }
+    }
+  }
+}
+
+if (freeFaults.length > FREE_CEILING) {
+  console.error(`\n❌ ${freeFaults.length} paid feature(s) described as free (ceiling ${FREE_CEILING}):\n`);
+  for (const f of freeFaults.slice(0, 25)) {
+    console.error(`   ${f.file}`);
+    console.error(`      '${f.feature}' sits behind '${f.key}' — ${A[f.key].recurring}`);
+    console.error(`      …${f.quote}…\n`);
+  }
+  console.error(`   Say what it costs, or that it is required, in the same sentence.\n`);
+  process.exit(1);
 }
 
 if (faults.length > CEILING) {
