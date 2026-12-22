@@ -1,5 +1,6 @@
 ---
 import { retailerOf } from '../lib/retailer';
+import { priceCheckedLabel } from '../lib/freshness';
 /**
  * AffiliateCTA.astro
  * Prominent "Buy Now" / "Check Price" CTA block.
@@ -16,7 +17,14 @@ interface Props {
   size?: 'sm' | 'md' | 'lg';
   variant?: 'primary' | 'secondary' | 'urgent';
   disclosure?: boolean;
+  /** DEPRECATED 21 Dec 2026. Callers passed `article.dateModified` — the date
+   *  somebody last edited the ARTICLE — and this component printed "Prices
+   *  checked today" off the back of it. An article edit is not a price check.
+   *  Kept only so existing callers compile; it no longer drives any claim. */
   dateChecked?: string;
+  /** The registry's verifiedOn for this product. The only thing allowed to
+   *  produce a price-freshness statement. */
+  verifiedOn?: string;
   isWinner?: boolean;
   golfGalaxyUrl?: string;
   golfGalaxyLabel?: string;
@@ -33,6 +41,7 @@ const {
   variant = 'primary',
   disclosure = false,
   dateChecked = '',
+  verifiedOn,
   isWinner = false,
   golfGalaxyUrl = '',
   golfGalaxyLabel = '',
@@ -62,15 +71,21 @@ const primaryRetailerName = shouldSwap
 const btnText = unmonetised
   ? `${price} — ${label}`
   : `${price} at ${primaryRetailerName} — Check Today's Price →`;
-// FIX: Urgency-focused meta line — "Prices checked today" converts better than a static date
-// 'Free shipping' is an Amazon promise. Entries that link straight to the maker
-// (program: 'direct' → unmonetised) are free apps or dealer-sold vehicles, where
-// neither shipping nor a live price is ours to promise.
+// REWRITTEN 21 Dec 2026. This line used to read "Free shipping · Prices checked
+// today" whenever `dateChecked` was truthy — and every caller passed the
+// ARTICLE's dateModified, so the words appeared on pages whose prices had not
+// been read for months. It now states the registry's own verifiedOn or nothing.
+//
+// 'Free shipping' is an AMAZON promise and is now gated on the destination
+// actually being Amazon. It was previously asserted for PlayBetter and Bushnell
+// links too, which we have never verified and is not ours to promise.
+const checkedLabel = priceCheckedLabel(verifiedOn);
+const shipsFree = /amazon\.com/.test(primaryUrl);
 const dateLabel = unmonetised
   ? `Sold direct by ${primaryRetailerName}`
-  : dateChecked
-  ? `Free shipping · Prices checked today`
-  : `Free shipping · Prices may vary`;
+  : [shipsFree ? 'Free shipping' : null,
+     checkedLabel ? `Price checked ${checkedLabel}` : null]
+      .filter(Boolean).join(' · ');
 import Icon from './Icon.astro';
 ---
 
@@ -108,7 +123,7 @@ import Icon from './Icon.astro';
     </a>
     );
   })()}
-  <p class="aff-cta__meta">{dateLabel}</p>
+  {dateLabel && <p class="aff-cta__meta">{dateLabel}</p>}
   {/* Sprint 176 — the per-CTA disclosure line is gone.
       It rendered under EVERY affiliate button: 656 instances across 214 pages,
       14 of them on /best-golf-irons-2026/ alone. Measured sitewide, the four

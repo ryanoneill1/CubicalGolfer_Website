@@ -16,10 +16,14 @@ import { retailerOf, retailerName as sharedName } from '../lib/retailer';
  *   name — display name exactly as written in the article text
  */
 import { AFFILIATE } from '../data/affiliate-links';
+import { priceCheckedLabel } from '../lib/freshness';
 
 interface GearItem { key: string; role: string; name: string; }
+/** dateChecked DEPRECATED 21 Dec 2026 — callers passed article.dateModified,
+ *  which this grid printed as "Prices checked <date>". An article edit is not a
+ *  price check. Each card now carries its own registry verifiedOn instead. */
 interface Props { items: GearItem[]; dateChecked?: string; }
-const { items, dateChecked } = Astro.props;
+const { items } = Astro.props;
 
 const cards = items
   .map((it) => ({ ...it, aff: (AFFILIATE as any)[it.key] }))
@@ -47,6 +51,9 @@ function retailerName(url: string): string {
           <div class="rec-gear-info">
             <p class="rec-gear-name">{c.name}</p>
             {c.aff.price && <p class="rec-gear-price">{c.aff.price}</p>}
+            {priceCheckedLabel(c.aff.verifiedOn) && (
+              <p class="rec-gear-checked">Price checked {priceCheckedLabel(c.aff.verifiedOn)}</p>
+            )}
           </div>
         </div>
         <div class="rec-gear-btns">
@@ -67,7 +74,7 @@ function retailerName(url: string): string {
         </div>
       </div>
     ))}
-    {dateChecked && <p class="rec-gear-note">Prices checked {dateChecked} · Affiliate links — we earn a small commission at no extra cost to you.</p>}
+    <p class="rec-gear-note">Affiliate links — we earn a small commission at no extra cost to you. Each price carries the date we last read it.</p>
   </div>
 )}
 
@@ -103,6 +110,7 @@ function retailerName(url: string): string {
 }
 .rec-gear-name { font-weight: 700; font-size: 16px; margin: 0; color: var(--green, #1E3A28); line-height: 1.3; }
 .rec-gear-price { margin: 2px 0 0; font-size: 16px; color: var(--muted, #556B5C); }
+.rec-gear-checked { margin: 2px 0 0; font-size: 12px; color: var(--muted, #556B5C); }
 .rec-gear-btns { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
 .rec-gear-btn {
   display: block; text-align: center; text-decoration: none;

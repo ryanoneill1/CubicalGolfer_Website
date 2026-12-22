@@ -701,6 +701,7 @@ import Icon from '../components/Icon.astro';
                 imgAlt={aff.imgAlt ?? row.name}
                 benefits={aff.benefits}
                 priceNote={aff.priceNote || ''}
+                verifiedOn={(aff as any).verifiedOn}
                 unmonetised={(aff as any).program === 'direct'}
               />
             );
@@ -1040,7 +1041,7 @@ import Icon from '../components/Icon.astro';
           )}
 
           {section.recommendedGear?.length > 0 && (
-            <RecommendedGearGrid items={section.recommendedGear} dateChecked={article.dateModified} />
+            <RecommendedGearGrid items={section.recommendedGear} />
           )}
           {/* `name` on AffiliateCTA is the ATTRIBUTION name, not display copy:
               the component uses it only for aria-label and data-aff-name. It
@@ -1060,7 +1061,7 @@ import Icon from '../components/Icon.astro';
               priceNote={aff.priceNote || ''}
               variant={section.badge?.includes('BEST OVERALL') || section.badge?.includes('BEST PICK') ? 'secondary' : 'primary'}
               disclosure={true}
-              dateChecked={article.dateModified}
+              verifiedOn={(aff as any).verifiedOn}
               isWinner={section.badge?.includes('BEST OVERALL') || section.badge?.includes('EDITOR') || section.badge?.includes('BEST PICK') || false}
             />
           )}

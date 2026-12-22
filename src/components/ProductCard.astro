@@ -1,5 +1,6 @@
 ---
 import { retailerOf } from '../lib/retailer';
+import { priceCheckedLabel } from '../lib/freshness';
 /**
  * ProductCard.astro — ENHANCED
  * Reusable affiliate product card with 3 CTA placements:
@@ -32,6 +33,11 @@ interface Props {
    *  rel="sponsored" token and the "Check price" wording, both of which are
    *  false for an unmonetised link to a free app. */
   unmonetised?: boolean;
+  /** The registry's verifiedOn for this product. Until 21 Dec 2026 this card
+   *  printed "Prices checked today" from a hardcoded string, with no date
+   *  input of any kind — false on all 261 dated products, median 88 days
+   *  stale. Pass the real date or pass nothing; the badge now follows it. */
+  verifiedOn?: string;
 }
 
 const {
@@ -40,6 +46,7 @@ const {
   imgSrc, imgAlt, badge, benefits, description,
   emoji = '🏌️', winner = false,
   verdict, whoFor, golfGalaxyUrl = '', golfGalaxyLabel = '', priceNote = '', unmonetised = false,
+  verifiedOn,
 } = Astro.props;
 
 // VALIDATION: skip render if required affiliate fields missing
@@ -47,6 +54,7 @@ if (!url || !imgSrc) return;
 
 // Derive outbound retailer from URL hostname at build time
 const outboundTag = retailerOf(url);   // Sprint 286: shared resolver, destination-based
+const checkedLabel = priceCheckedLabel(verifiedOn);  // null when we have no date to show
 const ggOutboundTag = golfGalaxyUrl ? (golfGalaxyUrl.includes('amazon.com') ? 'amazon' : golfGalaxyUrl.includes('bushnell') ? 'bushnell' : golfGalaxyUrl.includes('playbetter') ? 'playbetter' : golfGalaxyUrl.includes('golfgalaxy') || golfGalaxyUrl.includes('click-101736949') ? 'golfgalaxy' : 'other') : '';
 import Icon from './Icon.astro';
 ---
@@ -111,7 +119,7 @@ import Icon from './Icon.astro';
      target="_blank" rel={unmonetised ? "nofollow noopener" : "nofollow noopener sponsored"}
      aria-label={unmonetised ? `Get ${name} from ${retailer}` : `Check price for ${name} at ${retailer}`}>
     <span class="product-card__cta-text">{unmonetised ? label : `Check Price at ${retailer} ↗`}</span>
-    <span class="product-card__cta-badge">Prices checked today</span>
+    {checkedLabel && <span class="product-card__cta-badge">Price checked {checkedLabel}</span>}
   </a>
 
   {golfGalaxyUrl && (() => {

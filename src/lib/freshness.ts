@@ -37,3 +37,42 @@ export function effectiveDateModified(slug: string, authored?: string): string |
   if (!authored) return computed;
   return computed > authored ? computed : authored;
 }
+
+/**
+ * ── The price-freshness half of the same problem ───────────────────────────
+ * Added 21 December 2026, after an outside review found that every product
+ * card on the site rendered the words "Prices checked today" from a HARDCODED
+ * string in ProductCard.astro — no date, no condition, no check. AffiliateCTA
+ * printed the same words whenever `dateChecked` was truthy, and its callers
+ * passed `article.dateModified`: the date somebody last edited the ARTICLE,
+ * which says nothing whatever about when a price was read.
+ *
+ * Measured against the registry on the day it was found: 261 products carry a
+ * verifiedOn, ALL 261 were older than seven days, the median was 88 days, and
+ * the oldest was 22 August. So the claim was false on 100% of products. The
+ * code comment above the AffiliateCTA line stated the reason plainly —
+ * "converts better than a static date".
+ *
+ * 120 validators missed it because every one of them checks that FIGURES agree
+ * with the registry. A freshness claim is a string, so it was invisible to all
+ * of them. validate-freshness-claims.ts now reads the rendered HTML instead.
+ *
+ * The rule here is deliberately dull: print the date we actually have, or say
+ * nothing. No "recently", no "regularly", no "today" — those are claims we
+ * would have to keep earning, and the whole defect came from wanting a
+ * stronger word than the data supported.
+ */
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+/**
+ * "2026-12-11" -> "11 Dec 2026". Returns null when there is no verified date,
+ * so callers render nothing rather than implying a check that never happened.
+ */
+export function priceCheckedLabel(verifiedOn?: string): string | null {
+  if (!verifiedOn) return null;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(verifiedOn.trim());
+  if (!m) return null;
+  const month = MONTHS[Number(m[2]) - 1];
+  if (!month) return null;
+  return `${Number(m[3])} ${month} ${m[1]}`;
+}

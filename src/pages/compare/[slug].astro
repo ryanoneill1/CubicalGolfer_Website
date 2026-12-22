@@ -2,6 +2,7 @@
 // src/pages/compare/[slug].astro — Consistency System v2.0 — April 2026
 
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { priceCheckedLabel } from '../../lib/freshness';
 import { effectiveDateModified } from '../../lib/freshness';
 import StickyBar from '../../components/StickyBar.astro';
 import { COMPARISONS } from '../../data/comparisons';
@@ -337,7 +338,7 @@ import Icon from '../../components/Icon.astro';
                 <span class="btn-buy-cta">Check Price at {(affA as any).golfGalaxyUrl?.includes('amazon') ? 'Amazon' : (affA as any).golfGalaxyUrl?.includes('playbetter') ? 'PlayBetter' : 'Golf Galaxy'} →</span>
               </a>
             )}
-            <span class="compare-buy-urgency">Prices checked today</span>
+            {priceCheckedLabel((affA as any).verifiedOn) && <span class="compare-buy-urgency">Price checked {priceCheckedLabel((affA as any).verifiedOn)}</span>}
           </div>
         )}
         {affB && (
@@ -359,7 +360,7 @@ import Icon from '../../components/Icon.astro';
                 <span class="btn-buy-cta">Check Price at {(affB as any).golfGalaxyUrl?.includes('amazon') ? 'Amazon' : (affB as any).golfGalaxyUrl?.includes('playbetter') ? 'PlayBetter' : 'Golf Galaxy'} →</span>
               </a>
             )}
-            <span class="compare-buy-urgency">Prices checked today</span>
+            {priceCheckedLabel((affB as any).verifiedOn) && <span class="compare-buy-urgency">Price checked {priceCheckedLabel((affB as any).verifiedOn)}</span>}
           </div>
         )}
       </div>
@@ -425,7 +426,7 @@ import Icon from '../../components/Icon.astro';
         <p style="color:var(--gold);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px;">Our Pick After 20+ Rounds</p>
         <p style="color:#fff;font-size:22px;font-weight:800;margin:0 0 6px;"><Icon name="trophy" /> {winnerName}</p>
         <p style="color:rgba(255,255,255,.8);font-size:14px;margin:0 0 16px;">
-          {winnerAff.price} at {winnerAff.retailer} · Free shipping · Prices checked today
+          {winnerAff.price} at {winnerAff.retailer}{/amazon\.com/.test(winnerAff.url) ? ' · Free shipping' : ''}{priceCheckedLabel((winnerAff as any).verifiedOn) ? ` · Price checked ${priceCheckedLabel((winnerAff as any).verifiedOn)}` : ''}
         </p>
         <a href={winnerAff.url} class="post-verdict-btn" target="_blank"
           rel="nofollow noopener sponsored"
@@ -453,7 +454,7 @@ import Icon from '../../components/Icon.astro';
             <span class="runner-up-cta__price">{loserAff.price}</span>
             <span class="runner-up-cta__label">Check {loserName} at {loserAff.retailer} →</span>
           </a>
-          <span class="runner-up-cta__note">Runner-up in this comparison · Prices checked today</span>
+          <span class="runner-up-cta__note">Runner-up in this comparison{priceCheckedLabel((loserAff as any).verifiedOn) ? ` · Price checked ${priceCheckedLabel((loserAff as any).verifiedOn)}` : ''}</span>
         </div>
       ) : null;
     })()}

@@ -241,6 +241,7 @@ const schemas = [
               imgAlt={aff.imgAlt ?? it.label}
               benefits={aff.benefits}
               priceNote={aff.priceNote || ''}
+              verifiedOn={(aff as any).verifiedOn}
               golfGalaxyUrl={(aff as any).golfGalaxyUrl || ''}
               emoji=""{/* image-fallback glyph suppressed: all 4 images exist and
                            ProductCard already falls back to placeholder.webp on error,
@@ -334,6 +335,7 @@ const schemas = [
               imgAlt={aff.imgAlt ?? it.label}
               benefits={aff.benefits}
               priceNote={aff.priceNote || ''}
+              verifiedOn={(aff as any).verifiedOn}
               golfGalaxyUrl={(aff as any).golfGalaxyUrl || ''}
               emoji=""{/* image-fallback glyph suppressed: all 4 images exist and
                            ProductCard already falls back to placeholder.webp on error,
