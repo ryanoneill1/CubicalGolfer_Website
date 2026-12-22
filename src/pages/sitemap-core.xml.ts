@@ -44,6 +44,12 @@ export const GET: APIRoute = async () => {
     { loc: '/',                         changefreq: 'weekly',  priority: '1.0',  lastmod: freshestOverall() },
     { loc: '/best-golf-gear-2026/',     changefreq: 'weekly',  priority: '0.95', lastmod: freshestOverall() },
     { loc: '/about/',                   changefreq: 'monthly', priority: '0.7',  lastmod: '2026-03-15' },
+    // Added 21 December 2026, found by validate-sitemap-coverage.ts on its very
+    // first run. /about/ and /how-we-test/ were both listed; /contact/ never was,
+    // which is the same hand-maintained-list gap as the two brand charts below.
+    // A contact page is a trust signal search engines look for on a site that
+    // reviews products, so leaving it undeclared was the wrong kind of quiet.
+    { loc: '/contact/',                 changefreq: 'yearly',  priority: '0.4',  lastmod: '2026-03-15' },
     { loc: '/how-we-test/',             changefreq: 'monthly', priority: '0.7',  lastmod: '2026-03-15' },
     { loc: '/gear-reviews/',            changefreq: 'weekly',  priority: '0.9',  lastmod: freshestInCategory('gear-reviews') },
     { loc: '/golf-tech/',               changefreq: 'weekly',  priority: '0.9',  lastmod: freshestInCategory('golf-tech') },
@@ -66,6 +72,15 @@ export const GET: APIRoute = async () => {
     { loc: '/srixon-golf-ball-compression-chart/', changefreq: 'monthly', priority: '0.80', lastmod: '2026-09-03' },
     { loc: '/bridgestone-golf-ball-compression-chart/', changefreq: 'monthly', priority: '0.80', lastmod: '2026-09-03' },
     { loc: '/vice-golf-ball-compression-chart/', changefreq: 'monthly', priority: '0.80', lastmod: '2026-10-25' },
+    // Added 21 December 2026. These two were built and live for months but
+    // declared in NO sitemap. sitemap-articles excludes any slug that has a
+    // standalone src/pages file, on the correct assumption that core owns it —
+    // but core's list is hand-maintained and nobody added them, so they fell
+    // through the gap between an automatic exclusion and a manual inclusion.
+    // Bing found them by crawl anyway (Maxfli was serving impressions); that
+    // was luck, not design. validate-sitemap-coverage.ts closes the gap.
+    { loc: '/maxfli-golf-ball-compression-chart/', changefreq: 'monthly', priority: '0.80', lastmod: '2026-10-25' },
+    { loc: '/wilson-golf-ball-compression-chart/', changefreq: 'monthly', priority: '0.80', lastmod: '2026-10-25' },
     { loc: '/golf-equipment-budget-planner/',  changefreq: 'monthly', priority: '0.85', lastmod: '2026-05-17' },
     { loc: '/golf-handicap-calculator/',  changefreq: 'monthly', priority: '0.85', lastmod: '2026-05-22' },
     { loc: '/golf-swing-speed-chart/',       changefreq: 'monthly', priority: '0.85', lastmod: '2026-05-22' },
