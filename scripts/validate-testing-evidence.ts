@@ -47,31 +47,32 @@ import { AFFILIATE } from '../src/data/affiliate-links';
 
 const DIST = join(process.cwd(), 'dist');
 /**
- * CEILING IS 43, NOT 0 — and that is a deliberate, uncomfortable compromise.
+ * CEILING IS 0, AND IT GOT THERE THE HARD WAY.
  *
- * 43 pages still state a round count in hand-written prose inside articles.ts
- * and comparisons.ts ("We tested the XL2 over 8 rounds and 12 range sessions").
- * Those claims are NOT substantiable and they are still live. They are not
- * fixed here because I tried twice to fix them mechanically and both attempts
- * damaged the content:
+ * Shipped at 43 on 22 Dec as an openly-flagged compromise: 43 pages still
+ * stated round counts in hand-written prose and no pattern could fix them
+ * safely. Two mechanical attempts had already failed — one collapsed every
+ * indent in articles.ts (75,317 characters from a 16,444-line file, caught by
+ * the size delta), the other produced "We tested the XL2 and range sessions."
+ * and "All iron sets tested each." (caught by reading the diff). Both reverted.
  *
- *   Attempt 1 — a whitespace tidy in the same pass collapsed every indent in
- *   articles.ts, removing 75,317 characters from a 16,444-line data file.
- *   Caught by the character delta, reverted from git, nothing shipped.
+ * Cleared on 23 Dec by a third pass built differently: ~50 hand-written rules
+ * for specific sentence shapes rather than one general pattern, NO global
+ * whitespace normalisation of any kind, each rule consuming its own leading
+ * space, and every resulting sentence printed and read. That pass took 43 to 4;
+ * the last four were fixed individually, and one of them lived in balls.ts — a
+ * third data file neither earlier attempt had looked at, found only because
+ * this validator named the page.
  *
- *   Attempt 2 — the regex removed the counts but wrecked the sentences:
- *   "We tested the XL2 and range sessions.", "All iron sets tested each.",
- *   "the first 2-range sessions". Caught by reading the diff, reverted.
+ * Reader-facing advice is untouched and must stay that way: roughly 50
+ * sentences say things like "if you play 20+ rounds a year, buy the Bushnell".
+ * Those are claims about the READER, not about us, and deleting them would
+ * destroy real guidance. The patterns below require a testing verb in our own
+ * voice, which is the whole distinction.
  *
- * 84 claims across that many sentence shapes need a human pass, not a pattern.
- * Writing them by hand is Part 2 and it is the remaining audit exposure.
- *
- * What the ceiling buys in the meantime: no NEW page can introduce a round
- * claim, and the number can only ever go DOWN. Every hand-fixed page lowers it.
- * It must reach 0. Treating 43 as acceptable is the failure mode here — this is
- * a staging post, not a resting place.
+ * It is 0. It only goes down. Never raise it to make a build pass.
  */
-const CEILING = 43;
+const CEILING = 0;
 
 function decode(h: string): string {
   return h.replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ')
