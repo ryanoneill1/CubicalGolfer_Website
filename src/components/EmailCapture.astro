@@ -39,7 +39,10 @@ import Icon from './Icon.astro';
     {!isInline && <p class="email-strip__eyebrow">FREE DOWNLOAD</p>}
     <p class={isInline ? 'email-inline__heading' : 'email-strip__heading'}>{headingText}</p>
     <p class={isInline ? 'email-inline__sub' : 'email-strip__sub'}>
-      {copy.sub.replace('15+ rounds', `${AUTHOR_PROFILE.testingRounds} rounds`)}
+      {/* Sprint AG: was copy.sub.replace('15+ rounds', `${AUTHOR_PROFILE.testingRounds} rounds`).
+          The same append-a-unit bug as CGScore. The magnet copy now carries no
+          round count, so there is nothing to substitute. */}
+      {copy.sub}
     </p>
   </div>
   <div>

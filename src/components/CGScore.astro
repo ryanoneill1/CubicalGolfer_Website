@@ -59,7 +59,17 @@ function barColor(score: number): string {
     ))}
   </div>
 
-  <p class="cgs__footer">Based on {rounds} rounds of on-course testing · <a href="/how-we-test/">Full methodology</a></p>
+  {/* Sprint AG: was "Based on {rounds} rounds of on-course testing".
+      CORRECTION TO MY OWN FIRST NOTE HERE: this component was NOT the source of
+      the "real rounds rounds" defect that shipped on 351 pages — that was
+      EmailCapture.astro, which substituted AUTHOR_PROFILE.testingRounds into
+      copy that already ended in "rounds". `rounds` here is a number defaulting
+      to 12, so it never doubled, and the component renders on no page today.
+      It is changed anyway for a different reason: a hardcoded "12 rounds" is an
+      unevidenced round count, and if this component is ever used again it would
+      reintroduce exactly what Sprint AF removed. The prop stays in the
+      interface; nothing reader-facing states a count. */}
+  <p class="cgs__footer">Based on our on-course testing · <a href="/how-we-test/">Full methodology</a></p>
 </div>
 
 <style>

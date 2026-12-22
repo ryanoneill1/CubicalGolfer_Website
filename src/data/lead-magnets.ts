@@ -67,7 +67,7 @@ export const LEAD_MAGNETS: Record<string, LeadMagnet> = {
   'compression-cheat-sheet': {
     id: 'compression-cheat-sheet',
     heading: 'Download the Golf Ball Compression Cheat Sheet',
-    sub: 'One-page PDF: the single best pick in every category — rangefinder, GPS watch, ball, glove, putter — based on 15+ rounds of on-course testing. Print it, take it to the store, and stop second-guessing.',
+    sub: 'One-page PDF: the single best pick in every category — rangefinder, GPS watch, ball, glove, putter — based on our on-course testing. Print it, take it to the store, and stop second-guessing.',
     button: 'Send Me the PDF →',
     thanks: "You're on the list — your cheat sheet is ready.",
     downloadLabel: 'Download the Cheat Sheet (PDF) →',
