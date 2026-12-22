@@ -109,6 +109,26 @@ export const AFFILIATE: Record<string, {
    */
   acquisition?: 'purchased' | 'loaner';
 
+  /**
+   * What we can actually evidence about having used this unit.
+   * ADDED Sprint AF (22 Dec 2026) — and unlike `tested` above, this field
+   * DOES drive a reader-facing badge. That reverses the earlier decision
+   * deliberately: keeping the record inert avoided two competing sources of
+   * truth, but the cost was a page claiming testing BY DEFAULT with no data
+   * behind it. One source that drives the badge beats a silent record plus a
+   * false default.
+   *
+   * UNSET is the honest default and renders NOTHING — not a disclaimer. A page
+   * making no testing claim needs no correction, which is why this never
+   * produces a negative badge.
+   *
+   * 'used-no-log' means Ryan confirms he used it but kept no contemporaneous
+   * notes, photos or round count. It earns the plain 'Personally used' badge
+   * and NEVER a number or a date. Inventing either to fill this in is the
+   * exact failure the field exists to prevent.
+   */
+  handsOn?: 'used-no-log' | 'used-logged';
+
   commissionPct?: number;
   cookieDays?: number;
 }> = {
@@ -265,6 +285,7 @@ export const AFFILIATE: Record<string, {
   // Blue Tees Series 3 Max — search (ASIN varies by colour variant)
   'blue-tees-rainmaker': {
     tested: true,
+    handsOn: 'used-no-log',
     recurring: '$79/year for the LAUNCH app after a free first year',
     // Golf Galaxy pays 8% to PlayBetter's 5%, but its listing is In-Store
     // Purchase Only, so an online click there cannot convert. PlayBetter is
@@ -2330,6 +2351,7 @@ export const AFFILIATE: Record<string, {
   // FIXED: Was incorrectly mapped to arccos-caddie-sensors (B0B5TW3HNG).
   'rapsodo-mlm2pro': {
     tested: true,
+    handsOn: 'used-no-log',
     asin: 'B0BTPZMCSF',
     url: 'https://www.playbetter.com/products/rapsodo-mlm-2-pro-golf-launch-monitor-simulator?ghref=2301%3A1333883',
     verifiedOn: '2026-11-15',
@@ -2376,6 +2398,7 @@ export const AFFILIATE: Record<string, {
   // 'voice-caddie-sc4-pro' record, which held a search URL and a $599 PlayBetter price.
   'swing-caddie-sc4-pro': {
     tested: true,
+    handsOn: 'used-no-log',
     asin: 'B0DK24YKBD',
     url: 'https://www.playbetter.com/products/swing-caddie-sc4-portable-golf-launch-monitor?ghref=2301%3A1333883',
     program: 'playbetter',
@@ -2397,6 +2420,7 @@ export const AFFILIATE: Record<string, {
   // SkyTrak+ Launch Monitor — search (primarily sold direct / specialty retail)
   'skytrak-plus': {
     tested: true,
+    handsOn: 'used-no-log',
     url: 'https://www.amazon.com/dp/B0C7HGQLF7?linkCode=ll1&tag=cubicalgolfer-20&language=en_US&ref_=as_li_ss_tl',
     asin: 'B0C7HGQLF7',
     verifiedOn: '2026-12-04',
@@ -2909,6 +2933,7 @@ export const AFFILIATE: Record<string, {
 
   'garmin-approach-r10': {
     tested: true,
+    handsOn: 'used-no-log',
     asin: 'B095QX1FSR',
     url: 'https://www.playbetter.com/products/garmin-approach-r10-portable-launch-monitor-simulator?ghref=2301%3A1333883',
     verifiedOn: '2026-11-15',
@@ -2951,6 +2976,7 @@ export const AFFILIATE: Record<string, {
 
   'flightscope-mevo-gen2': {
     tested: true,
+    handsOn: 'used-no-log',
     url: 'https://www.playbetter.com/products/flightscope-mevo-gen2-golf-launch-monitor?ghref=2301%3A1333883',
     verifiedOn: '2026-11-15',
     golfGalaxyUrl: 'https://www.amazon.com/FlightScope-Mevo-Gen2-Parameters-Simulation/dp/B0G1ZRXTJ4?linkCode=ll1&tag=cubicalgolfer-20&language=en_US&ref_=as_li_ss_tl',
@@ -3321,6 +3347,7 @@ export const AFFILIATE: Record<string, {
   },
   'square-golf-launch-monitor': {
     tested: true,
+    handsOn: 'used-no-log',
     url: 'https://www.playbetter.com/products/square-golf-simulator-launch-monitor?ghref=2301%3A1333883',
     verifiedOn: '2026-09-03',
     golfGalaxyUrl: 'https://www.amazon.com/s?k=square+golf+launch+monitor&tag=cubicalgolfer-20',

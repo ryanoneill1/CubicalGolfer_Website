@@ -38,6 +38,11 @@ interface Props {
    *  input of any kind — false on all 261 dated products, median 88 days
    *  stale. Pass the real date or pass nothing; the badge now follows it. */
   verifiedOn?: string;
+
+  /** Sprint AF — set only from the registry's `handsOn`. Renders the single
+   *  positive testing badge on the site. Unset renders NOTHING, never a
+   *  disclaimer: a card that claims no testing needs no correction. */
+  handsOn?: string;
 }
 
 const {
@@ -47,6 +52,7 @@ const {
   emoji = '🏌️', winner = false,
   verdict, whoFor, golfGalaxyUrl = '', golfGalaxyLabel = '', priceNote = '', unmonetised = false,
   verifiedOn,
+  handsOn,
 } = Astro.props;
 
 // VALIDATION: skip render if required affiliate fields missing
@@ -119,6 +125,7 @@ import Icon from './Icon.astro';
      target="_blank" rel={unmonetised ? "nofollow noopener" : "nofollow noopener sponsored"}
      aria-label={unmonetised ? `Get ${name} from ${retailer}` : `Check price for ${name} at ${retailer}`}>
     <span class="product-card__cta-text">{unmonetised ? label : `Check Price at ${retailer} ↗`}</span>
+    {handsOn && <span class="product-card__handson">Personally used</span>}
     {checkedLabel && <span class="product-card__cta-badge">Price checked {checkedLabel}</span>}
   </a>
 
@@ -190,6 +197,17 @@ import Icon from './Icon.astro';
 .product-card__cta--winner { background: var(--gold, #C9A84C); color: var(--text, #1A2B1F); font-size: 16px; }
 .product-card__cta--winner:hover { background: var(--gold-dark, #a8892e); }
 .product-card__cta-text { font-size: 16px; font-weight: 800; }
+.product-card__handson {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--green, #1E3A28);
+  background: rgba(30, 58, 40, 0.08);
+  border-radius: var(--r1, 4px);
+  padding: 2px 8px;
+  margin: 0 0 4px;
+}
+
 .product-card__cta-badge { font-size: 16px; font-weight: 500; opacity: .75; }
 .product-card__cta--gg {
   background: #fff; color: #1E3A28; border: 2px solid #1E3A28;

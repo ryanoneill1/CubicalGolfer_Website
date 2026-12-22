@@ -208,7 +208,6 @@ import Icon from '../../components/Icon.astro';
           <Icon name="flag" /> <a href="/how-we-test/">How we test →</a>
         </span>
       </div>
-      <span class="verified-badge">Independently tested</span>
     </div>
   </header>
 
@@ -240,8 +239,8 @@ import Icon from '../../components/Icon.astro';
       ) : c.tested !== false ? (
         <>
           <li><strong>No paid rankings</strong> — commission rates are roughly equal across competing products and never decide the order</li>
-          <li><strong>{AUTHOR_PROFILE.testingRounds} real rounds</strong> — tested on actual courses across multiple conditions, not a fitting bay</li>
-          <li><strong>Launch monitor verified</strong> — ball speed, spin, and carry data from a calibrated Rapsodo MLM2PRO</li>
+          <li><strong>How this page was built</strong> — published specifications, manufacturer data and third-party testing, compared side by side. Where we have personally used a product, its card says so</li>
+          <li><strong>Prices read on the retailer</strong> — each product carries the date we last read its price, not a figure copied from a press release</li>
         </>
       ) : (
         <>
@@ -391,7 +390,7 @@ import Icon from '../../components/Icon.astro';
     <div class="testing-note" role="note">
       {c.testMode === 'home'
         ? 'Both products were used in our own home setup.'
-        : 'Both products were tested across real rounds.'}
+        : 'Compared on published specifications, manufacturer data and third-party testing.'}
       No sponsored content and no paid rankings.
       <a href="/how-we-test/">See our full testing methodology</a>
     </div>

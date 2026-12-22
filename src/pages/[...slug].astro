@@ -475,7 +475,7 @@ import Icon from '../components/Icon.astro';
       </div>
       {article.tested === false
         ? <span class="verified-badge">Sourced from published testing</span>
-        : <span class="verified-badge">Independently tested</span>}
+        : null}
     </div>
   </header>
 
@@ -530,7 +530,7 @@ import Icon from '../components/Icon.astro';
         ) : (
           <>
             <li><strong>No paid rankings</strong> — commission rates are roughly equal across competing products and never decide the order</li>
-            <li><strong>{AUTHOR_PROFILE.testingLabel}</strong> — tested on actual courses, not a simulator or fitting bay</li>
+            <li><strong>How this page was built</strong> — published specifications, manufacturer data and third-party testing, compared side by side. Where we have personally used a product, its card says so</li>
             <li><strong>{AUTHOR_PROFILE.handicapLabel} perspective</strong> — written for weekend golfers, not scratch players or tour pros</li>
           </>
         )}
@@ -620,7 +620,7 @@ import Icon from '../components/Icon.astro';
           <ul class="review-glance__list">
             {article.rating ? <li><strong>Our rating:</strong> ★ {article.rating}/5</li> : null}
             {gAff?.price ? <li><strong>Price:</strong> {gAff.price}{gAff.retailer ? ` at ${gAff.retailer}` : ''}</li> : null}
-            <li><strong>How we test:</strong> <a href="/how-we-test/">{AUTHOR_PROFILE.testingRounds} rounds on real courses</a></li>
+            <li><strong>How we test:</strong> <a href="/how-we-test/">our full methodology</a></li>
             {['garmin','bushnell','callaway','taylormade','titleist'].includes(article.quickAnswerProduct.split('-')[0]) ? <li><strong>More from this brand:</strong> <a href={`/brands/${article.quickAnswerProduct.split('-')[0]}/`}>Every {article.quickAnswerProduct.split('-')[0].charAt(0).toUpperCase() + article.quickAnswerProduct.split('-')[0].slice(1)} product we've tested →</a></li> : null}
             {alts.length > 0 ? <li><strong>Compare it:</strong> {alts.map((c: any, i: number) => <span>{i > 0 ? ' · ' : ''}<a href={compareHref(c.slug)}>{c.title}</a></span>)}</li> : null}
           </ul>
@@ -702,6 +702,7 @@ import Icon from '../components/Icon.astro';
                 benefits={aff.benefits}
                 priceNote={aff.priceNote || ''}
                 verifiedOn={(aff as any).verifiedOn}
+                handsOn={(aff as any).handsOn}
                 unmonetised={(aff as any).program === 'direct'}
               />
             );
@@ -856,7 +857,7 @@ import Icon from '../components/Icon.astro';
     )}
     {isCommercial && !article.testingNotes && article.tested !== false && (
       <div class="testing-note" role="note">
-        All products on this page were tested across real rounds on actual golf courses.
+        Built from published specifications, manufacturer data and third-party testing. Where we have personally used a product, its card says so.
         No sponsored placements and no paid rankings.
         <a href="/how-we-test/">See our full testing process</a>
       </div>
@@ -1062,6 +1063,7 @@ import Icon from '../components/Icon.astro';
               variant={section.badge?.includes('BEST OVERALL') || section.badge?.includes('BEST PICK') ? 'secondary' : 'primary'}
               disclosure={true}
               verifiedOn={(aff as any).verifiedOn}
+                handsOn={(aff as any).handsOn}
               isWinner={section.badge?.includes('BEST OVERALL') || section.badge?.includes('EDITOR') || section.badge?.includes('BEST PICK') || false}
             />
           )}
@@ -1121,7 +1123,7 @@ import Icon from '../components/Icon.astro';
         <p style="font-weight:700;font-size:16px;margin:0 0 10px;color:var(--green);"><Icon name="shield" /> Why Trust This Guide</p>
         <ul style="margin:0;padding:0 0 0 18px;font-size:16px;line-height:1.7;color:var(--muted);">
           <li><strong>No paid rankings</strong> — commissions are roughly equal across competing products and never decide the order</li>
-          <li><strong>{AUTHOR_PROFILE.testingRounds} real rounds</strong> on Chicago-area courses in all conditions</li>
+          <li><strong>Based in Chicago</strong> — written from the perspective of a weekend golfer playing public courses in all conditions</li>
           <li><strong>{AUTHOR_PROFILE.handicapLabel} weekend golfer</strong> — we test like you play, not like a tour pro</li>
           <li><strong>No sponsored content</strong> — affiliate commissions don't influence rankings. <a href="/how-we-test/" style="color:var(--green);">Full methodology →</a></li>
         </ul>
@@ -1279,7 +1281,7 @@ import Icon from '../components/Icon.astro';
       return recs.length > 0 ? (
         <div class="art-note">
           <p style="font-size:16px;font-weight:700;color:var(--green);margin:0 0 4px;"><Icon name="target" /> Gear that helps with this</p>
-          <p style="font-size:16px;color:var(--muted);margin:0 0 14px;">Every recommendation is tested over 40+ rounds.</p>
+          <p style="font-size:16px;color:var(--muted);margin:0 0 14px;">Every recommendation is independent of the brands we cover.</p>
           <div style="display:flex;flex-direction:column;gap:10px;">
             {recs.map(r => (
               <a href={r.href} style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:#fff;border:1px solid var(--border);border-radius: var(--r2);text-decoration:none;transition:border-color .15s;">

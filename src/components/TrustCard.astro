@@ -33,8 +33,13 @@ const heading = variant === 'comparison'
   <p class="trust-card__heading">{heading}</p>
   <ul class="trust-card__list">
     <li><strong>No paid rankings</strong> — commission rates are roughly equal across competing products and never decide the order</li>
-    <li><strong>{rounds} real rounds</strong> — tested on actual courses across multiple conditions, not a fitting bay</li>
-    <li><strong>Launch monitor verified</strong> — ball speed, spin, and carry data from a calibrated Rapsodo MLM2PRO</li>
+    {/* Sprint AF: these two bullets asserted a round count and a launch-monitor
+        measurement on EVERY page this card renders on. Ryan confirmed the gear
+        was used but no notes or round logs were kept, so neither was
+        substantiable as a blanket claim. The hands-on claim now lives on the
+        individual product card, driven by `handsOn` in affiliate-links.ts. */}
+    <li><strong>How this page was built</strong> — published specifications, manufacturer data and third-party testing, compared side by side. Where we have personally used a product, its card says so</li>
+    <li><strong>Prices read on the retailer</strong> — each product carries the date we last read its price, not a figure copied from a press release</li>
     <li><strong>{AUTHOR_PROFILE.handicapLabel} perspective</strong> — written for weekend golfers, not scratch players</li>
   </ul>
   <a href="/how-we-test/" class="trust-card__link">See full testing methodology →</a>

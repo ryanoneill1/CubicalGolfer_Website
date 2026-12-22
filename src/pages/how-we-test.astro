@@ -188,6 +188,22 @@ const CATEGORIES = [
     </section>
     <!-- ─── EDITORIAL PRINCIPLES ─── -->
     <section class="hwt-principles hwt-sec">
+      <h2 class="hwt-h2">What "tested" means on this site</h2>
+      <p class="hwt-policy">
+        We evaluate golf equipment through a combination of hands-on use, product research,
+        published specifications and side-by-side comparison. <strong>The depth of evaluation varies by
+        product.</strong> Where we have personally used something, its card on the page says
+        <em>Personally used</em> and the review explains what we found. Where we have not, the page is
+        built from published specifications, manufacturer data and third-party testing — and it does
+        not pretend otherwise. We do not put a disclaimer on every product; we simply never claim
+        hands-on experience we did not have.
+      </p>
+      <p class="hwt-policy hwt-policy--last">
+        One honest limit, stated plainly: the gear we have used was played before we kept records of
+        it. So you will see <em>Personally used</em> rather than a round count or a date — we are not
+        going to invent either to look more rigorous than we were.
+      </p>
+
       <h2 class="hwt-h2">Editorial principles</h2>
       <ol style="font-size:16px;line-height:1.75;color:var(--body);margin:0 0 14px;padding-left:22px;">
         <li style="margin:0 0 10px;"><strong>No sponsored reviews and no paid rankings.</strong> Most gear here was bought at retail with our own money. Some units were supplied by a manufacturer or retailer, and where that happened it is disclosed on the product rather than buried on this page. Either way, manufacturers have no advance notice of our rankings, no approval rights, and no ability to remove a negative review. </li>
@@ -207,7 +223,7 @@ const CATEGORIES = [
       <ol style="font-size:16px;line-height:1.75;color:var(--body);margin:0;padding-left:22px;">
         <li style="margin:0 0 12px;"><strong>Acquire.</strong> Most gear is bought at retail with our own money. Where a manufacturer or retailer supplied a unit, that is stated on the product itself — and it buys no editorial strings: no advance notice of the ranking, no approval rights, no ability to remove a negative verdict.</li>
         <li style="margin:0 0 12px;"><strong>Baseline.</strong> Before on-course testing, we set the product against a baseline we already know — for rangefinders, the Bushnell Tour V7 Shift we have used across dozens of rounds; for launch monitors, side-by-side sessions against the units we have already tested; for golf balls, the ball currently in the bag. The baseline gives us a reference point that controls for swing variation between rounds.</li>
-        <li style="margin:0 0 12px;"><strong>Test over minimum-round threshold.</strong> Each category has a minimum (see the table below). We never publish a review based on a single round.</li>
+        <li style="margin:0 0 12px;"><strong>Use it more than once.</strong> We do not publish a hands-on verdict off a single round or a single session. Where we have a product in hand, it stays in the bag across changing conditions before we write a verdict.</li>
         <li style="margin:0 0 12px;"><strong>Cross-condition validation.</strong> Where possible, products are tested at more than one course type — flat parkland, hilly terrain, links-style, and indoor (for simulator-relevant gear).</li>
         <li style="margin:0 0 0;"><strong>Sit on it.</strong> Reviews are written after at least 4 weeks of use, not the day after the product arrives. First impressions are unreliable; the products that win our buying guides are the ones that hold up after the novelty wears off.</li>
       </ol>
@@ -216,12 +232,11 @@ const CATEGORIES = [
     <section class="hwt-sec">
       <h2 class="hwt-h2">What we measure, by category</h2>
       <p style="font-size:16px;line-height:1.75;color:var(--body);margin:0 0 24px;">
-        Each product category has different things that matter. Below is the full criteria list we score against for each category, along with the minimum rounds before a product can be ranked.
+        Each product category has different things that matter. Below is what we score against when we test a category ourselves. It is the standard a hands-on review is held to — not a claim that every product listed on this site cleared it.
       </p>
       {CATEGORIES.map(c => (
         <div style="margin:0 0 28px;padding:20px 24px;border:1px solid var(--border);border-radius: var(--r2);background:#fff;">
           <h3 style="font-size:18px;color:var(--green);margin:0 0 4px;">{c.icon} {c.name}</h3>
-          <p style="font-size:16px;color:var(--muted);margin:0 0 14px;">Minimum testing window: <strong>{c.rounds} rounds</strong></p>
           <ul style="font-size:16px;line-height:1.7;color:var(--body);margin:0;padding-left:20px;">
             {c.criteria.map(item => (
               <li style="margin:0 0 10px;"><strong>{item.label}.</strong> {item.detail}</li>
@@ -320,6 +335,10 @@ const CATEGORIES = [
    * The h2 bottom margin is snapped 14px -> 16px, which the inline value was
    * hiding from validate-spacing-scale until this sprint. */
   .hwt-sec { margin: 0 0 36px; }
+  /* Sprint AF — the site-wide testing policy statement. A class, not inline,
+     because the inline ratchet correctly caught two new literal styles. */
+  .hwt-policy { font-size: 16px; line-height: 1.75; color: var(--body); margin: 0 0 16px; }
+  .hwt-policy--last { margin: 0 0 24px; }
   .hwt-h2  { font-size: 22px; color: var(--green); margin: 0 0 16px; }
 </style>
 </BaseLayout>

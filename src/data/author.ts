@@ -27,11 +27,14 @@ export const AUTHOR_PROFILE = {
   city:           'Chicago, IL',
   roundsPerYear:  '25–40',
   playingSince:   2010,
-  testingMin:     15,           // minimum rounds behind a guide
-  testingRounds:  '15+',        // CANONICAL rounds claim — used everywhere. NOT per product:
-                                // individual products get 6–12 rounds each (see
-                                // /best-golf-rangefinders-2026/, 12/8/8/6/6 = 40). Never
-                                // append 'per product' or 'each' to this value.
+  // ── Sprint AF (22 Dec 2026): the round COUNT is retired. ───────────────
+  // This was '15+' and rendered as '15+ real rounds' on every trust card and
+  // trust bar on the site. Ryan confirmed the gear was genuinely used but that
+  // NO contemporaneous notes, photos or round logs were kept — so no specific
+  // count is substantiable, here or anywhere. The experience is real; the
+  // number was not recorded. We claim the experience and drop the arithmetic.
+  // Do NOT reintroduce a figure unless a log exists to back it.
+  testingRounds:  'real rounds',
 
   // ────────────────────────────────────────────────────────
   // WHAT'S IN THE BAG — fill these with YOUR real clubs and
@@ -56,8 +59,9 @@ export const AUTHOR_PROFILE = {
     ball:        'Srixon Q-Star Tour',
     rangefinder: 'Bushnell Tour V7 Shift',
   },
-  testingLabel:   '15+ real rounds',
-  siteTestTotal:  '15+',        // deprecated alias — kept equal to testingRounds to prevent drift
+  testingLabel:   'Used over real rounds',
+  /** @deprecated Sprint AF — carries no number; kept so callers compile. */
+  siteTestTotal:  'real rounds',
   // Corrected Sprint AE (21 Dec 2026). This previously read 'No freebies, no
   // manufacturer loans.' Ryan confirmed that some units were supplied by a
   // manufacturer or retailer, so the blanket claim was false everywhere it
