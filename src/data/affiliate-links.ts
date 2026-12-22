@@ -88,6 +88,27 @@ export const AFFILIATE: Record<string, {
    * validator exists to prevent.
    */
   tested?: true;
+
+  /**
+   * How this unit reached us. ADDED Sprint AE (21 Dec 2026).
+   *
+   * Ryan confirmed that some products were supplied by a manufacturer or
+   * retailer. Until then the site asserted 'bought with our own money, no
+   * manufacturer loans or freebies' on every page carrying a trust card —
+   * a blanket claim that was false and that nothing in the data could have
+   * contradicted, because there was nowhere to record the exception.
+   *
+   * UNSET IS THE HONEST DEFAULT and means 'not recorded'. No template may
+   * read an unset value as 'purchased': that would recreate the blanket
+   * claim through the back door. Only an explicit 'loaner' renders a
+   * disclosure, and only an explicit 'purchased' may support a purchase
+   * claim on that one product.
+   *
+   * RYAN FILLS THIS IN. Every value here must come from him, not from an
+   * inference about price, programme or retailer.
+   */
+  acquisition?: 'purchased' | 'loaner';
+
   commissionPct?: number;
   cookieDays?: number;
 }> = {

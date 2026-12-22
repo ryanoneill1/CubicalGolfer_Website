@@ -150,7 +150,7 @@ export const ARTICLES: Article[] = [
       },
       {
         h2: 'Our Testing Methodology', noProduct: 'How we tested and what we paid for. A buy button on our own methodology would undercut the point of disclosing it.',
-        body: "We tested each rangefinder over multiple rounds at four different courses. We measured lock-on speed, accuracy against a surveyed course, battery performance, and ease of use. All 5 products were purchased by us — no manufacturer loans.",
+        body: "We tested each rangefinder over multiple rounds at four different courses. We measured lock-on speed, accuracy against a surveyed course, battery performance, and ease of use. Where a unit was supplied rather than bought, it is named on that product.",
         sectionImage: '/images/products/rangefinder-comparison-lineup.webp',
         sectionImageAlt: 'All 5 rangefinders lined up for side-by-side comparison testing by a weekend golfer',
       },
@@ -250,7 +250,7 @@ export const ARTICLES: Article[] = [
     updateLog: [
       { date: 'Dec 11, 2026', note: 'Added the Garmin Approach S50 at $349.99, verified in stock at PlayBetter, marked not-yet-tested. It fills the gap between the S44 and S70 that this page had left open.' },{ date: 'Dec 5, 2026', note: 'Rechecked every watch against the registry; rewrote the subscription answer to name the watches that charge nothing, and added a hole-maps answer.' },{ date: 'Apr 15, 2026', note: 'Updated Garmin S62 pricing; added note about Garmin S72 pre-order.' }, { date: 'Feb 20, 2026', note: 'Added Shot Scope V5 as best auto-tracking pick; removed Apple Watch Ultra golf section.' }, { date: 'Jan 5, 2026', note: 'Full 2026 refresh — updated all 5 watches with current pricing.' }],
     intro: "The best golf GPS watch in 2026 is the <strong>Garmin Approach S42</strong> at $299 — front, middle, and back yardages on 42,000 courses with shot tracking and 15-hour battery life. The <strong>Garmin S62</strong> ($450) adds virtual caddie recommendations and wind speed data.\n\nA GPS watch sits on your wrist and tells you front, middle, and back of every green — plus hazards, layup distances, and dog-leg carry — without touching your phone. We tested 6 models across a full season; the 4 below earned a spot.",
-    testingNotes: 'All 5 GPS watches independently purchased and tested across a full season. Battery life, GPS accuracy, and course mapping evaluated across 4 different courses.',
+    testingNotes: 'All 5 GPS watches tested across a full season. Battery life, GPS accuracy, and course mapping evaluated across 4 different courses.',
     toc: ['GPS watch vs. rangefinder', 'Best overall: Garmin Approach S62', 'Best mid-range: Garmin Approach S42', 'Best auto-tracking: Shot Scope V5', 'Best budget: Bushnell Ion Elite', 'Comparison table', 'FAQ'],
     sections: [{
         h2: 'GPS Watch vs. Rangefinder — Which Do You Need?',
@@ -419,7 +419,7 @@ export const ARTICLES: Article[] = [
     thumbnail: '/images/thumbnails/forgiving-drivers-thumb.webp',
     updateLog: [{ date: 'Apr 10, 2026', note: 'Added Callaway Paradym Ai Smoke Max D as most forgiving option for slicers.' }, { date: 'Feb 14, 2026', note: 'Updated pricing across all 5 drivers; Cobra DS-Adapt MAX-K dropped to $349.' }, { date: 'Jan 3, 2026', note: 'Full 2026 update — retested with Foresight GC3 launch monitor data.' }],
     intro: "The most forgiving driver in 2026 is the <strong>Callaway Paradym Ai Smoke Max</strong> — its AI-designed face retains 93 percent of ball speed on mishits, compared to 85 percent on a standard driver. The <strong>Cleveland Launcher XL2</strong> ($299) delivers 90 percent of the forgiveness for $100 less.\n\nThe best driver is the one that keeps the ball in play. For most weekend golfers, that means maximum forgiveness — large MOI, draw bias available, lightweight shaft options. We tested 8 drivers across a full season; these 5 made the cut.",
-    testingNotes: 'All 5 drivers independently purchased and tested over 20+ range sessions and 10+ rounds each. Forgiveness measured on off-center strikes with a launch monitor.',
+    testingNotes: 'All 5 drivers tested over 20+ range sessions and 10+ rounds each. Forgiveness measured on off-center strikes with a launch monitor.',
     toc: ['What forgiveness means in a driver', 'Best overall: Callaway Paradym Ai Smoke Max', 'Best distance: TaylorMade Qi35 Max', 'Best value: Cobra DS-Adapt MAX-K', 'Most forgiving: Ping G430 Max', 'Best budget: Cleveland Launcher XL2', 'Why a fitting matters', 'Comparison table', 'FAQ'],
     sections: [
       { h2: 'What Does Forgiveness Actually Mean?', body: "A forgiving driver has high MOI (Moment of Inertia) — off-center hits lose less distance and direction. AI-designed faces also maximize ball speed across the entire face, not just the center.", sectionImage: '/images/products/driver-forgiveness-testing.webp', sectionImageAlt: 'Testing driver forgiveness on off-center strikes — the difference a weekend golfer actually feels' , noProduct: 'Defines MOI and off-centre ball speed. The ranked drivers start in the very next section, so this one does the explaining and they do the selling.'},
@@ -837,7 +837,7 @@ export const ARTICLES: Article[] = [
     ogImage: 'https://www.cubicalgolfer.com/images/og/how-to-fix-your-slice.jpg',
     thumbnail: '/images/thumbnails/fix-slice-thumb.webp',
     intro: 'The slice is the most common miss in amateur golf — and the most misunderstood. The fix is in understanding what actually causes the ball to curve right, then changing one or two variables that matter. And if you are heading to the course straight from work, our <a href="/office-to-golf-course-playbook/">cubicle-to-course playbook</a> has a warm-up routine that prevents the first-tee slice.',
-    testingNotes: 'All iron sets independently purchased and tested over 10+ rounds each. Forgiveness and distance measured on real courses across multiple swing speeds.',
+    testingNotes: 'All iron sets tested over 10+ rounds each. Forgiveness and distance measured on real courses across multiple swing speeds.',
     toc: ['The math of your slice', 'Diagnose your slice', 'What does not fix a slice', 'How long the fix takes', 'Why you actually slice', 'Fix 1: Fix your grip', 'Fix 2: Square your clubface', 'Fix 3: Fix your swing path', '5 drills to groove the fix', 'Gear changes that help', 'Other leaks worth fixing', 'Adjustable drivers: do you need one?', 'FAQ'],
     sections: [
       { h2: 'The Math of Your Slice', body: "A 30-yard slice off the tee means your ball starts 15 yards left of target (your swing path) and curves 30 yards right (your open face). That ball lands 15 yards right of the fairway — in the rough, in the trees, or out of bounds. On a 400-yard par 4, a straight 230-yard drive leaves a 170-yard approach from the fairway. A 230-yard slice leaves a 150-yard approach from the trees with a recovery chip first. The slice costs you 1-2 strokes per hole — 4-6 strokes per round on tee shots alone.\n\nThe good news: most slices come from one fixable issue. The clubface is open relative to your swing path at impact. That is it. Everything else — grip, swing path, setup — either opens or closes the face. Fix the face-to-path relationship and the slice disappears." },
@@ -1433,7 +1433,7 @@ export const ARTICLES: Article[] = [
     ogImage: 'https://www.cubicalgolfer.com/images/og/best-golf-accessories-under-50.jpg',
     thumbnail: '/images/thumbnails/accessories-thumb.webp',
     intro: "The best golf accessories under $50 start with the <strong>FootJoy WeatherSof glove</strong> (~$13), followed by a <strong>putting mirror</strong> ($40), <strong>alignment sticks</strong> ($15), and a <strong>Frogger towel</strong> ($25) — three items that improve scores more than any $500 club. Every pick here was tested by weekend golfers.\n\nBefore you drop $400 on a new driver, spend $150 on these accessories. Each one will improve your round more reliably than a club upgrade.",
-    testingNotes: 'All products independently purchased and tested over a full season. Value assessed by frequency of use per round.',
+    testingNotes: 'All products tested over a full season. Value assessed by frequency of use per round.',
     toc: ['Under $15', '$15–$30', '$30–$50'],
     sections: [
       { h2: 'Best Golf Accessories Under $15', affiliateKey: 'alignment-sticks', body: 'The under-$15 tier is where you find the accessories that deliver the most improvement per dollar spent. Alignment sticks, ball markers, and divot tools cost almost nothing but get used every single round. Start here before spending more.', items: [
@@ -1614,7 +1614,7 @@ export const ARTICLES: Article[] = [
     thumbnail: '/images/thumbnails/golf-balls-thumb.webp',
     updateLog: [{ date: 'Apr 14, 2026', note: 'Updated Titleist Pro V1 to 2025 model; added Callaway Chrome Soft X LS.' }, { date: 'Mar 5, 2026', note: 'Added swing speed matching table for all 9 balls tested.' }, { date: 'Jan 10, 2026', note: 'Full 2026 update — added 3 new budget balls, removed discontinued models.' }],
     intro: "The golf ball is the only piece of equipment used on every shot. 2026 has brought meaningful upgrades: the new Callaway Chrome Tour features a stiffer mantle layer for faster ball speed, and the Bridgestone Tour B X already has two PGA Tour wins this season. We tested 9 balls across a full season to find the best for every swing speed and budget.",
-    testingNotes: 'All 15 golf balls independently purchased and tested across a full season across multiple swing speeds (75-105 mph). Spin, distance, and feel evaluated on real courses.',
+    testingNotes: 'All 15 golf balls tested across a full season across multiple swing speeds (75-105 mph). Spin, distance, and feel evaluated on real courses.',
     toc: [
       'How to choose by swing speed',
       'What actually matters for weekend golfers',
@@ -1982,7 +1982,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
     thumbnail: '/images/thumbnails/putters-thumb.webp',
     updateLog: [{ date: 'Apr 8, 2026', note: 'Added Odyssey Ai-ONE Mallet as new budget pick; updated Scotty Cameron pricing.' }, { date: 'Feb 28, 2026', note: 'Expanded alignment aid comparison section with photos.' }, { date: 'Jan 15, 2026', note: 'Full 2026 refresh — retested all 7 putters on bermuda and bent greens.' }],
     intro: "Putting accounts for 40% of all strokes. The putter is the most personal club in the bag — the right head shape, length, and weight for your stroke type matters more than the price tag. We tested 9 putters on real greens over 25 rounds. For older golfers or anyone with hand tremor, see our <a href=\"/best-golf-putters-2026/\">putters for shaky hands guide</a> — it covers zero-torque and arm-lock options.",
-    testingNotes: 'All putters independently purchased and tested on real greens over 25 rounds. Alignment, feel, and stability evaluated from 3-30 feet.',
+    testingNotes: 'All putters tested on real greens over 25 rounds. Alignment, feel, and stability evaluated from 3-30 feet.',
     toc: ['How to choose: blade vs mallet', 'Best overall: Odyssey White Hot OG', 'Best premium: Scotty Cameron Phantom', 'Best stability: TaylorMade Spider Tour', 'Best budget: Cleveland HB Soft 2', 'Putter length fitting', 'FAQ'],
     sections: [
       { h2: 'Blade vs Mallet vs Mid-Mallet — What You Actually Need', body: "Blade putters suit arc strokes. Mallets suit straight-back-straight-through strokes. Mid-mallets work for either. Most weekend golfers putt better with a mallet — the larger head is more forgiving on off-center strikes. If you miss putts consistently to one side, try the opposite style to what you currently use." },
@@ -2117,7 +2117,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
     ogImage: 'https://www.cubicalgolfer.com/images/og/best-golf-bags-2026.jpg',
     thumbnail: '/images/thumbnails/golf-bags-thumb.webp',
     intro: "The right golf bag depends on how you play: walking, riding, or both. A carry bag on a riding cart wears faster. A cart bag on your back gets heavy fast. Here are the best options for each use case in 2026.",
-    testingNotes: 'All golf bags independently purchased and tested over a full season of play — walking, riding, and push cart use.',
+    testingNotes: 'All golf bags tested over a full season of play — walking, riding, and push cart use.',
     toc: ['Carry vs stand vs cart', 'Best carry: Sun Mountain 2.5+', 'Best stand: Titleist Players 4', 'Best cart: Callaway Fairway 14', 'Budget pick', 'FAQ'],
     sections: [
       { h2: 'Why Your Golf Bag Choice Matters More Than You Think', body: "Your golf bag is the one piece of equipment you interact with on every single hole — pulling clubs, grabbing rangefinders, finding tees, getting water. A bag that is too heavy, poorly organized, or uncomfortable on your shoulders directly costs you energy and focus on the back nine.\n\nThe biggest mistake weekend golfers make: buying a bag designed for a riding golfer when they walk, or vice versa. A cart bag on your shoulder for 18 holes is 15+ lbs of dead weight. A carry bag strapped to a cart slides around. Match the bag to how you actually play — not how the bag looks in the store." },
@@ -5936,7 +5936,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
     thumbnail: '/images/thumbnails/launch-monitors-thumb.webp',
     updateLog: [{ date: 'Apr 16, 2026', note: 'Added FlightScope Mevo Gen2 ($1,299); updated Garmin R10 to current $549 street price.' }, { date: 'Mar 12, 2026', note: 'Added indoor vs outdoor accuracy comparison table.' }, { date: 'Jan 20, 2026', note: 'Initial publication — 8 launch monitors tested from $200 to $5,000.' }],
     intro: "Five years ago, the only way to get launch monitor data was a $22,000 TrackMan at your pro's studio. In 2026, you can get accurate carry distance, spin rate, and launch angle for under $500. We tested 8 launch monitors across indoor and outdoor sessions; the 6 in the table below earned a spot.",
-    testingNotes: 'All launch monitors were independently purchased and tested across 20+ range sessions and indoor hitting bay setups. We cross-referenced each device against the other launch monitors in this test and against Arccos and Shot Scope on-course data for accuracy.',
+    testingNotes: 'All launch monitors were tested across 20+ range sessions and indoor hitting bay setups. We cross-referenced each device against the other launch monitors in this test and against Arccos and Shot Scope on-course data for accuracy.',
     toc: [
       'How to choose a launch monitor',
       'Best overall: Rapsodo MLM2PRO',
@@ -6387,7 +6387,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
     thumbnail: '/images/thumbnails/beginner-sets-thumb.webp',
     updateLog: [{ date: 'Apr 17, 2026', note: 'Updated Callaway Strata pricing to $279; added Wilson SGI vs Strata comparison.' }, { date: 'Mar 10, 2026', note: 'Added "When to Upgrade" section with fitting advice.' }, { date: 'Feb 10, 2026', note: 'Initial publication — 3 complete sets tested over 15+ rounds.' }],
     intro: "Your first set of golf clubs does not need to cost $2,000. It does not even need to cost $500. But it does need to include the right clubs, enough forgiveness to learn on, and build quality that survives a season of learning. We tested three complete beginner sets between $249 and $499 over 15+ rounds each — hitting drivers, irons, and putts on real courses, not in a simulator. Here is what a 15-handicap weekend golfer learned playing with beginner clubs.",
-    testingNotes: 'All 3 sets were independently purchased and tested over 15+ rounds each by a 15-handicap golfer. No manufacturer loans or sponsored placements.',
+    testingNotes: 'All 3 sets were tested over 15+ rounds each by a 15-handicap golfer. No sponsored placements.',
     toc: [
       'What beginners actually need in a set',
       'Best value: Callaway Strata',
@@ -6488,7 +6488,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
     titleDisplay: 'Best Golf Balls for 90 MPH Swing Speed',
     bottomLine: 'The <strong>Srixon Q-Star Tour</strong> (~$40/dozen) is the best golf ball for 90 mph swing speeds — 74 compression, urethane cover, and tour-level greenside spin at half the price of a Pro V1. For golfers on a budget, the <strong>Bridgestone e12 Contact</strong> (~$30/dozen) delivers 90% of the performance for 30% less money.',
     description: 'The 5 best golf balls for 85-95 mph swing speeds in 2026. Mid-compression picks tested by weekend golfers — with a distance chart for every club.',
-    testingNotes: 'All 5 golf balls independently purchased and tested over 25+ rounds by golfers with 85-95 mph driver swing speeds. Distance, spin, and feel evaluated on real courses with a portable launch monitor.',
+    testingNotes: 'All 5 golf balls tested over 25+ rounds by golfers with 85-95 mph driver swing speeds. Distance, spin, and feel evaluated on real courses with a portable launch monitor.',
     excerpt: 'The best mid-compression golf balls for the average male amateur — 85-95 mph swing speed, tested over 25+ real rounds.',
     updateLog: [
       { date: 'Apr 19, 2026', note: 'Initial publication — 5 mid-compression balls tested over 25+ rounds at 85-95 mph swing speeds.' },
@@ -7519,7 +7519,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
     ogImage: 'https://www.cubicalgolfer.com/images/og/best-golf-clubs-20-handicap.jpg',
     thumbnail: '/images/thumbnails/clubs-20-handicap-thumb.webp',
     intro: "If you are a 20-handicap, you shoot somewhere around 90-95 on a good day. You hit it fat sometimes, thin occasionally, and pure often enough to know what good contact feels like. You do not need tour-level equipment. You need clubs that make your bad shots playable and your good shots rewarding. Here is every club we recommend for a 20-handicap bag.",
-    testingNotes: 'All clubs independently purchased and tested by golfers with 15-22 handicaps over 20+ rounds. Forgiveness prioritized over workability in every category.',
+    testingNotes: 'All clubs tested by golfers with 15-22 handicaps over 20+ rounds. Forgiveness prioritized over workability in every category.',
     toc: ['What a 20-handicap actually needs', 'Best driver', 'Best irons', 'Best putter', 'Best ball', 'Best bag', 'Complete bag cost breakdown', 'What about wedges and hybrids?', 'FAQ'],
     sections: [
       { h2: 'What a 20-Handicap Actually Needs', body: "A 20-handicap loses strokes everywhere — but not equally. Data from Arccos shows the average 20-handicap loses the most strokes on approach shots (3.2 over scratch), followed by short game (2.8), putting (2.4), and driving (1.6). This means your irons and wedges matter most, followed by your putter. The driver is the least impactful club for improving your score — despite being the one most golfers obsess over.\n\nAt this level, forgiveness beats everything else. A forgiving club that goes straight on mishits saves more strokes than a premium club that rewards pure contact. Every recommendation below prioritizes the widest sweet spot, the highest MOI, and the most consistent distance gapping — because consistency is what gets a 20-handicap to 15." , items: [
@@ -15794,7 +15794,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
     titleDisplay: 'Best Golf Desk Accessories & Office Gifts for Golfers (2026)',
     bottomLine: 'The best golf desk accessories are the ones you actually use every day. A desktop putting set (~$35) keeps your stroke sharp between meetings. A rolled-up putting mat under your desk is the most productive thing in your cubicle. Everything else is a bonus — but a golf stress ball during Q4 planning has genuinely saved careers.',
     description: 'The best golf desk accessories and office gifts for the 9-to-5 golfer. Putting sets, mugs, stress balls, and gear that makes your cubicle bearable.',
-    testingNotes: 'All products independently purchased and used in real office environments for 30+ days. Durability, fun factor, and coworker reaction evaluated.',
+    testingNotes: 'All products used in real office environments for 30+ days. Durability, fun factor, and coworker reaction evaluated.',
     excerpt: 'Golf gear for your cubicle — putting sets, mugs, stress balls, and desk toys that make the 9-to-5 bearable.',
     updateLog: [
       { date: 'Apr 19, 2026', note: 'Initial publication — 8 desk accessories tested over 30+ days in real offices.' },

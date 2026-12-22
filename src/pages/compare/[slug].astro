@@ -218,8 +218,8 @@ import Icon from '../../components/Icon.astro';
     <span><strong>Updated {c.dateModified || c.datePublished || '2026'}</strong> — {c.tested === false
       ? 'Built from published specifications, manufacturer data and owner reports — we have not played both of these head to head.'
       : c.testMode === 'home'
-      ? 'Both products independently purchased and used in our own home setup.'
-      : 'Both products independently purchased and tested across a full season.'} <a href="/how-we-test/" style="color:var(--green);font-weight:600;">How we test →</a></span>
+      ? 'Both products used in our own home setup.'
+      : 'Both products tested across a full season.'} <a href="/how-we-test/" style="color:var(--green);font-weight:600;">How we test →</a></span>
   </div>
 
   {/* ── WHY TRUST THIS COMPARISON — E-E-A-T trust section ── */}
@@ -233,13 +233,13 @@ import Icon from '../../components/Icon.astro';
            lives in a garage. Same standard of honesty, accurate to how the
            thing was actually used. */
         <>
-          <li><strong>Both products purchased</strong> — bought with our own money, no manufacturer loans or freebies</li>
+          <li><strong>No paid rankings</strong> — commission rates are roughly equal across competing products and never decide the order</li>
           <li><strong>Used in our own home setup</strong> — hit off and into both over repeated sessions, not a showroom demo</li>
           <li><strong>Durability watched over time</strong> — wear, turf feel and ball-back behaviour after sustained use</li>
         </>
       ) : c.tested !== false ? (
         <>
-          <li><strong>Both products purchased</strong> — bought with our own money, no manufacturer loans or freebies</li>
+          <li><strong>No paid rankings</strong> — commission rates are roughly equal across competing products and never decide the order</li>
           <li><strong>{AUTHOR_PROFILE.testingRounds} real rounds</strong> — tested on actual courses across multiple conditions, not a fitting bay</li>
           <li><strong>Launch monitor verified</strong> — ball speed, spin, and carry data from a calibrated Rapsodo MLM2PRO</li>
         </>
@@ -390,9 +390,9 @@ import Icon from '../../components/Icon.astro';
     {/* ── TESTING NOTES ── */}
     <div class="testing-note" role="note">
       {c.testMode === 'home'
-        ? 'Both products were independently purchased and used in our own home setup.'
-        : 'Both products were independently purchased and tested across real rounds.'}
-      No manufacturer loans, no sponsored content.
+        ? 'Both products were used in our own home setup.'
+        : 'Both products were tested across real rounds.'}
+      No sponsored content and no paid rankings.
       <a href="/how-we-test/">See our full testing methodology</a>
     </div>
 

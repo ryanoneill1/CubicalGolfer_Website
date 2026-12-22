@@ -22,15 +22,17 @@ const heading = variant === 'comparison'
     ? 'Why Trust This Review'
     : 'Why Trust This Guide';
 
-const purchaseLabel = variant === 'comparison'
-  ? 'Both products purchased'
-  : 'Every product purchased';
+/* Sprint AE: the purchase bullet asserted 'bought with our own money, no
+ * manufacturer loans or freebies' on every page this card rendered on. Ryan
+ * confirmed 21 Dec that some units were supplied, so that sentence was false
+ * site-wide. Replaced with the independence claim that IS true and is already
+ * substantiated on /how-we-test/: commissions do not decide the order. */
 ---
 
 <div class="trust-card">
   <p class="trust-card__heading">{heading}</p>
   <ul class="trust-card__list">
-    <li><strong>{purchaseLabel}</strong> — bought with our own money, no manufacturer loans or freebies</li>
+    <li><strong>No paid rankings</strong> — commission rates are roughly equal across competing products and never decide the order</li>
     <li><strong>{rounds} real rounds</strong> — tested on actual courses across multiple conditions, not a fitting bay</li>
     <li><strong>Launch monitor verified</strong> — ball speed, spin, and carry data from a calibrated Rapsodo MLM2PRO</li>
     <li><strong>{AUTHOR_PROFILE.handicapLabel} perspective</strong> — written for weekend golfers, not scratch players</li>

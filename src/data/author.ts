@@ -58,8 +58,14 @@ export const AUTHOR_PROFILE = {
   },
   testingLabel:   '15+ real rounds',
   siteTestTotal:  '15+',        // deprecated alias — kept equal to testingRounds to prevent drift
-  gearPolicy:     'No freebies, no manufacturer loans.',
-  bio:            'Playing since 2010. Tests every piece of gear on his own dime across 25–40 rounds a year at Harborside Golf Course in Chicago, IL. No freebies, no manufacturer loans.',
+  // Corrected Sprint AE (21 Dec 2026). This previously read 'No freebies, no
+  // manufacturer loans.' Ryan confirmed that some units were supplied by a
+  // manufacturer or retailer, so the blanket claim was false everywhere it
+  // rendered. The policy below is the one we can stand behind: anything
+  // supplied is named on the product that was supplied (see `acquisition` in
+  // affiliate-links.ts). Do NOT restore a blanket purchase claim.
+  gearPolicy:     'No paid rankings and no sponsored reviews. Where a unit was supplied by a manufacturer or retailer, it is disclosed on that product.',
+  bio:            'Playing since 2010. Plays 25–40 rounds a year out of Harborside Golf Course in Chicago, IL. No paid rankings and no sponsored reviews; supplied units are disclosed on the product.',
   jobTitle:       '10-Handicap Weekend Golfer & Gear Editor',
   photoPath:      '/images/ryan-author-photo.webp',
   aboutUrl:       `${DOMAIN}/about/`,
@@ -73,7 +79,7 @@ export const AUTHOR_SCHEMA = {
   'alternateName': AUTHOR_PROFILE.alternateName,
   'url':           AUTHOR_PROFILE.aboutUrl,
   'jobTitle':      AUTHOR_PROFILE.jobTitle,
-  'description':   `Got serious about golf in 2012. ${AUTHOR_PROFILE.handicapLabel} who plays ${AUTHOR_PROFILE.roundsPerYear} rounds a year out of ${AUTHOR_PROFILE.homeCourse} in ${AUTHOR_PROFILE.city}. ${AUTHOR_PROFILE.gearPolicy}`,
+  'description':   `Playing since ${AUTHOR_PROFILE.playingSince}. ${AUTHOR_PROFILE.handicapLabel} who plays ${AUTHOR_PROFILE.roundsPerYear} rounds a year out of ${AUTHOR_PROFILE.homeCourse} in ${AUTHOR_PROFILE.city}. ${AUTHOR_PROFILE.gearPolicy}`,
   'image':         `${DOMAIN}${AUTHOR_PROFILE.photoPath}`,
   'sameAs': [
     'https://x.com/CubicalGolfer',

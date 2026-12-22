@@ -41,10 +41,20 @@ const DIST = join(process.cwd(), 'dist');
 const ASSERT_CEILING = 0;
 
 /** Phrases that assert WE bought and played the product. */
+/* Sprint AE: 'Every product purchased' and 'Both products purchased' were
+ * removed from the templates, because Ryan confirmed some units were
+ * supplied and the bullet asserting otherwise was false site-wide. They stay
+ * in this list on purpose — the list is what must never render on a page
+ * that denies first-hand testing, so retiring a phrase from the templates is
+ * no reason to stop watching for its return. New purchase-claim phrasings
+ * are added here, never swapped in. */
 const ASSERTS = [
   'Independently tested',
   'Every product purchased',
   'Both products purchased',
+  'bought with our own money',
+  'All gear independently purchased',
+  'independently purchased gear',
   'Independently purchased ·',
   'Launch monitor verified',
   'independently purchased and tested',
