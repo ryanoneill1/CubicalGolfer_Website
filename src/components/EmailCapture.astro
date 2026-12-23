@@ -65,7 +65,7 @@ import Icon from './Icon.astro';
       </button>
     </form>
     <p class={isInline ? 'email-inline__disclaimer' : 'email-strip__disclaimer'} id={disclaimerId}>
-      No spam. Unsubscribe any time. We email ~twice a month with gear updates.
+      {copy.consent ?? 'No spam. Unsubscribe any time. We email ~twice a month with gear updates.'}
     </p>
     <div class={isInline ? 'email-inline__thanks' : 'email-strip__thanks'} id={thanksId} hidden>
       <Icon name="clipboard" /> &nbsp;{copy.thanks}

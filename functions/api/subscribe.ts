@@ -89,6 +89,7 @@
 const MAGNET_FORMS: Record<string, string> = {
   'compression-cheat-sheet': '9359554',
   'simulator-checklist': '10323074',
+  'glove-size-template': '10372475',
 };
 
 /** Where a signup goes when the browser sends no magnet, or one we do not know.

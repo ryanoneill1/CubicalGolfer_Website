@@ -1,0 +1,208 @@
+---
+// Golf glove size chart — Sprint AJ (23 Dec 2026).
+//
+// THE CHART IS FREE AND VISIBLE. Only the printable template is behind the
+// email. Gating the chart would destroy the ranking value that is the entire
+// reason for building the page.
+//
+// WHY THIS PAGE EXISTS AT ALL. I nearly dropped glove size from Sprint AI
+// because the sourcing looked impossible. It is not impossible — it is the
+// story. The two biggest glove brands do not size the same way, and one of
+// them publishes no numbers whatsoever:
+//   Nike  — full numeric tables, by hand circumference AND middle finger
+//           length, but its men's bands OVERLAP so heavily that one hand can
+//           be M/L, L and XL at the same time.
+//   FootJoy — the biggest name in golf gloves — publishes NO numeric table.
+//           Its fitting guide is a template you print and lay your hand on;
+//           the word "circumference" does not appear on the page.
+// Nobody puts those two facts side by side, and together they are why a
+// printable measuring template is a genuinely useful object rather than a
+// token traded for an email address.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmailCapture from '../../components/EmailCapture.astro';
+import { LEAD_MAGNETS } from '../../data/lead-magnets';
+import { ROBOTS_INDEX } from '../../lib/seo';
+import { breadcrumbSchema, faqSchema } from '../../lib/schema';
+import { NIKE_MENS, NIKE_WOMENS, NIKE_CADET, NIKE_KIDS, NIKE_MENS_NUMERIC, GLOVE_SOURCE_READ_ON } from '../../data/glove-sizes';
+
+const meta = {
+  title: 'Golf Glove Size Chart 2026 — Hand Size to Glove Size',
+  description: 'Golf glove size chart with Nike’s published numbers, why FootJoy publishes none, and a printable template for measuring your hand properly.',
+  canonical: 'https://www.cubicalgolfer.com/golf-glove-size-chart/',
+  ogImage: 'https://www.cubicalgolfer.com/images/og/golf-club-distance-chart.jpg',
+  ogType: 'article' as const,
+  robots: ROBOTS_INDEX,
+  breadcrumbs: [
+    { label: 'Home', href: '/' },
+    { label: 'Tools', href: '/tools/' },
+    { label: 'Glove Size Chart', href: '/golf-glove-size-chart/' },
+  ],
+};
+
+const faq = [
+  { q: 'How do I measure my hand for a golf glove?',
+    a: 'Two numbers. Hand circumference: wrap a tape snugly around your knuckles, excluding the thumb. Middle finger length: from between your middle and index fingers to the fingertip. Nike’s chart uses both. Measure your gloving hand — the left for a right-handed golfer.' },
+  { q: 'Is there a standard golf glove size chart?',
+    a: 'No, and that is the single most useful thing to know. Nike publishes numeric bands; FootJoy publishes none at all and asks you to print a template instead. A size that fits in one brand is not a promise about another.' },
+  { q: 'What is a cadet golf glove?',
+    a: 'A cut for wider palms and shorter fingers. Nike describes it exactly that way. FootJoy’s rule is simpler to apply: if your finger-length number comes out LESS than your palm-width number, try a cadet in the same size.' },
+  { q: 'What if my measurements point at two different sizes?',
+    a: 'Common, and not your mistake. Nike’s own men’s bands overlap — a 3.2 inch finger with an 8.3 inch circumference sits inside M/L, L and XL at once. When that happens, take the smaller size: a golf glove is meant to be snug and will give slightly with wear.' },
+];
+
+const schemas = [breadcrumbSchema(meta.breadcrumbs), faqSchema(faq)];
+const magnet = LEAD_MAGNETS['glove-size-template'];
+---
+<BaseLayout {meta} {schemas} activeNav="tools">
+  <article class="art-content chart-page">
+
+    <header class="chart-hero">
+      <p class="chart-hero__tag">REFERENCE</p>
+      <h1 class="chart-hero__h1">Golf Glove Size Chart — Hand Size to Glove Size</h1>
+      <p class="chart-hero__sub">Nike’s published numbers in full, the reason FootJoy publishes none at all, and the two measurements that actually decide your size.</p>
+    </header>
+
+    <div class="bottom-line-box">
+      <p class="bottom-line-label">Quick answer</p>
+      <p>Measure two things on your gloving hand: <strong>circumference around the knuckles</strong> and <strong>middle finger length</strong>. On Nike’s chart a men’s medium is roughly a <strong>3–3.31" finger with a 7.36–8.46" circumference</strong>. There is <strong>no industry-standard chart</strong> — FootJoy publishes no numbers at all — so measure, then check against the chart of the brand you are actually buying.</p>
+    </div>
+
+    <h2 id="chart">Nike’s golf glove size chart</h2>
+    <p>These are Nike’s own published bands, read from their size guide on {GLOVE_SOURCE_READ_ON}. Nothing is averaged or adapted. Measurements in inches.</p>
+
+    <h3 class="glove-sub">Men’s</h3>
+    <div class="chart-scroll">
+      <table class="cmp-table">
+        <caption class="sr-only">Nike men’s golf glove sizes by middle finger length and hand circumference</caption>
+        <thead><tr><th>Size</th><th>Middle finger length</th><th>Hand circumference</th></tr></thead>
+        <tbody>{NIKE_MENS.map(r => (<tr><td><strong>{r.size}</strong></td><td>{r.finger}</td><td>{r.circumference}</td></tr>))}</tbody>
+      </table>
+    </div>
+
+    <h3 class="glove-sub">Cadet — wider palm, shorter fingers</h3>
+    <div class="chart-scroll">
+      <table class="cmp-table">
+        <caption class="sr-only">Nike cadet golf glove sizes</caption>
+        <thead><tr><th>Size</th><th>Middle finger length</th><th>Hand circumference</th></tr></thead>
+        <tbody>{NIKE_CADET.map(r => (<tr><td><strong>{r.size}</strong></td><td>{r.finger}</td><td>{r.circumference}</td></tr>))}</tbody>
+      </table>
+    </div>
+
+    <h3 class="glove-sub">Women’s</h3>
+    <div class="chart-scroll">
+      <table class="cmp-table">
+        <caption class="sr-only">Nike women’s golf glove sizes</caption>
+        <thead><tr><th>Size</th><th>Middle finger length</th><th>Hand circumference</th></tr></thead>
+        <tbody>{NIKE_WOMENS.map(r => (<tr><td><strong>{r.size}</strong></td><td>{r.finger}</td><td>{r.circumference}</td></tr>))}</tbody>
+      </table>
+    </div>
+
+    <h3 class="glove-sub">Kids’</h3>
+    <div class="chart-scroll">
+      <table class="cmp-table">
+        <caption class="sr-only">Nike kids’ golf glove sizes</caption>
+        <thead><tr><th>Size</th><th>Middle finger length</th><th>Hand circumference</th></tr></thead>
+        <tbody>{NIKE_KIDS.map(r => (<tr><td><strong>{r.size}</strong></td><td>{r.finger}</td><td>{r.circumference}</td></tr>))}</tbody>
+      </table>
+    </div>
+
+    <h2 id="finder">Find your size</h2>
+    <p>Enter both measurements and this returns every Nike men’s band you fall inside. It will often return more than one, and that is the chart being honest rather than the tool being broken.</p>
+
+    <section class="calc-box" aria-labelledby="gl-heading">
+      <h3 id="gl-heading" class="calc-box__h">Your Nike men’s size</h3>
+      <div class="calc-row">
+        <div class="calc-field">
+          <label class="calc-label" for="gl-finger">Middle finger length (in)</label>
+          <input class="calc-input calc-input--num" type="number" id="gl-finger" min="2" max="5" step="0.01" value="3.2" />
+        </div>
+        <div class="calc-field">
+          <label class="calc-label" for="gl-circ">Hand circumference (in)</label>
+          <input class="calc-input calc-input--num" type="number" id="gl-circ" min="5" max="12" step="0.01" value="8.3" />
+        </div>
+      </div>
+      <p class="calc-result" id="gl-result">M/L, L, XL</p>
+      <p class="calc-note" id="gl-detail">Three bands contain that hand. Take the smallest — a glove should be snug and gives a little with wear.</p>
+      <p class="calc-note">Nike’s bands only. It tells you nothing about a FootJoy, a Titleist or a Callaway glove, because those brands publish different charts or none at all.</p>
+    </section>
+
+    <h2 id="no-standard">There is no standard glove size chart</h2>
+    <p>Worth stating plainly, because every other page on this subject prints a table as though the industry agreed on one.</p>
+    <p><strong>Nike</strong> publishes full numeric bands, measured two ways, for men’s, women’s, cadet and kids’. <strong>FootJoy — the biggest name in golf gloves — publishes no numeric size table at all.</strong> Its fitting guide is a template you print at full size and lay your hand on; the word “circumference” does not appear on the page. The two brands do not even measure the same quantity in the same way.</p>
+    <p>So the practical order is: measure your hand once, keep the two numbers, and check them against the chart of the brand you are actually buying. A medium in one brand is not a promise about a medium in another.</p>
+
+    <h2 id="cadet">Regular or cadet</h2>
+    <p>Cadet is a cut, not a size: wider across the palm, shorter in the fingers. Nike describes it in exactly those terms. FootJoy’s test is the easier one to apply at home — <strong>if your finger-length number comes out lower than your palm-width number, try a cadet</strong> in the same nominal size.</p>
+    <p>If the fingertips of a glove bunch while the palm feels tight, that is the cadet signal. If the palm fits and the fingertips are short, you want the regular cut a size up.</p>
+
+    <h2 id="printable">The printable template</h2>
+    <p>The thing the category genuinely lacks. One page, printed at 100%, with a ruler scale for finger length and a wrap scale for circumference — so you can take two reliable numbers to <em>any</em> brand’s chart, including the brand that refuses to publish one.</p>
+
+    <EmailCapture magnet={magnet} variant="inline" idSuffix="-glove" />
+
+    <h2 id="related">Related charts</h2>
+    <ul class="chart-rel">
+      <li><a href="/golf-grip-size-chart/">Golf grip size chart</a> — hand measurement to grip size</li>
+      <li><a href="/golf-club-length-chart/">Golf club length chart</a> — standard lengths for every club</li>
+      <li><a href="/best-golf-gloves-for-men/">Best golf gloves</a> — which gloves we rate</li>
+      <li><a href="/best-golf-gloves-hot-weather/">Gloves for hot weather</a> — when your hands sweat</li>
+    </ul>
+
+    <section class="chart-faq" id="faq">
+      <h2>Frequently asked questions</h2>
+      {faq.map(({ q, a }) => (
+        <div class="chart-faq__item">
+          <h3 class="chart-faq__q">{q}</h3>
+          <p class="chart-faq__a">{a}</p>
+        </div>
+      ))}
+    </section>
+
+    <section class="chart-sources">
+      <h2>Sources</h2>
+      <p>Every size band on this page is Nike’s, from <a href="https://www.nike.com/size-fit/golf-gloves" rel="nofollow noopener" target="_blank">Nike’s golf glove size chart</a>, read {GLOVE_SOURCE_READ_ON}, including their measuring instructions and their definition of the cadet cut. The statement that FootJoy publishes no numeric table, and its finger-versus-palm cadet rule, come from <a href="https://www.footjoy.com/golf-glove-fitting-guide.html" rel="nofollow noopener" target="_blank">FootJoy’s own glove fitting guide</a>, read the same day. This is two brands, not an industry standard, and we have not measured your hands.</p>
+    </section>
+
+  </article>
+
+  <script>
+  (function(){
+    var f = document.getElementById('gl-finger');
+    var c = document.getElementById('gl-circ');
+    var result = document.getElementById('gl-result');
+    var detail = document.getElementById('gl-detail');
+    if (!f || !c || !result || !detail) return;
+    var bands = [
+      { size: 'S',   fLo: 2.7,  fHi: 3.21, cLo: 7.36, cHi: 8.25 },
+      { size: 'M',   fLo: 3,    fHi: 3.31, cLo: 7.36, cHi: 8.46 },
+      { size: 'M/L', fLo: 3,    fHi: 3.41, cLo: 7.6,  cHi: 8.68 },
+      { size: 'L',   fLo: 3.13, fHi: 99,   cLo: 8.03, cHi: 99 },
+      { size: 'XL',  fLo: 3.21, fHi: 99,   cLo: 8.25, cHi: 99 },
+      { size: 'XXL', fLo: 3.41, fHi: 99,   cLo: 8.68, cHi: 99 }
+    ];
+    function render(){
+      var fv = parseFloat(f.value), cv = parseFloat(c.value);
+      if (isNaN(fv) || isNaN(cv)) {
+        result.textContent = '—';
+        detail.textContent = 'Enter both measurements in inches.';
+        return;
+      }
+      var hits = bands.filter(function(b){
+        return fv >= b.fLo && fv <= b.fHi && cv >= b.cLo && cv <= b.cHi;
+      }).map(function(b){ return b.size; });
+      if (!hits.length) {
+        result.textContent = 'Outside Nike’s published bands';
+        detail.textContent = 'That combination falls outside every men’s band Nike prints. Check the women’s, cadet or kids’ tables above, or try a cadet cut if your fingers are short for your palm.';
+        return;
+      }
+      result.textContent = hits.join(', ');
+      detail.textContent = hits.length === 1
+        ? 'One band contains that hand.'
+        : hits.length + ' bands contain that hand. Take the smallest — a glove should be snug and gives a little with wear.';
+    }
+    f.addEventListener('input', render);
+    c.addEventListener('input', render);
+    render();
+  })();
+  </script>
+</BaseLayout>

@@ -53,6 +53,13 @@ export interface LeadMagnet {
   downloadLabel: string;
   /** Served from public/. The download button beside `thanks` points at this. */
   file: string;
+  /** Optional override for the line under the form. Sprint AJ (23 Dec 2026).
+   *  The shared default states the cadence but does not frame it as consent.
+   *  A magnet built to grow a promo list needs to say plainly that signing up
+   *  IS agreeing to be emailed. Left undefined on the existing two magnets on
+   *  purpose: changing their copy would move 351 pages' content hashes and so
+   *  their visible Updated dates, for a line nobody asked to change (#227). */
+  consent?: string;
   /** The Kit form this magnet subscribes to. SOURCE OF TRUTH.
    *  Mirrored in functions/api/subscribe.ts. That mirror could now be collapsed
    *  — the endpoint is a bundled Worker and CAN import from src/ — but it is
@@ -73,6 +80,17 @@ export const LEAD_MAGNETS: Record<string, LeadMagnet> = {
     downloadLabel: 'Download the Cheat Sheet (PDF) →',
     file: '/downloads/compression-cheat-sheet.pdf',
     formId: '9359554',   // Kit "Cocoa form"
+  },
+  'glove-size-template': {
+    id: 'glove-size-template',
+    heading: 'Get the printable glove sizing template',
+    sub: 'One page to print at 100%: lay your hand on it, read your hand circumference and middle finger length off the scale, and take the two numbers to any brand\u2019s chart. Built because FootJoy publishes no numeric size table at all and Nike\u2019s bands overlap.',
+    button: 'Send Me the Template \u2192',
+    thanks: "You're on the list \u2014 your template is ready.",
+    downloadLabel: 'Download the Template (PDF) \u2192',
+    file: '/downloads/golf-glove-sizing-template.pdf',
+    consent: 'By entering your email you are agreeing to join our list, and we may email you about gear and deals around twice a month. Unsubscribe any time.',
+    formId: '10372475',  // Kit "Glove Size Template", created 23 Dec 2026
   },
   'simulator-checklist': {
     id: 'simulator-checklist',

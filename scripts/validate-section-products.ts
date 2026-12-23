@@ -192,6 +192,8 @@ const EXCLUDED: Record<string, string> = {
   // lands elsewhere. If they rank and that traffic never converts anywhere,
   // the honest answer is to delete them, not to bolt products on.
   'golf-club-length-chart':  'A reference chart. No products by design — see the comment above.',
+  'golf-glove-size-chart':   'A reference chart. Sells nothing; its only ask is the printable template, which is an email capture rather than a buy path.',
+  'titleist-surefit-chart':  'A reference chart of one manufacturer\u2019s hosel settings. There is no product to sell against it \u2014 the reader already owns the club.',
   'golf-grip-size-chart':    'A reference chart. No products by design — see the comment above.',
 
   'bridgestone-golf-ball-compression-chart': 'One h2, an FAQ. Buy links come from BrandCompressionChart.',

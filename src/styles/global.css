@@ -3140,3 +3140,9 @@ main section > p, main section ul, main section ol {
  * .chart-scroll and .chart-note from the Sprint AI chart pages. */
 .lead-table { margin: 0 0 28px; }
 .lead-table__h { font-size: 20px; color: var(--green); margin: 0 0 12px; }
+
+/* Sprint AJ (23 Dec 2026): sub-heading inside a multi-table chart page,
+ * used by /golf-glove-size-chart/ to separate the men's, cadet, women's
+ * and kids' tables. Classed, not inline: see the Sprint AI note above. */
+.glove-sub { font-size: 17px; color: var(--green); margin: 24px 0 8px; }
+.surefit-grid { margin: 0 0 20px; }

@@ -1,0 +1,165 @@
+---
+// Titleist SureFit chart — Sprint AJ (23 Dec 2026).
+//
+// SOURCING, AND WHY THIS IS THE BEST-EVIDENCED CHART ON THE SITE.
+// Every setting below was read off Titleist's own SureFit Performance Guide
+// (titleist.com/fitting/golf-club-fitting/surefit) on 23 December 2026, and
+// then cross-checked cell by cell against golfclubreference.com's independently
+// published transcription of the same guide. Both driver/fairway grids match
+// exactly. Two independent readings of one primary source agreeing is a
+// stronger standard than anything else we publish.
+//
+// WHY THE OTHER SITES DISAGREE WITH EACH OTHER. Titleist delivers these grids
+// as IMAGES, not text. That is why the guide returns nothing useful to a plain
+// fetch, and why third-party pages transcribing it by eye drift apart: TGW and
+// golfhubz give conflicting values for A2, B1 and D4. They are wrong; the grids
+// below are what Titleist's own chart says.
+//
+// WE DO NOT REPRODUCE TITLEIST'S IMAGE. The settings are factual spec data,
+// published here with attribution and a read date — the same posture as the
+// ball compression figures. The artwork is theirs.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ROBOTS_INDEX } from '../../lib/seo';
+import { breadcrumbSchema, faqSchema } from '../../lib/schema';
+
+const meta = {
+  title: 'Titleist SureFit Chart — All 16 Hosel Settings',
+  description: 'Titleist SureFit chart: all 16 hosel settings with their loft and lie change, right and left handed, plus hybrids — read from Titleist’s own guide.',
+  canonical: 'https://www.cubicalgolfer.com/titleist-surefit-chart/',
+  ogImage: 'https://www.cubicalgolfer.com/images/og/golf-club-distance-chart.jpg',
+  ogType: 'article' as const,
+  robots: ROBOTS_INDEX,
+  breadcrumbs: [
+    { label: 'Home', href: '/' },
+    { label: 'Tools', href: '/tools/' },
+    { label: 'SureFit Chart', href: '/titleist-surefit-chart/' },
+  ],
+};
+
+// Rows are loft, columns are lie — the orientation Titleist's own grid uses.
+const RH = {
+  cols: ['1.5° upright', '0.75° upright', 'Standard lie', '0.75° flat'],
+  rows: [
+    { loft: '+1.5°',         cells: ['A3 — most draw', 'B3', 'A4', 'B4'] },
+    { loft: '+0.75°',        cells: ['D3', 'C3', 'D4', 'C4'] },
+    { loft: 'Standard loft', cells: ['A2', 'B2', 'A1 — standard', 'B1'] },
+    { loft: '−0.75°',        cells: ['D2', 'C2', 'D1', 'C1 — most fade'] },
+  ],
+};
+
+const LH = {
+  cols: ['0.75° flat', 'Standard lie', '0.75° upright', '1.5° upright'],
+  rows: [
+    { loft: '+1.5°',         cells: ['C1', 'D1', 'C2', 'D2 — most draw'] },
+    { loft: '+0.75°',        cells: ['B1', 'A1', 'B2', 'A2'] },
+    { loft: 'Standard loft', cells: ['C4', 'D4 — standard', 'C3', 'D3'] },
+    { loft: '−0.75°',        cells: ['B4 — most fade', 'A4', 'B3', 'A3'] },
+  ],
+};
+
+const HYB = {
+  cols: ['2° upright', '1° upright', 'Standard lie', '1° flat'],
+  rows: [
+    { loft: '+2°',           cells: ['A3 — most draw', 'B3', 'A4', 'B4'] },
+    { loft: '+1°',           cells: ['D3', 'C3', 'D4', 'C4'] },
+    { loft: 'Standard loft', cells: ['A2', 'B2', 'A1 — standard', 'B1'] },
+    { loft: '−1°',           cells: ['D2', 'C2', 'D1', 'C1 — most fade'] },
+  ],
+};
+
+const faq = [
+  { q: 'What is the standard SureFit setting?',
+    a: 'A1 on a right-handed driver, fairway wood or hybrid. D4 on a left-handed one. Both are the as-built position — standard loft, standard lie.' },
+  { q: 'How many SureFit settings are there?',
+    a: 'Sixteen. The sleeve is numbered 1 to 4 and the ring lettered A to D, and every combination of the four lofts and four lies has its own code, so loft and lie can be changed independently.' },
+  { q: 'Which SureFit setting gives the most draw?',
+    a: 'A3 on a right-handed club — maximum loft with the most upright lie. Titleist marks it as most draw on its own grid. The opposite corner, C1, is marked most fade.' },
+  { q: 'Does SureFit change the loft printed on the head?',
+    a: 'No. The number stamped on the head never changes. Titleist states its loft changes as effective loft with a square face at impact, so a head marked 10° plays 9.25° at D1 and 11.5° at A4.' },
+  { q: 'Do hybrids use the same chart?',
+    a: 'Same positions, bigger steps. Driver and fairway hosels move in 0.75° increments; hybrid hosels move in 1°. The grid itself is identical, so A1 is still standard and A3 is still most draw.' },
+];
+
+const schemas = [breadcrumbSchema(meta.breadcrumbs), faqSchema(faq)];
+
+const grids = [
+  { id: 'right-handed', title: 'Right-handed driver and fairway wood', data: RH,
+    note: 'A1 is the as-built setting. Moving up the grid adds loft; moving left makes the lie more upright.' },
+  { id: 'left-handed', title: 'Left-handed driver and fairway wood', data: LH,
+    note: 'Titleist’s left-handed chart starts at D4. It is the right-handed grid mirrored: A and D swap, B and C swap.' },
+  { id: 'hybrid', title: 'Hybrid (right-handed)', data: HYB,
+    note: 'Identical positions to the driver grid, in 1° steps instead of 0.75°.' },
+];
+---
+<BaseLayout {meta} {schemas} activeNav="tools">
+  <article class="art-content chart-page">
+
+    <header class="chart-hero">
+      <p class="chart-hero__tag">REFERENCE</p>
+      <h1 class="chart-hero__h1">Titleist SureFit Chart — All 16 Hosel Settings</h1>
+      <p class="chart-hero__sub">What every sleeve-and-ring combination actually does to loft and lie, right-handed, left-handed and hybrid — read from Titleist’s own guide and cross-checked against a second independent transcription.</p>
+    </header>
+
+    <div class="bottom-line-box">
+      <p class="bottom-line-label">Quick answer</p>
+      <p><strong>A1 is standard</strong> on a right-handed Titleist driver, fairway wood or hybrid; <strong>D4 is standard</strong> left-handed. The sleeve is numbered 1–4, the ring lettered A–D, and the sixteen combinations move loft from <strong>−0.75° to +1.5°</strong> and lie from <strong>0.75° flat to 1.5° upright</strong> on drivers and fairways. Hybrids use the same positions in 1° steps. <strong>A3 is most draw, C1 most fade.</strong></p>
+    </div>
+
+    {grids.map(g => (
+      <section class="surefit-grid">
+        <h2 id={g.id}>{g.title}</h2>
+        <div class="chart-scroll">
+          <table class="cmp-table">
+            <caption class="sr-only">{`Titleist SureFit settings for a ${g.title.toLowerCase()}, by loft change and lie change`}</caption>
+            <thead>
+              <tr><th>Loft change</th>{g.data.cols.map(c => <th>{c}</th>)}</tr>
+            </thead>
+            <tbody>
+              {g.data.rows.map(r => (
+                <tr><td><strong>{r.loft}</strong></td>{r.cells.map(c => <td>{c}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="chart-note">{g.note}</p>
+      </section>
+    ))}
+
+    <h2 id="how">How to change a setting</h2>
+    <p>Loosen the hosel screw counter-clockwise with the SureFit wrench until the hosel is loose, line up the sleeve number with the ring letter you want, then tighten clockwise until the wrench clicks. Titleist’s own instruction if the screw binds: stop, realign the parts, and start again rather than forcing it. The setting is not something to change during a round.</p>
+
+    <h2 id="loft">What the loft numbers mean</h2>
+    <p>The loft stamped on the head never changes. Titleist states its figures as <em>effective</em> loft with a square face at impact — so a head marked 10° plays about 9.25° at D1 and about 11.5° at A4. Because every combination of the four lofts and four lies has its own code, loft and lie can be moved independently: if you want more loft without touching the lie, stay in the same column of the grid and move up.</p>
+
+    <h2 id="models">Which clubs have a SureFit hosel</h2>
+    <p>Titleist’s guide says the driver shafts of the 910, 913, 915, 917, TS, TSi, TSR, GT and GTS generations are interchangeable, and the fairway shafts from the 913 generation onward. That is a long compatibility window by the standards of adjustable hosels, and it is why a SureFit shaft usually outlives the head it was bought for.</p>
+
+    <h2 id="disagree">Why other SureFit charts disagree with each other</h2>
+    <p>Worth knowing, because it is easy to land on a wrong one. Titleist publishes these grids as <strong>images</strong>, not text. Every third-party chart is therefore somebody transcribing a picture by eye, and several have slipped: published charts elsewhere give conflicting values for A2, B1 and D4.</p>
+    <p>The tables above were read directly from Titleist’s guide and then checked cell by cell against a second site’s independent transcription of the same guide. Both agree on every cell of both driver grids. Where another chart differs from this one, it differs from Titleist.</p>
+
+    <h2 id="related">Related charts</h2>
+    <ul class="chart-rel">
+      <li><a href="/golf-club-length-chart/">Golf club length chart</a> — standard lengths for every club</li>
+      <li><a href="/shaft-flex-guide/">Golf shaft flex chart</a> — which flex matches your speed</li>
+      <li><a href="/driver-loft-guide/">Driver loft guide</a> — what loft to start from</li>
+      <li><a href="/golf-club-distance-chart/">Golf club distance chart</a> — how far each club carries</li>
+    </ul>
+
+    <section class="chart-faq" id="faq">
+      <h2>Frequently asked questions</h2>
+      {faq.map(({ q, a }) => (
+        <div class="chart-faq__item">
+          <h3 class="chart-faq__q">{q}</h3>
+          <p class="chart-faq__a">{a}</p>
+        </div>
+      ))}
+    </section>
+
+    <section class="chart-sources">
+      <h2>Sources</h2>
+      <p>All sixteen settings, the step sizes, the standard positions, the adjustment instructions and the shaft-compatibility list come from <a href="https://www.titleist.com/fitting/golf-club-fitting/surefit" rel="nofollow noopener" target="_blank">Titleist’s SureFit Performance Guide</a>, read 23 December 2026, and were cross-checked cell by cell against <a href="https://golfclubreference.com/guides/titleist-surefit-chart" rel="nofollow noopener" target="_blank">Golf Club Reference’s transcription</a> of the same guide. Both agree on every cell of both driver and fairway grids. These are Titleist’s nominal changes: a bent, worn or reshafted club can differ, and so can a hosel adapter from another maker. Nothing here is a fitting recommendation, and Titleist recommends an authorised fitter for choosing a setting.</p>
+    </section>
+
+  </article>
+</BaseLayout>

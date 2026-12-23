@@ -94,6 +94,7 @@ const PDF_TO_PAGE: Record<string, string> = {
   'golf-wedge-setup-chart.pdf': '/how-to-buy-wedges-4-degree-rule/',
   'golf-bag-checklist.pdf': '/25-golf-accessories-every-golfer-should-own/',
   'home-simulator-room-size-and-true-cost-checklist.pdf': '/launch-monitor-room-checker/',
+  'golf-glove-sizing-template.pdf': '/golf-glove-size-chart/',
 };
 
 /**
@@ -230,6 +231,44 @@ if (!fs.existsSync(DOWNLOADS)) {
           `The PDF is stamped with a date the page no longer has.`,
         );
       }
+    }
+  }
+}
+
+/* ── Every lead magnet must point at a file that exists ──────────────────────
+ * Found by negative test, 23 Dec 2026: pointing a magnet's `file` at
+ * /downloads/does-not-exist.pdf passed the ENTIRE build — validate, generate,
+ * astro build, all 124 validators. The subscriber is accepted, the thank-you
+ * panel renders its download button, and the button leads to a 404. The person
+ * has paid with their email address and got nothing.
+ *
+ * This lives here, after the generators have run, rather than in the pre-build
+ * validate chain: several of these PDFs are BUILT during the build and are not
+ * committed, so a pre-build existence check would fail on a clean checkout.
+ *
+ * Deliberately separate from PDF_TO_PAGE above: that map is about whether a PDF
+ * we know of carries honest attribution. This is the reverse direction — whether
+ * a promise made on a page is backed by a file on disk. A magnet can be broken
+ * in this way while every PDF present is perfectly attributed.
+ */
+{
+  const magnetSrc = fs.readFileSync('src/data/lead-magnets.ts', 'utf8');
+  const ids = [...magnetSrc.matchAll(/^  '([a-z0-9-]+)':\s*\{/gm)].map((m) => m[1]);
+  const files = [...magnetSrc.matchAll(/^  '([a-z0-9-]+)':[\s\S]*?\n    file:\s*'([^']+)',/gm)];
+  if (files.length !== ids.length) {
+    problems.push(
+      `lead-magnets.ts: read ${ids.length} magnet(s) but only ${files.length} file: path(s). ` +
+      `This guard cannot vouch for a magnet whose file: field it failed to read.`,
+    );
+  }
+  for (const [, id, href] of files) {
+    if (!href.startsWith('/')) {
+      problems.push(`magnet '${id}' has file '${href}', which is not a site-absolute path.`);
+    } else if (!fs.existsSync(path.join('public', href))) {
+      problems.push(
+        `magnet '${id}' promises '${href}' but public${href} does not exist. ` +
+        `The subscriber is accepted and the download button leads to a 404.`,
+      );
     }
   }
 }
