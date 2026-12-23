@@ -1,0 +1,198 @@
+---
+// Golf grip size chart — Sprint AI (22 Dec 2026).
+// Targets "golf grip size chart" and its variants (4,400/mo US, difficulty 0),
+// a topic on which this site had ZERO impressions across a 5,000-query GSC pull.
+//
+// THE BANDS BELOW ARE GOLF PRIDE'S OWN, from its Swing Grip Size Guide, read
+// 22 December 2026. They are reproduced exactly, including the glove-size
+// equivalents Golf Pride publishes alongside them.
+//
+// THE PUBLISHED CHARTS DISAGREE, AND THIS PAGE SAYS SO. Golf Pride's own blog
+// article gives different ranges from its size guide; MyGolfSpy and GolfLink
+// disagree again at the boundaries. Golf Pride's size-guide page even labels
+// its measurement image "palm to finger tip" while the body text says "crease
+// of your wrist". Every other page on this SERP picks one set of numbers and
+// presents it as settled. Showing the disagreement is the point.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ROBOTS_INDEX } from '../../lib/seo';
+import { breadcrumbSchema, faqSchema, webApplicationSchema } from '../../lib/schema';
+
+const meta = {
+  title: 'Golf Grip Size Chart 2026 — Hand Size to Grip Size',
+  description: 'Golf grip size chart from Golf Pride’s own guide: undersize, standard, midsize and jumbo by hand measurement and by glove size.',
+  canonical: 'https://www.cubicalgolfer.com/golf-grip-size-chart/',
+  ogImage: 'https://www.cubicalgolfer.com/images/og/golf-club-distance-chart.jpg',
+  ogType: 'article' as const,
+  robots: ROBOTS_INDEX,
+  breadcrumbs: [
+    { label: 'Home', href: '/' },
+    { label: 'Tools', href: '/tools/' },
+    { label: 'Grip Size Chart', href: '/golf-grip-size-chart/' },
+  ],
+};
+
+// Golf Pride, "Swing Grip Size Guide", read 22 Dec 2026. Hand measured from the
+// crease of the wrist to the tip of the middle finger on the upper grip hand.
+const sizes = [
+  { size: 'Junior',    lo: 0,   hi: 5,   hand: 'Under 5"',   glove: 'Women’s XS, Junior' },
+  { size: 'Undersize', lo: 5,   hi: 6.5, hand: '5" – 6.5"',  glove: 'Men’s S, Cadet S, Women’s S, M' },
+  { size: 'Standard',  lo: 6.6, hi: 7.5, hand: '6.6" – 7.5"', glove: 'Men’s M or M/L, Cadet M or M/L, Women’s M/L, L' },
+  { size: 'Midsize',   lo: 7.6, hi: 9,   hand: '7.6" – 9"',  glove: 'Men’s L, XL or Cadet L, XL' },
+  { size: 'Jumbo',     lo: 9,   hi: 99,  hand: 'Over 9"',    glove: 'Men’s XL, XXL, XXXL, Cadet XXL' },
+];
+
+const faq = [
+  { q: 'How do I measure my hand for a golf grip?',
+    a: 'Using your upper grip hand — the left hand for a right-handed golfer — measure from the crease of your wrist to the tip of your middle finger. Golf Pride’s own guide gives that instruction, although the image on the same page is labelled palm to fingertip, so measure from the wrist crease and treat the result as a starting point rather than a verdict.' },
+  { q: 'What grip size do I need for a medium glove?',
+    a: 'Golf Pride maps a men’s medium or medium-large glove to a standard grip. A men’s large or extra-large maps to midsize, a small to undersize, and XXL or XXXL to jumbo. Glove size is the quickest check if you do not want to measure.' },
+  { q: 'What if I am between two grip sizes?',
+    a: 'Golf Pride’s answer is 2 to 4 wraps of tape under the grip, which moves the feel part of a size without committing to the next one up. That is also the practical fix if your hand measurement and your glove size point at different answers.' },
+  { q: 'How do I know the grip is the right size in my hands?',
+    a: 'Take your normal grip and look at the fingers of your upper hand. They should barely touch the heel pad. If they wrap underneath the heel pad the grip is too small; if they do not reach it at all the grip is too large.' },
+  { q: 'Should I size up for arthritis or joint pain?',
+    a: 'Golf Pride suggests sizing up for arthritis or joint pain, as long as you can still hold the club confidently, and points to its softer CP range for vibration damping. That is their guidance, not medical advice — if pain is the reason you are regripping, it is worth raising with a clinician too.' },
+];
+
+const schemas = [
+  webApplicationSchema({ name: 'Golf Grip Size Calculator', description: 'Convert a hand measurement into a Golf Pride grip size.', url: '/golf-grip-size-chart/' }),
+  breadcrumbSchema(meta.breadcrumbs),
+  faqSchema(faq),
+];
+---
+<BaseLayout {meta} {schemas} activeNav="tools">
+  <article class="art-content chart-page">
+
+    <header class="chart-hero">
+      <p class="chart-hero__tag">REFERENCE</p>
+      <h1 class="chart-hero__h1">Golf Grip Size Chart — Hand Size to Grip Size</h1>
+      <p class="chart-hero__sub">Golf Pride’s five sizes with the hand measurement and the glove size that go with each, the test that tells you whether a grip already on your club is right, and an honest note on why the published charts do not agree with each other.</p>
+    </header>
+
+    <div class="bottom-line-box">
+      <p class="bottom-line-label">Quick answer</p>
+      <p>Measure the upper grip hand from the <strong>crease of the wrist to the tip of the middle finger</strong>. Under 5" is junior, 5–6.5" undersize, <strong>6.6–7.5" standard</strong>, 7.6–9" midsize, over 9" jumbo. A men’s medium glove maps to standard, a large to midsize. Between sizes, 2 to 4 wraps of tape gets you the in-between feel.</p>
+    </div>
+
+    <h2 id="chart">The grip size chart</h2>
+    <div class="chart-scroll">
+      <table class="cmp-table">
+        <caption class="sr-only">Golf grip size by hand measurement and glove size</caption>
+        <thead>
+          <tr><th>Grip size</th><th>Hand measurement</th><th>Equivalent glove size</th></tr>
+        </thead>
+        <tbody>
+          {sizes.map(s => (
+            <tr>
+              <td><strong>{s.size}</strong></td>
+              <td>{s.hand}</td>
+              <td>{s.glove}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="chart-note">Hand measured from the crease of the wrist to the tip of the middle finger, on the hand that goes at the top of the grip — the left hand for a right-handed golfer.</p>
+
+    <h2 id="calculator">Grip size calculator</h2>
+    <p>Enter the measurement and this returns the size Golf Pride’s bands put you in, plus the gap to the next size either way, which is the number that tells you whether you are comfortably inside a size or sitting on a boundary.</p>
+
+    <section class="calc-box" aria-labelledby="gs-heading">
+      <h3 id="gs-heading" class="calc-box__h">Your grip size</h3>
+      <div class="calc-row">
+        <div class="calc-field">
+          <label class="calc-label" for="gs-hand">Hand measurement (inches)</label>
+          <input class="calc-input calc-input--num" type="number" id="gs-hand" min="3" max="12" step="0.1" value="7.0" />
+        </div>
+      </div>
+      <p class="calc-result" id="gs-result">Standard</p>
+      <p class="calc-note" id="gs-detail">A 7.0" hand sits inside the standard band of 6.6" to 7.5".</p>
+      <p class="calc-note">This is Golf Pride’s published band applied to one number. A fitter watching you hold the club beats it, and so does the heel-pad test below.</p>
+    </section>
+
+    <h2 id="fit-test">The test that beats the measurement</h2>
+    <p>If clubs are already in your hands you do not need a tape measure. Take your normal grip and look at the fingers of your upper hand:</p>
+    <ul class="chart-rel">
+      <li><strong>Right size</strong> — your fingers barely touch the heel pad of your upper hand.</li>
+      <li><strong>Too small</strong> — your fingers wrap underneath the heel pad.</li>
+      <li><strong>Too large</strong> — your fingers do not reach the heel pad at all.</li>
+    </ul>
+    <p>Too small tends to make the hands overactive through impact, which shows up as a hook; too large tends to quiet them, which shows up as a block or a fade. If you are chasing one of those misses, the grip is worth checking before anything more expensive — our <a href="/how-to-fix-your-slice/">slice guide</a> covers the rest of the causes.</p>
+
+    <h2 id="between">Stuck between sizes</h2>
+    <p>Common, and the fix is tape rather than a different grip. Golf Pride’s guidance is 2 to 4 wraps of tape under the grip to move the feel part of a size. The same answer applies when your hand measurement and your glove size disagree, which happens often enough that it is worth saying out loud — measure, check the glove, and if they point at different sizes, take the smaller one and build it up.</p>
+    <p>One thing most charts omit: the core size of the grip changes how big it feels. A .58-core grip fitted to a .600 shaft feels firmer and thicker than a .60-core grip on the same shaft, so two grips both labelled standard can feel a size apart.</p>
+
+    <h2 id="disagree">Where the published charts disagree</h2>
+    <p>This matters more here than on most charts, because the numbers are close together and half an inch moves you a size.</p>
+    <p>Golf Pride’s <strong>size guide</strong> — the source for the table above — puts undersize at 5–6.5", standard at 6.6–7.5", midsize at 7.6–9" and jumbo above 9". Golf Pride’s <strong>own blog article</strong> on the same question publishes a different set, shifting standard up to 7.6–9" and midsize to 9.1–10". Those two cannot both be right, and they are from the same company. GolfLink and MyGolfSpy publish ranges that disagree with both at the boundaries.</p>
+    <p>We have used the size-guide page because it is the current product-facing one, and we are telling you about the conflict rather than hiding it. If your measurement lands within about a quarter-inch of a boundary, the honest answer is that the published charts cannot settle it for you — hold both sizes, use the heel-pad test, and build up with tape from the smaller one.</p>
+
+    <h2 id="related">Related charts</h2>
+    <ul class="chart-rel">
+      <li><a href="/golf-club-length-chart/">Golf club length chart</a> — standard lengths for every club</li>
+      <li><a href="/shaft-flex-guide/">Golf shaft flex chart</a> — which flex matches your speed</li>
+      <li><a href="/golf-club-distance-chart/">Golf club distance chart</a> — how far each club carries</li>
+      <li><a href="/iron-fitting-guide-beginners/">Iron fitting guide</a> — what else a fitting measures</li>
+    </ul>
+
+    <section class="chart-faq" id="faq">
+      <h2>Frequently asked questions</h2>
+      {faq.map(({ q, a }) => (
+        <div class="chart-faq__item">
+          <h3 class="chart-faq__q">{q}</h3>
+          <p class="chart-faq__a">{a}</p>
+        </div>
+      ))}
+    </section>
+
+    <section class="chart-sources">
+      <h2>Sources</h2>
+      <p>The five sizes, their hand-measurement bands, the glove-size equivalents, the heel-pad fit test, the 2-to-4-wraps answer for in-between hands, the arthritis guidance and the core-size note all come from <a href="https://www.golfpride.com/us/en-us/grip-academy/swing-grip-size-guide.html" rel="nofollow noopener" target="_blank">Golf Pride’s Swing Grip Size Guide</a>, read 22 December 2026. The conflicting ranges described above are from Golf Pride’s own blog article on grip sizing and from published charts at GolfLink and MyGolfSpy. Nothing here is a fitting recommendation, and we have not measured your hands.</p>
+    </section>
+
+  </article>
+
+  <script>
+  (function(){
+    var input = document.getElementById('gs-hand');
+    var result = document.getElementById('gs-result');
+    var detail = document.getElementById('gs-detail');
+    if (!input || !result || !detail) return;
+    var bands = [
+      { name: 'Junior',    lo: 0,   hi: 5,   label: 'under 5"' },
+      { name: 'Undersize', lo: 5,   hi: 6.5, label: '5" to 6.5"' },
+      { name: 'Standard',  lo: 6.6, hi: 7.5, label: '6.6" to 7.5"' },
+      { name: 'Midsize',   lo: 7.6, hi: 9,   label: '7.6" to 9"' },
+      { name: 'Jumbo',     lo: 9,   hi: 99,  label: 'over 9"' }
+    ];
+    function render(){
+      var v = parseFloat(input.value);
+      if (isNaN(v)) { result.textContent = '—'; detail.textContent = 'Enter a measurement in inches.'; return; }
+      if (v < 3) v = 3; if (v > 12) v = 12;
+      var hit = null;
+      for (var i = 0; i < bands.length; i++) {
+        if (v >= bands[i].lo && v <= bands[i].hi) { hit = bands[i]; break; }
+      }
+      if (!hit) {
+        for (var j = bands.length - 1; j >= 0; j--) {
+          if (v > bands[j].hi) { 
+            result.textContent = 'Between ' + bands[j].name + ' and ' + bands[j+1].name;
+            detail.textContent = 'A ' + v.toFixed(1) + '" hand falls in the gap between Golf Pride’s published bands. Hold both and use the heel-pad test.';
+            return;
+          }
+        }
+        hit = bands[0];
+      }
+      result.textContent = hit.name;
+      var edge = Math.min(Math.abs(v - hit.lo), Math.abs(hit.hi - v));
+      var tail = (hit.hi < 50 && hit.lo > 0 && edge <= 0.25)
+        ? ' That is within a quarter-inch of a boundary, so treat it as unsettled — the published charts disagree at the edges.'
+        : '';
+      detail.textContent = 'A ' + v.toFixed(1) + '" hand sits in the ' + hit.name.toLowerCase() + ' band of ' + hit.label + '.' + tail;
+    }
+    input.addEventListener('input', render);
+    render();
+  })();
+  </script>
+</BaseLayout>

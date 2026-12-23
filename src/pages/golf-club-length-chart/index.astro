@@ -1,0 +1,244 @@
+---
+// Golf club length chart — Sprint AI (22 Dec 2026).
+// Targets "golf club length chart" and its variants (5,400/mo US, difficulty 0),
+// a topic on which this site had ZERO impressions across a 5,000-query GSC pull.
+//
+// EVERY LENGTH IN THE TABLES BELOW COMES FROM ONE SOURCE: Hireko Golf's
+// published standard length chart, read 22 December 2026. Nothing is typed from
+// memory and nothing is averaged across sources. Where published standards
+// disagree (they do — driver stock length is quoted at both 45" and 45.5"
+// elsewhere) the page says so rather than picking a side silently.
+//
+// DELIBERATELY ABSENT: a height -> club length table. That is what people
+// search for, and we could rank for it, but the fitting measurement is
+// wrist-to-floor, not height, and no source we can cite publishes a height
+// table we would stand behind. Saying that plainly is this page's edge over
+// the pages that print one anyway.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ROBOTS_INDEX } from '../../lib/seo';
+import { breadcrumbSchema, faqSchema, webApplicationSchema } from '../../lib/schema';
+
+const meta = {
+  title: 'Golf Club Length Chart 2026 — Standard Lengths for Every Club',
+  description: 'Standard golf club lengths for every club — men’s and ladies’, graphite and steel, driver through lob wedge, from Hireko’s published chart.',
+  canonical: 'https://www.cubicalgolfer.com/golf-club-length-chart/',
+  ogImage: 'https://www.cubicalgolfer.com/images/og/golf-club-distance-chart.jpg',
+  ogType: 'article' as const,
+  robots: ROBOTS_INDEX,
+  breadcrumbs: [
+    { label: 'Home', href: '/' },
+    { label: 'Tools', href: '/tools/' },
+    { label: 'Club Length Chart', href: '/golf-club-length-chart/' },
+  ],
+};
+
+// Hireko Golf, "Hireko's Standard Golf Club Length Chart", read 22 Dec 2026.
+// Columns: men's graphite, men's steel, ladies' graphite, ladies' steel.
+const woods = [
+  { club: 'Driver',  weight: '200 g',     mg: 45,   ms: 44,   lg: 44,   ls: 43 },
+  { club: '3-wood',  weight: '210-215 g', mg: 43,   ms: 42.5, lg: 42,   ls: 41.5 },
+  { club: '4-wood',  weight: '215-220 g', mg: 42.5, ms: 42,   lg: 41.5, ls: 41 },
+  { club: '5-wood',  weight: '220-225 g', mg: 42,   ms: 41.5, lg: 41,   ls: 40.5 },
+  { club: '7-wood',  weight: '230-235 g', mg: 41,   ms: 40.5, lg: 40,   ls: 39.5 },
+];
+
+const irons = [
+  { club: 'Hybrid',    weight: '216 g', mg: 41.5,  ms: 41,    lg: 40.5,  ls: 40 },
+  { club: 'Hybrid',    weight: '223 g', mg: 41,    ms: 40.5,  lg: 40,    ls: 39.5 },
+  { club: '2-iron',    weight: '236 g', mg: 40,    ms: 39.5,  lg: 39,    ls: 38.5 },
+  { club: '3-iron',    weight: '243 g', mg: 39.5,  ms: 39,    lg: 38.5,  ls: 38 },
+  { club: '4-iron',    weight: '250 g', mg: 39,    ms: 38.5,  lg: 38,    ls: 37.5 },
+  { club: '5-iron',    weight: '257 g', mg: 38.5,  ms: 38,    lg: 37.5,  ls: 37 },
+  { club: '6-iron',    weight: '264 g', mg: 38,    ms: 37.5,  lg: 37,    ls: 36.5 },
+  { club: '7-iron',    weight: '271 g', mg: 37.5,  ms: 37,    lg: 36.5,  ls: 36 },
+  { club: '8-iron',    weight: '278 g', mg: 37,    ms: 36.5,  lg: 36,    ls: 35.5 },
+  { club: '9-iron',    weight: '285 g', mg: 36.5,  ms: 36,    lg: 35.5,  ls: 35 },
+  { club: 'PW or GW',  weight: '291-295 g', mg: 36,    ms: 35.5,  lg: 35,    ls: 34.5 },
+  { club: 'SW or LW',  weight: '296g+',    mg: 35.75, ms: 35.25, lg: 34.75, ls: 34.25 },
+];
+
+const faq = [
+  { q: 'What is the standard length of a driver?',
+    a: 'On Hireko’s published chart a men’s graphite driver is 45 inches and a men’s steel driver 44 inches, with a 200g head. Ladies’ lengths are an inch shorter at 44 and 43. Other published charts quote 45.5 inches for a men’s driver, so treat 45 as a centre point rather than a fixed standard.' },
+  { q: 'Why are graphite clubs longer than steel ones?',
+    a: 'Graphite shafts weigh less, so a club built to the same swingweight ends up longer. That is why every row on the chart shows graphite about half an inch longer than steel at the same head weight.' },
+  { q: 'What club length do I need for my height?',
+    a: 'Height on its own does not decide it. Fitters measure wrist-to-floor, because two golfers of the same height can have very different arm lengths and need lengths an inch apart. Use the standard chart as the starting point and get a wrist-to-floor measurement before changing anything.' },
+  { q: 'Is there a standard putter length?',
+    a: 'No. Putters are sold unisex and sized to posture rather than to a standard. The common stock lengths are 33, 34 and 35 inches, and an armlock putter generally runs 39 to 42 inches.' },
+];
+
+const schemas = [
+  webApplicationSchema({ name: 'Golf Club Length Calculator', description: 'Adjust every standard club length by a single fitting delta.', url: '/golf-club-length-chart/' }),
+  breadcrumbSchema(meta.breadcrumbs),
+  faqSchema(faq),
+];
+---
+<BaseLayout {meta} {schemas} activeNav="tools">
+  <article class="art-content chart-page">
+
+    <header class="chart-hero">
+      <p class="chart-hero__tag">REFERENCE</p>
+      <h1 class="chart-hero__h1">Golf Club Length Chart — Standard Lengths for Every Club</h1>
+      <p class="chart-hero__sub">Every standard length for men’s and ladies’ clubs in graphite and steel, with the head weight each one is built around. Then the part most charts leave out: why your own length probably is not the standard.</p>
+    </header>
+
+    <div class="bottom-line-box">
+      <p class="bottom-line-label">Quick answer</p>
+      <p>A men’s graphite driver is <strong>45 inches</strong> and a steel one <strong>44 inches</strong>; a men’s graphite 7-iron is <strong>37.5 inches</strong> and steel <strong>37 inches</strong>. Graphite runs about half an inch longer than steel throughout, because the lighter shaft needs more length to reach the same swingweight. Height does not decide your length — wrist-to-floor does.</p>
+    </div>
+
+    <h2 id="woods">Driver and fairway wood lengths</h2>
+    <p>Lengths are driven by head weight, not by the number on the sole. A heavier head needs a shorter shaft to finish at the same swingweight, which is why the weight column belongs next to the lengths rather than buried in a footnote.</p>
+    <div class="chart-scroll">
+      <table class="cmp-table">
+        <caption class="sr-only">Standard golf club lengths for drivers and fairway woods, in inches</caption>
+        <thead>
+          <tr><th>Club</th><th>Head weight</th><th class="cmp-num">Men’s graphite</th><th class="cmp-num">Men’s steel</th><th class="cmp-num">Ladies’ graphite</th><th class="cmp-num">Ladies’ steel</th></tr>
+        </thead>
+        <tbody>
+          {woods.map(w => (
+            <tr>
+              <td><strong>{w.club}</strong></td>
+              <td>{w.weight}</td>
+              <td class="cmp-num">{w.mg}"</td>
+              <td class="cmp-num">{w.ms}"</td>
+              <td class="cmp-num">{w.lg}"</td>
+              <td class="cmp-num">{w.ls}"</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="irons">Hybrid, iron and wedge lengths</h2>
+    <p>Hybrids are sized by head weight rather than by number, because a 3-hybrid head and a 2-iron head can weigh the same and should then be built to the same length. The same rule settles single-length iron sets: look up the head weight and build every club to the length that weight calls for.</p>
+    <div class="chart-scroll">
+      <table class="cmp-table">
+        <caption class="sr-only">Standard golf club lengths for hybrids, irons and wedges, in inches</caption>
+        <thead>
+          <tr><th>Club</th><th>Head weight</th><th class="cmp-num">Men’s graphite</th><th class="cmp-num">Men’s steel</th><th class="cmp-num">Ladies’ graphite</th><th class="cmp-num">Ladies’ steel</th></tr>
+        </thead>
+        <tbody>
+          {irons.map(i => (
+            <tr>
+              <td><strong>{i.club}</strong></td>
+              <td>{i.weight}</td>
+              <td class="cmp-num">{i.mg}"</td>
+              <td class="cmp-num">{i.ms}"</td>
+              <td class="cmp-num">{i.lg}"</td>
+              <td class="cmp-num">{i.ls}"</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="calculator">Club length calculator</h2>
+    <p>If a fitting has told you to play half an inch over or a quarter under, the whole set moves with you — not just the club that was measured. Pick your build and your adjustment and every length above is recalculated.</p>
+
+    <section class="calc-box" aria-labelledby="calc-heading">
+      <h3 id="calc-heading" class="calc-box__h">Your lengths</h3>
+      <div class="calc-row">
+        <div class="calc-field">
+          <label class="calc-label" for="cl-build">Build</label>
+          <select class="calc-input" id="cl-build">
+            <option value="mg">Men’s graphite</option>
+            <option value="ms">Men’s steel</option>
+            <option value="lg">Ladies’ graphite</option>
+            <option value="ls">Ladies’ steel</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label class="calc-label" for="cl-delta">Adjustment</label>
+          <select class="calc-input" id="cl-delta">
+            <option value="-1">1" under</option>
+            <option value="-0.75">3/4" under</option>
+            <option value="-0.5">1/2" under</option>
+            <option value="-0.25">1/4" under</option>
+            <option value="0" selected>Standard</option>
+            <option value="0.25">1/4" over</option>
+            <option value="0.5">1/2" over</option>
+            <option value="0.75">3/4" over</option>
+            <option value="1">1" over</option>
+          </select>
+        </div>
+      </div>
+      <p class="calc-note">Showing <strong><span id="cl-build-label">men’s graphite</span></strong> at <strong><span id="cl-delta-label">standard</span></strong>.</p>
+      <div class="chart-scroll">
+        <table class="cmp-table">
+          <caption class="sr-only">Your adjusted club lengths</caption>
+          <thead><tr><th>Club</th><th class="cmp-num">Your length</th></tr></thead>
+          <tbody>
+            {[...woods, ...irons].map(c => (
+              <tr>
+                <td>{c.club} <span class="calc-weight">{c.weight}</span></td>
+                <td class="cmp-num calc-out" data-mg={c.mg} data-ms={c.ms} data-lg={c.lg} data-ls={c.ls}>{c.mg}"</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="calc-note">Arithmetic only: this applies one adjustment to the published standard. It is not a fitting, and it does not re-check swingweight — taking an inch off a club changes how heavy it feels, which is why fitters add head weight when they shorten one.</p>
+    </section>
+
+    <h2 id="your-length">What actually decides your length</h2>
+    <p>Almost every chart that answers this question prints a height table. We have not, and it is deliberate: <strong>height on its own is the wrong input</strong>. Club fitters measure wrist-to-floor — standing upright in your golf shoes, arms hanging relaxed, from the crease of the wrist to the ground. Two golfers both six feet tall can have arms long enough apart to need lengths a full inch apart, and the height table cannot see that.</p>
+    <p>If you want a number to act on, the order is: use the standard chart as your starting point, get a wrist-to-floor measurement, and change length only on the strength of it. Our <a href="/iron-fitting-guide-beginners/">iron fitting guide</a> covers what else a fitting measures, and the <a href="/shaft-flex-guide/">shaft flex guide</a> covers the variable that usually matters more than length does.</p>
+
+    <h2 id="disagree">Where the published charts disagree</h2>
+    <p>Worth knowing before you treat any single figure as gospel. Hireko lists a men’s graphite driver at 45 inches; other published charts quote 45.5. Manufacturers’ own stock lengths vary again — a stock driver off the rack is frequently 45.5 or 45.75 inches, longer than any of these charts, because longer sells on distance. Hireko says so itself: standard length charts vary slightly from one manufacturer to another, and the lengths are the ones required to hit commonly accepted swingweight ranges for the head weights listed.</p>
+    <p>The practical reading: treat half an inch of disagreement between charts as normal, and treat your own club’s measured length as the only number that is definitely true about your club.</p>
+
+    <h2 id="related">Related charts</h2>
+    <ul class="chart-rel">
+      <li><a href="/golf-club-distance-chart/">Golf club distance chart</a> — how far each club carries</li>
+      <li><a href="/golf-swing-speed-chart/">Golf swing speed chart</a> — speed by club and by age</li>
+      <li><a href="/shaft-flex-guide/">Golf shaft flex chart</a> — which flex matches your speed</li>
+      <li><a href="/golf-grip-size-chart/">Golf grip size chart</a> — hand measurement to grip size</li>
+      <li><a href="/club-distance-calculator/">Club distance calculator</a> — your carry distances from your driver</li>
+    </ul>
+
+    <section class="chart-faq" id="faq">
+      <h2>Frequently asked questions</h2>
+      {faq.map(({ q, a }) => (
+        <div class="chart-faq__item">
+          <h3 class="chart-faq__q">{q}</h3>
+          <p class="chart-faq__a">{a}</p>
+        </div>
+      ))}
+    </section>
+
+    <section class="chart-sources">
+      <h2>Sources</h2>
+      <p>Every length in both tables is from <a href="https://www.hirekogolf.com/hireko-standard-length-golf-club-chart" rel="nofollow noopener" target="_blank">Hireko Golf’s standard golf club length chart</a>, read 22 December 2026, including the head weights each length is built around and the putter and armlock figures quoted above. Nothing on this page is averaged across sources or reconstructed from memory. The wrist-to-floor guidance is the standard static-fitting practice and is not a measurement we have taken for you.</p>
+    </section>
+
+  </article>
+
+  <script>
+  (function(){
+    var build = document.getElementById('cl-build');
+    var delta = document.getElementById('cl-delta');
+    var buildLabel = document.getElementById('cl-build-label');
+    var deltaLabel = document.getElementById('cl-delta-label');
+    var cells = document.querySelectorAll('.calc-out');
+    if (!build || !delta || !cells.length) return;
+    function render(){
+      var key = build.value;
+      var d = parseFloat(delta.value) || 0;
+      if (buildLabel) buildLabel.textContent = build.options[build.selectedIndex].text.toLowerCase();
+      if (deltaLabel) deltaLabel.textContent = d === 0 ? 'standard' : delta.options[delta.selectedIndex].text;
+      Array.prototype.forEach.call(cells, function(cell){
+        var base = parseFloat(cell.getAttribute('data-' + key));
+        if (isNaN(base)) return;
+        var out = Math.round((base + d) * 100) / 100;
+        cell.textContent = out + '"';
+      });
+    }
+    build.addEventListener('change', render);
+    delta.addEventListener('change', render);
+    render();
+  })();
+  </script>
+</BaseLayout>

@@ -86,6 +86,8 @@ export const GET: APIRoute = async () => {
     { loc: '/golf-swing-speed-chart/',       changefreq: 'monthly', priority: '0.85', lastmod: '2026-05-22' },
     { loc: '/golf-ball-compression-chart/',  changefreq: 'monthly', priority: '0.85', lastmod: fromRecord('/golf-ball-compression-chart/', '2026-05-22') },
     { loc: '/club-distance-calculator/',     changefreq: 'monthly', priority: '0.85', lastmod: '2026-05-22' },
+    { loc: '/golf-club-length-chart/',       changefreq: 'monthly', priority: '0.85', lastmod: '2026-12-22' },
+    { loc: '/golf-grip-size-chart/',         changefreq: 'monthly', priority: '0.85', lastmod: '2026-12-22' },
     { loc: '/golf-ball-finder/',             changefreq: 'monthly', priority: '0.80', lastmod: '2026-05-22' },
     { loc: '/launch-monitor-room-checker/',  changefreq: 'monthly', priority: '0.80', lastmod: '2026-05-22' },
     // Brand hubs + course hub — indexable pages that were missing from the sitemap (added 2026-07)

@@ -1047,6 +1047,10 @@
     "hash": "09d14ff39465b07c",
     "lastmod": "2026-12-22"
   },
+  "/golf-club-length-chart/": {
+    "hash": "3905f7590cedf01b",
+    "lastmod": "2026-12-23"
+  },
   "/golf-course-etiquette/": {
     "hash": "0cc9a81118125691",
     "lastmod": "2026-11-10"
@@ -1074,6 +1078,10 @@
   "/golf-green-speed-chart/": {
     "hash": "3e97639d3e9c7335",
     "lastmod": "2026-12-20"
+  },
+  "/golf-grip-size-chart/": {
+    "hash": "fdccd5e50ceb32c2",
+    "lastmod": "2026-12-23"
   },
   "/golf-handicap-calculator/": {
     "hash": "e932f183999d635b",
@@ -1304,8 +1312,8 @@
     "lastmod": "2026-12-22"
   },
   "/shaft-flex-guide/": {
-    "hash": "725a4f81dde71149",
-    "lastmod": "2026-11-10"
+    "hash": "ab2fbcc16ca7781a",
+    "lastmod": "2026-12-23"
   },
   "/shot-scope-lm1-vs-garmin-r10/": {
     "hash": "7f65189524c7157c",

@@ -3076,3 +3076,61 @@ main section > p, main section ul, main section ol {
 }
 .ball-buy-row__btn:hover, .buy-row__btn:hover { background: var(--gold-dark); }
 .ball-buy-row__price, .buy-row__price { font-weight: 600; opacity: .75; }
+
+/* ── Sprint AI (22 Dec 2026): reference chart pages ──────────────────────────
+ * /golf-club-length-chart/ and /golf-grip-size-chart/ are the first new chart
+ * pages built since the measurement that showed chart pages earn 36.1 clicks
+ * each against 6.5 for a "best X" page. They are classed rather than inline-
+ * styled on purpose: the inline ratchet was sitting at 1171 against a ceiling
+ * of 1172 when they were written, so a page in the style of
+ * club-distance-calculator.astro (which carries dozens) could not have shipped.
+ * Everything here is new; nothing existing was refactored, because draining
+ * inline styles moves content hashes and misdates pages (lesson #227). */
+.chart-page { padding-bottom: 60px; }
+
+.chart-hero { margin: 0 0 24px; }
+.chart-hero__tag {
+  font-size: 12px; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--gold); margin: 0 0 8px;
+}
+.chart-hero__h1 { margin: 0 0 12px; }
+.chart-hero__sub { font-size: 18px; line-height: 1.6; color: var(--muted); margin: 0; }
+
+.chart-scroll { overflow-x: auto; margin: 0 0 8px; }
+.chart-note { font-size: 15px; color: var(--muted); margin: 0 0 24px; }
+
+.calc-box {
+  padding: 20px 24px; margin: 0 0 28px;
+  background: rgba(30, 58, 40, .04);
+  border: 1px solid var(--border); border-radius: var(--r2);
+}
+.calc-box__h { font-size: 18px; color: var(--green); margin: 0 0 16px; }
+.calc-row { display: flex; flex-wrap: wrap; gap: 16px; margin: 0 0 16px; }
+.calc-field { display: flex; flex-direction: column; }
+.calc-label { font-weight: 600; font-size: 15px; margin: 0 0 8px; }
+.calc-input {
+  padding: 12px; font-size: 16px;
+  border: 2px solid var(--green); border-radius: var(--r2);
+  background: #fff; color: var(--body); min-width: 200px;
+}
+.calc-input--num { width: 160px; min-width: 0; text-align: center; font-size: 20px; }
+.calc-result {
+  font-size: 28px; font-weight: 700; color: var(--green); margin: 0 0 8px;
+}
+.calc-note { font-size: 15px; line-height: 1.6; color: var(--muted); margin: 0 0 8px; }
+.calc-weight { font-size: 14px; color: var(--muted); }
+
+.chart-rel { font-size: 16px; line-height: 1.9; margin: 0 0 28px; padding: 0 0 0 20px; }
+
+.chart-faq { margin: 0 0 28px; }
+.chart-faq__item { margin: 0 0 16px; }
+.chart-faq__q { font-size: 17px; margin: 0 0 8px; }
+.chart-faq__a { font-size: 16px; line-height: 1.7; margin: 0; }
+
+.chart-sources {
+  padding: 16px 20px; margin: 0 0 24px;
+  background: rgba(30, 58, 40, .03);
+  border-left: 3px solid var(--green); border-radius: var(--r2);
+}
+.chart-sources h2 { font-size: 16px; color: var(--green); margin: 0 0 8px; }
+.chart-sources p { font-size: 15px; line-height: 1.7; margin: 0; }

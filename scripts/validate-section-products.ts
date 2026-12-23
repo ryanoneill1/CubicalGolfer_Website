@@ -180,6 +180,20 @@ const EXCLUDED: Record<string, string> = {
   // every buy link on the page is rendered inside <BrandCompressionChart>,
   // which does carry sponsored anchors. Counting these as dry was wrong twice
   // over: the section is an FAQ, and the page sells perfectly well.
+  // ── Reference charts with no products, on purpose (Sprint AI, 22 Dec 2026) ──
+  // These two sell nothing and are not meant to. They were built on the AH-1
+  // measurement: chart pages earn 36.1 clicks each against 6.5 for a "best X"
+  // page, and the chart pages that earn most (green speed, temperature, wind)
+  // carry no product table at all. The SERP read for both target queries found
+  // the top-ranking pages lead with the chart, while our /shaft-flex-guide/,
+  // which leads with a five-product priced table, sits at Google position 27.
+  // The trade is explicit and should not be quietly undone: these pages earn
+  // no commission directly, and are justified only if they bring traffic that
+  // lands elsewhere. If they rank and that traffic never converts anywhere,
+  // the honest answer is to delete them, not to bolt products on.
+  'golf-club-length-chart':  'A reference chart. No products by design — see the comment above.',
+  'golf-grip-size-chart':    'A reference chart. No products by design — see the comment above.',
+
   'bridgestone-golf-ball-compression-chart': 'One h2, an FAQ. Buy links come from BrandCompressionChart.',
   'callaway-golf-ball-compression-chart':    'One h2, an FAQ. Buy links come from BrandCompressionChart.',
   'maxfli-golf-ball-compression-chart':      'One h2, an FAQ. Buy links come from BrandCompressionChart.',
