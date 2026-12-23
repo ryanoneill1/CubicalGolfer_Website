@@ -346,9 +346,18 @@ import Icon from '../components/Icon.astro';
     // Email capture — Kit.com (ConvertKit) V3 API
     // Email capture — form-based with native validation + honeypot
     (function () {
-      var suffixes = ['', '-inline'];
-      suffixes.forEach(function (sfx) {
-        var form = document.getElementById('email-form' + sfx);
+      // Bind EVERY email form on the page by discovering them from the DOM.
+      // This was a hardcoded list ['', '-inline'] until 23 Dec 2026. Sprint AJ
+      // added a third magnet with idSuffix="-glove", which was not in the list,
+      // so NOTHING bound to it: the form fell back to a native GET submit and
+      // reloaded the page as ?email=...&website= . The reader handed over their
+      // address and got no PDF, and no request ever reached /api/subscribe.
+      // Discovering the forms instead of listing them means the next magnet
+      // works without touching this file.
+      var forms = document.querySelectorAll('form[id^="email-form"]');
+      Array.prototype.forEach.call(forms, function (formEl) {
+        var sfx = formEl.id.slice('email-form'.length);
+        var form = formEl;
         var disclaimer = document.getElementById('email-disclaimer' + sfx);
         var thanks = document.getElementById('strip-thanks' + sfx);
         if (!form || !thanks) return;
@@ -369,6 +378,7 @@ import Icon from '../components/Icon.astro';
           }
 
           var email = input.value.trim();
+          var originalLabel = btn.textContent;
           btn.textContent = 'Sending\u2026';
           btn.disabled = true;
 
@@ -395,7 +405,7 @@ import Icon from '../components/Icon.astro';
             }
           })
           .catch(function () {
-            btn.textContent = 'Send Me the PDF \u2192';
+            btn.textContent = originalLabel;
             btn.disabled = false;
             input.style.borderColor = '#d63b2f';
           });
