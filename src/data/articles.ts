@@ -13300,6 +13300,26 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
     updateLog: [{ date: '2026-05-17', note: 'Initial publication' }],
     whoFor: ['Golfers unsure about their shaft flex', 'Anyone buying new clubs', 'Players with inconsistent ball flight'],
     whoSkip: ['Golfers who have been professionally fitted'],
+    /* Sprint AI-b (23 Dec 2026): the chart this page is searched for, placed
+       above the product table rather than three screens below it. Nothing was
+       moved or removed to make room — the five products, their prices and their
+       affiliate links are all still in the comparisonTable directly beneath.
+       Bands are identical to the Swing Speed Chart section further down; that
+       section adds 7-iron speed and carry distance, which is the detail this
+       summary deliberately leaves out. */
+    leadTable: {
+      heading: 'Shaft Flex Chart — Driver Speed to Flex',
+      caption: 'Golf shaft flex by driver swing speed',
+      headers: ['Driver swing speed', 'Recommended flex'],
+      rows: [
+        ['Under 60 mph', 'Ladies (L)'],
+        ['60-75 mph', 'Senior (A)'],
+        ['75-90 mph', 'Regular (R)'],
+        ['90-105 mph', 'Stiff (S)'],
+        ['Over 105 mph', 'X-Stiff (X)'],
+      ],
+      note: 'The average male amateur swings the driver at 93 mph — Regular or borderline Stiff, not X-Stiff. The fuller chart further down this page adds 7-iron speeds and carry distances.',
+    },
     comparisonTable: {
       caption: 'Shaft Flex by Swing Speed',
       headers: ['Flex', 'Best For', 'Price', 'Driver Speed'],

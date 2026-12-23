@@ -759,6 +759,40 @@ import Icon from '../components/Icon.astro';
       </details>
     )}
 
+    {/* LEAD TABLE — Sprint AI-b (23 Dec 2026).
+         Renders ABOVE the comparison table, and only for a record that sets
+         `leadTable`. Every record without the field renders exactly as before.
+
+         WHY IT EXISTS. /shaft-flex-guide/ targets "golf shaft flex chart"
+         (2,900/mo) and sat at Google position 27 while the pages above it all
+         lead with the chart. Ours led with a five-product priced table and put
+         the chart three screens down. The honest fix was to put the chart
+         first WITHOUT removing a single product, price or affiliate link — so
+         this adds, it does not move. The comparison table below is untouched.
+
+         Deliberately a plain table of strings, not a product structure: a lead
+         table is reference data, and the moment it can hold a price it becomes
+         a second place for a price to drift out of step with the registry. */}
+    {article.leadTable && (
+      <section class="lead-table">
+        <h2 class="lead-table__h">{article.leadTable.heading}</h2>
+        <div class="chart-scroll">
+          <table class="cmp-table">
+            <caption class="sr-only">{article.leadTable.caption}</caption>
+            <thead>
+              <tr>{article.leadTable.headers.map((h: string) => <th>{h}</th>)}</tr>
+            </thead>
+            <tbody>
+              {article.leadTable.rows.map((r: string[]) => (
+                <tr>{r.map((c: string, i: number) => i === 0 ? <td><strong>{c}</strong></td> : <td>{c}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {article.leadTable.note && <p class="chart-note" set:html={article.leadTable.note} />}
+      </section>
+    )}
+
     {/* COMPARISON TABLE */}
     {article.comparisonTable && (() => {
       const headers = article.comparisonTable.headers;

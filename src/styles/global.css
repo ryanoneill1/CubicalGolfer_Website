@@ -3134,3 +3134,9 @@ main section > p, main section ul, main section ol {
 }
 .chart-sources h2 { font-size: 16px; color: var(--green); margin: 0 0 8px; }
 .chart-sources p { font-size: 15px; line-height: 1.7; margin: 0; }
+
+/* Sprint AI-b (23 Dec 2026): the lead table, rendered above an article's
+ * comparison table. See the comment in src/pages/[...slug].astro. Reuses
+ * .chart-scroll and .chart-note from the Sprint AI chart pages. */
+.lead-table { margin: 0 0 28px; }
+.lead-table__h { font-size: 20px; color: var(--green); margin: 0 0 12px; }
