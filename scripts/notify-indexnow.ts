@@ -43,16 +43,41 @@ async function notifyIndexNow(urls: string[]): Promise<void> {
   }
 }
 
-// Read URLs from the built sitemap-articles.xml + sitemap-comparisons.xml + sitemap-core.xml
+// Read URLs by DISCOVERING every sitemap the index declares, then reading each one.
+//
+// Sprint AP (27 Dec 2026) — THIS USED TO BE A HARDCODED LIST of three sitemap
+// filenames: articles, comparisons, core. sitemap-ball-compression.xml was
+// added later, is correctly declared in sitemap.xml, and was NEVER read here.
+// All 35 per-ball compression pages were therefore never submitted to IndexNow
+// and reached Bing by crawl alone, silently, for as long as they have existed.
+//
+// This is the same defect shape as the email-capture bug in Sprint AL: a
+// hardcoded list of things to iterate, which omits anything added afterwards
+// and reports success while doing so. The fix is the same — discover the set
+// instead of enumerating it. A fifth sitemap added tomorrow is covered with
+// no edit to this file.
+function readSitemapIndex(): string[] {
+  const index = readFileSync('dist/sitemap.xml', 'utf-8');
+  const locs = index.match(/<loc>([^<]+)<\/loc>/g) || [];
+  const files: string[] = [];
+  for (const m of locs) {
+    const url = m.replace(/<\/?loc>/g, '');
+    const name = url.split('/').pop();
+    if (name && name.endsWith('.xml')) files.push(`dist/${name}`);
+  }
+  if (files.length === 0) {
+    throw new Error('sitemap.xml declared no child sitemaps — refusing to submit a partial set.');
+  }
+  return files;
+}
+
 async function getSitemapUrls(): Promise<string[]> {
   const urls: string[] = [];
-  const sitemaps = [
-    'dist/sitemap-articles.xml',
-    'dist/sitemap-comparisons.xml',
-    'dist/sitemap-core.xml',
-  ];
+  const sitemaps = readSitemapIndex();
+  console.log(`Index declares ${sitemaps.length} sitemap(s): ${sitemaps.join(', ')}`);
 
   for (const sitemap of sitemaps) {
+    let before = urls.length;
     try {
       const content = readFileSync(sitemap, 'utf-8');
       const matches = content.match(/<loc>([^<]+)<\/loc>/g) || [];
@@ -61,8 +86,11 @@ async function getSitemapUrls(): Promise<string[]> {
         if (url.startsWith(`https://${HOST}`)) urls.push(url);
       }
     } catch (e) {
-      console.warn(`Could not read ${sitemap}: ${(e as Error).message}`);
+      // A declared sitemap we cannot read is a build defect, not something to
+      // shrug at — submitting a partial set is how the ball pages went missing.
+      throw new Error(`Declared sitemap ${sitemap} could not be read: ${(e as Error).message}`);
     }
+    console.log(`  ${sitemap}: ${urls.length - before} URL(s)`);
   }
 
   return [...new Set(urls)]; // dedupe
