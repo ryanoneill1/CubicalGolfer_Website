@@ -197,6 +197,8 @@ export const AFFILIATE: Record<string, {
   // B3: the base Mevo — distinct from the ~$1,839 Mevo+. The "Most Portable" slot
   // on /best-golf-launch-monitors-2026/ was headed "Mevo" but linked the Mevo+.
   'flightscope-mevo': {
+    imgSrc: '/images/products/flightscope-mevo.webp',
+    imgAlt: 'FlightScope Mevo portable launch monitor',
     url: 'https://www.amazon.com/dp/B07L52KP31?linkId=97d6d30c4e5b1141ef6356aa48fab218&linkCode=ll2&tag=cubicalgolfer-20&language=en_US&ref_=as_li_ss_tl',
     verifiedOn: '2026-09-01',
     program: 'amazon',
@@ -2447,6 +2449,8 @@ export const AFFILIATE: Record<string, {
   // product without one can still be compared in a table.
 
   'net-return-pro-turf': {
+    imgSrc: '/images/products/net-return-pro-turf.webp',
+    imgAlt: 'The Net Return Pro Turf golf hitting mat',
     url: 'https://www.playbetter.com/products/the-net-return-pro-turf?ghref=2301%3A1333883',
     program: 'playbetter',
     retailer: 'PlayBetter',
@@ -2461,6 +2465,8 @@ export const AFFILIATE: Record<string, {
   },
 
   'net-return-jr-v2': {
+    imgSrc: '/images/products/net-return-jr-v2.webp',
+    imgAlt: 'The Net Return Pro Series Jr. V2 golf net',
     url: 'https://www.playbetter.com/products/the-net-return-pro-series-jr-v2-golf-net?ghref=2301%3A1333883',
     program: 'playbetter',
     retailer: 'PlayBetter',
@@ -2483,6 +2489,8 @@ export const AFFILIATE: Record<string, {
   // \$1,000 off the SimStudio packages with named exceptions.
 
   'skytrak-st-max': {
+    imgSrc: '/images/products/skytrak-st-max.webp',
+    imgAlt: 'SkyTrak ST MAX golf launch monitor',
     url: 'https://www.playbetter.com/products/skytrak-st-max-golf-launch-monitor-simulator?ghref=2301%3A1333883',
     program: 'playbetter',
     retailer: 'PlayBetter',
@@ -2497,6 +2505,8 @@ export const AFFILIATE: Record<string, {
   },
 
   'playbetter-garage-simstudio': {
+    imgSrc: '/images/products/playbetter-garage-simstudio.webp',
+    imgAlt: 'PlayBetter Garage SimStudio home golf simulator package',
     url: 'https://www.playbetter.com/products/playbetter-garage-simstudio-home-golf-simulator-package?ghref=2301%3A1333883',
     program: 'playbetter',
     retailer: 'PlayBetter',
@@ -2511,6 +2521,8 @@ export const AFFILIATE: Record<string, {
   },
 
   'playbetter-simstudio-complete': {
+    imgSrc: '/images/products/playbetter-simstudio-complete.webp',
+    imgAlt: 'PlayBetter SimStudio complete home golf simulator package',
     url: 'https://www.playbetter.com/products/playbetter-simstudio-home-golf-simulator-package?ghref=2301%3A1333883',
     program: 'playbetter',
     retailer: 'PlayBetter',
@@ -2525,6 +2537,8 @@ export const AFFILIATE: Record<string, {
   },
 
   'square-golf-simstudio-complete': {
+    imgSrc: '/images/products/square-golf-simstudio-complete.webp',
+    imgAlt: 'Square Golf SimStudio home golf simulator package',
     url: 'https://www.playbetter.com/products/square-golf-simulator-launch-monitor-home-studio-package?ghref=2301%3A1333883',
     program: 'playbetter',
     retailer: 'PlayBetter',
@@ -2539,6 +2553,8 @@ export const AFFILIATE: Record<string, {
   },
 
   'garmin-r50-simstudio-complete': {
+    imgSrc: '/images/products/garmin-r50-simstudio-complete.webp',
+    imgAlt: 'Garmin Approach R50 SimStudio home golf simulator package',
     url: 'https://www.playbetter.com/products/garmin-approach-r50-home-golf-simulator-studio-package?ghref=2301%3A1333883',
     program: 'playbetter',
     retailer: 'PlayBetter',
@@ -2553,6 +2569,8 @@ export const AFFILIATE: Record<string, {
   },
 
   'foresight-gc3-simstudio-complete': {
+    imgSrc: '/images/products/foresight-gc3-simstudio-complete.webp',
+    imgAlt: 'Foresight GC3 SimStudio home golf simulator package',
     url: 'https://www.playbetter.com/products/foresight-gc3-with-link-golf-launch-monitor-studio-package?ghref=2301%3A1333883',
     program: 'playbetter',
     retailer: 'PlayBetter',
@@ -2567,6 +2585,8 @@ export const AFFILIATE: Record<string, {
   },
 
   'uneekor-eye-xo2': {
+    imgSrc: '/images/products/uneekor-eye-xo2.webp',
+    imgAlt: 'Uneekor EYE XO2 overhead golf launch monitor',
     url: 'https://www.playbetter.com/products/uneekor-eye-xo2-golf-launch-monitor?ghref=2301%3A1333883',
     program: 'playbetter',
     retailer: 'PlayBetter',
@@ -2581,6 +2601,8 @@ export const AFFILIATE: Record<string, {
   },
 
   'trackman-io-simstudio': {
+    imgSrc: '/images/products/trackman-io-simstudio.webp',
+    imgAlt: 'TrackMan iO launch monitor, the unit supplied in the PlayBetter SimStudio package',
     url: 'https://www.playbetter.com/products/trackman-io-with-playbetter-simstudio-complete-package?ghref=2301%3A1333883',
     program: 'playbetter',
     retailer: 'PlayBetter',
@@ -2598,6 +2620,8 @@ export const AFFILIATE: Record<string, {
 
   // Alignment sticks 2-pack
   'superstroke-alignment-sticks': {
+    imgSrc: '/images/products/superstroke-alignment-sticks.webp',
+    imgAlt: 'SuperStroke 45-inch fiberglass golf alignment sticks',
     asin: 'B09YYX7C6R',
     url: 'https://www.amazon.com/dp/B09YYX7C6R?linkCode=ll1&tag=cubicalgolfer-20&language=en_US&ref_=as_li_ss_tl',
     program: 'amazon',
@@ -3214,6 +3238,8 @@ export const AFFILIATE: Record<string, {
     ],
   },
   'bridgestone-e9-long-drive': {
+    imgSrc: '/images/products/bridgestone-e9-long-drive.webp',
+    imgAlt: 'Bridgestone e9 Long Drive golf ball',
     url: 'https://www.amazon.com/s?k=Bridgestone+e9+Long+Drive+golf+balls&tag=cubicalgolfer-20',
     program: 'amazon',
     retailer: 'Amazon',
@@ -4242,6 +4268,8 @@ export const AFFILIATE: Record<string, {
   // In Stock, 4.6★ / 5,203 reviews. Replaces the Rukket HAACK, which has no Amazon listing at all
   // (261 results, zero Rukket). No product photo in the repo yet, so imgSrc is intentionally omitted.
   'gosports-elite-hitting-mat': {
+    imgSrc: '/images/products/gosports-elite-hitting-mat.webp',
+    imgAlt: 'GoSports Elite golf hitting mat',
     url: 'https://www.amazon.com/dp/B08BXBDRDY?linkCode=ll1&tag=cubicalgolfer-20&language=en_US&ref_=as_li_ss_tl',
     verifiedOn: '2026-11-17',
     program: 'amazon',

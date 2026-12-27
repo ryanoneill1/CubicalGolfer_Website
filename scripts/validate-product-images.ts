@@ -31,7 +31,7 @@ import { join } from 'node:path';
 /** Ratchet. Only ever edit this downward, as photos arrive. */
 /* 25 Sep 2026: 8 -> 1. Ryan supplied seven photos. The one left is
    flightscope-mevo, which is blocked on a price rather than an image. */
-const CEILING = 1;
+const CEILING = 0;
 const PUBLIC = join(process.cwd(), 'public');
 
 interface Gap { slug: string; key: string; reason: string }
