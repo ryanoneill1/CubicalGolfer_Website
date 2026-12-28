@@ -78,6 +78,17 @@ export const PROMO_WATCH: Record<string, Watch> = {
   // Each product's registry priceNote now carries that history, which is the
   // version a reader actually sees next to the buy button.
 
+  // Added 28 December 2026 from a direct read of bushnellgolf.com's own
+  // rangefinder and GPS collection pages (not the affiliate redirect, so no
+  // click was fired). Both are Bushnell-direct, not Amazon — the first
+  // non-Amazon entries in this file. Both registries already carry the REGULAR
+  // figure, which is the correct side to be on; what was missing was any record
+  // that a sale is running, so a future sweep could have baked the sale in.
+  'bushnell-tour-v7-shift':      { regular: 399.99, promo: 324.99, seen: '2026-12-28',
+                                   note: 'Bushnell direct, read 28 Dec: $324.99 against their own struck-through $399.99, -19%, badged "New" and "Sale". Registry holds ~$399 (the regular) which is correct per the promo rule. Previous verifiedOn was 7 September — 112 days, the stalest Bushnell record.' },
+  'bushnell-ion-elite':          { regular: 219.99, promo: 149.99, seen: '2026-12-28',
+                                   note: 'Bushnell direct, read 28 Dec: $149.99 against their own struck-through $219.99, -32%. This is the largest reader-facing gap found in the December sweep — the site tells readers ~$220 for a watch they can buy for $149.99. Registry keeps ~$220 as the regular per the promo rule; the saving now appears in the reader-facing priceNote instead.' },
+
   'callaway-strata':             { regular: 493.00, promo: 339.99, seen: '2026-11-26',
                                    note: 'Deepened: 374.99 on 10 Nov, 339.99 on 20 Nov — now badged "Lowest price in 30 days", -32%. The biggest consumer-level cut in this sweep.' },
   'voice-caddie-sc200plus':      { regular: 223.99, promo: 167.99, seen: '2026-11-26',
