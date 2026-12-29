@@ -311,7 +311,7 @@ export const PRODUCT_DISPLAY: Record<string, string> = {
   'cleveland-launcher-xl-senior': "Cleveland Launcher XL Senior",
   'golf-pride-cp2-wrap-jumbo': "Golf Pride CP2 Wrap Jumbo",
   'callaway-300-pro': "Callaway 300 Pro",
-  'bushnell-phantom-2': "Bushnell Phantom 3 Slope",
+  'bushnell-phantom-3': "Bushnell Phantom 3 Slope",
   'garmin-approach-s70': "Garmin Approach S70",
   'garmin-approach-s50': "Garmin Approach S50",
   'titleist-gt2-driver': "Titleist GT2 Driver",

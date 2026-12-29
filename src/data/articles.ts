@@ -4193,7 +4193,7 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
         { name: 'Precision Pro NX9', price: '~$199', feature1: '✅', feature2: '±1 yard', bestFor: 'Best under $200', winner: true, badge: 'STRONG PICK', rating: 4.7, affiliateKey: 'precision-pro-nx9-hd' },
         { name: 'Blue Tees Series 3 Max', price: '$179.98', feature1: '✅', feature2: '±1 yard', bestFor: 'Best budget pick', winner: false, rating: 4.4, affiliateKey: 'blue-tees-series-3-max' },
         { name: 'Callaway 300 Pro', price: '~$197', feature1: '❌', feature2: '±1 yard', bestFor: 'Best optics (no slope)', rating: 4.3, affiliateKey: 'callaway-300-pro' },
-        { name: 'Bushnell Phantom 3 Slope GPS', price: '~$139', feature1: 'N/A (GPS)', feature2: '±3 yards', bestFor: 'Simplest option (GPS, not laser)', rating: 4.1, affiliateKey: 'bushnell-phantom-2' },
+        { name: 'Bushnell Phantom 3 Slope GPS', price: '$139.99', feature1: 'N/A (GPS)', feature2: '±3 yards', bestFor: 'Simplest option (GPS, not laser)', rating: 4.1, affiliateKey: 'bushnell-phantom-3' },
       ],
     },
   },

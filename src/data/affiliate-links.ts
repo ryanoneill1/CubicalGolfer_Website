@@ -5193,17 +5193,17 @@ export const AFFILIATE: Record<string, {
       'Simple, fast pin acquisition',
     ],
   },
-  'bushnell-phantom-2': {
+  'bushnell-phantom-3': {
     url: 'https://bushnell.pxf.io/ZVmmVQ',
-    verifiedOn: '2026-12-28',
+    verifiedOn: '2026-12-29',
     program: 'bushnell',
-    golfGalaxyUrl: 'https://www.amazon.com/s?k=bushnell+phantom+2&linkCode=ll2&tag=cubicalgolfer-20&linkId=014e3b7eabc6c8a8364b16210b2387fb&language=en_US&ref_=as_li_ss_tl',
+    golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17026083?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fp%2Fbushnell-phantom-3-slope-handheld-gps-24busuphntm3slpblgps%2F24busuphntm3slpblgps%3FenteredSearchTerm%3Dbushnell%2520phantom%25203',
     retailer: 'Bushnell',
     primaryRetailer: 'direct',
-    price: '~$139',
-    priceNote: '$139.99, down from a $169.99 list (re-read on the Bushnell site 28 December 2026; unchanged since 4 September). Note this link goes to the Phantom 3 Slope GPS, which is the current model. Price is stable and in line with the 6-month average.',
+    price: '$139.99',
+    priceNote: '$139.99 at Bushnell, down from a $169.99 list — read on their site on 29 December 2026, where it is one of only two GPS units they still sell. Four colours: black, green, blue and orange. Touchscreen with slope-compensated distances, BITE magnetic cart mount, 38,000+ courses preloaded and 18+ hours of battery. Price unchanged since 4 September.',
     label: 'Check Price on Bushnell',
-    imgSrc: '/images/products/bushnell-phantom-2.webp',
+    imgSrc: '/images/products/bushnell-phantom-3.webp',
     imgAlt: 'Bushnell Phantom 3 Slope Golf GPS',
   },
 
