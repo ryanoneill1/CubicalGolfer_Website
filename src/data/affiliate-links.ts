@@ -2352,6 +2352,7 @@ export const AFFILIATE: Record<string, {
   // Rapsodo MLM2PRO — ASIN B0BTPZMCSF ✅ verified
   // FIXED: Was incorrectly mapped to arccos-caddie-sensors (B0B5TW3HNG).
   'rapsodo-mlm2pro': {
+    recurring: 'Rapsodo membership, read on 29 December 2026: Core $199.99/year unlocks the full metric set including measured spin and club data. Rapsodo Studios is a separate $399.99/year tier. The one-time Lifetime membership is NO LONGER SOLD — Rapsodo withdrew it on 14 October 2026, so a buyer today cannot pay once and be done. Anyone who bought Lifetime before that date keeps Core-equivalent access.',
     tested: true,
     handsOn: 'used-no-log',
     asin: 'B0BTPZMCSF',
@@ -2421,6 +2422,7 @@ export const AFFILIATE: Record<string, {
 
   // SkyTrak+ Launch Monitor — search (primarily sold direct / specialty retail)
   'skytrak-plus': {
+    recurring: 'SKYTRAK membership, read on 29 December 2026 and billed annually: Essential $99.99, Core (Foresight) $299.99, Core (Trackman) $349.99, Elite $599.99. Essential does NOT include course play — the cheapest tier that plays courses is Core at $299.99. Without any membership you get the SKYTRAK Driving Range only, which still shows ball and club data.',
     tested: true,
     handsOn: 'used-no-log',
     url: 'https://www.amazon.com/dp/B0C7HGQLF7?linkCode=ll1&tag=cubicalgolfer-20&language=en_US&ref_=as_li_ss_tl',
@@ -2488,6 +2490,7 @@ export const AFFILIATE: Record<string, {
   // \$1,000 off the SimStudio packages with named exceptions.
 
   'skytrak-st-max': {
+    recurring: 'Same SKYTRAK membership tiers as the rest of the range, read on 29 December 2026 and billed annually: Essential $99.99, Core (Foresight) $299.99, Core (Trackman) $349.99, Elite $599.99. Course play starts at Core.',
     imgSrc: '/images/products/skytrak-st-max.webp',
     imgAlt: 'SkyTrak ST MAX golf launch monitor',
     url: 'https://www.playbetter.com/products/skytrak-st-max-golf-launch-monitor-simulator?ghref=2301%3A1333883',
