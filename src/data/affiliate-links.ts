@@ -163,7 +163,7 @@ export const AFFILIATE: Record<string, {
     program: 'golfgalaxy',
     golfGalaxyUrl: 'https://www.amazon.com/s?k=cobra+darkspeed+x+driver&tag=cubicalgolfer-20',
     retailer: 'Golf Galaxy',
-    price: '~$299',
+    price: '$299.99',
     primaryRetailer: 'direct',
     verifiedOn: '2026-12-29',
     priceNote: 'Read on Golf Galaxy\u2019s own product page on 29 December 2026: $299.99, marked down from a $549.99 list price. A discounted 2024 flagship rather than a budget driver, so the under-$300 figure holds only while the markdown does. 2024 Golf Digest Hot List Gold winner.',
@@ -5323,7 +5323,7 @@ export const AFFILIATE: Record<string, {
     retailer: 'Amazon',
     verifiedOn: '2026-12-29',
     priceNote: 'Confirmed in stock at $299.99 on 29 December 2026. Worth knowing: Cleveland no longer lists any driver in its own catalogue, so this is remaining retail stock rather than a current line.',
-    price: '~$299',
+    price: '$299.99',
     priceNote: 'Previous-year models drop 30-40% when new models release each January.',
     label: 'Check Price at Amazon →',
     imgSrc: '/images/products/cleveland-launcher-xl2.webp', imgAlt: 'Cleveland Launcher XL2 driver',
@@ -5787,7 +5787,7 @@ export const AFFILIATE: Record<string, {
     // 12 degrees, Aldila Ascent Regular, in stock. Re-read on Tour Edge\u2019s own
     // site 2026-12-29: $299.99 REGULAR price (the earlier $299.95 was slightly off).
     url: 'https://www.amazon.com/dp/B0GR1FGV4J?tag=cubicalgolfer-20',
-    verifiedOn: '2026-09-12',
+    verifiedOn: '2026-12-29',
     program: 'amazon',
     retailer: 'Amazon',
     price: '$299.99',

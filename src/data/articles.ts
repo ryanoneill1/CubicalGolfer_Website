@@ -10150,10 +10150,10 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
     comparisonTable: {
       headers: ['Driver', 'Best For', 'Price', 'Our Rating'],
       rows: [
-        { name: 'Cobra DARKSPEED X', affiliateKey: 'cobra-darkspeed-x', bestFor: 'Best Overall Under $300', price: '$299.99 \u00b7 was $549.99', feature1: 'Low spin', feature2: '4.7/5', winner: true, badge: 'BEST OVERALL', rating: 4.7 },
-        { name: 'Cobra DS-Adapt MAX-K', bestFor: 'Max Forgiveness', price: '$299.00 \u00b7 was $549.00', feature1: '4.6/5 ★', feature2: '', winner: false, badge: 'STRONG PICK', rating: 4.5, affiliateKey: 'cobra-ds-adapt-max-k' },
+        { name: 'Cobra DARKSPEED X', affiliateKey: 'cobra-darkspeed-x', bestFor: 'Best Overall Under $300', price: '$299.99', feature1: 'Low spin', feature2: '4.7/5', winner: true, badge: 'BEST OVERALL', rating: 4.7 },
+        { name: 'Cobra DS-Adapt MAX-K', bestFor: 'Max Forgiveness', price: '$299.00', feature1: '4.6/5 ★', feature2: '', winner: false, badge: 'STRONG PICK', rating: 4.5, affiliateKey: 'cobra-ds-adapt-max-k' },
         { name: 'Cleveland Launcher XL2', bestFor: 'Budget / Seniors', price: '$299.99', feature1: '4.4/5 ★', feature2: '', winner: false, rating: 4.3, affiliateKey: 'cleveland-launcher-xl2-driver' },
-        { name: 'Tour Edge Hot Launch Max', bestFor: 'Value Pick', price: '$299.99 regular', feature1: '12° stock loft', feature2: '', winner: false, badge: 'STRONG PICK', rating: 4.6, affiliateKey: 'tour-edge-hot-launch-max-driver' },
+        { name: 'Tour Edge Hot Launch Max', bestFor: 'Value Pick', price: '$299.99', feature1: '12° stock loft', feature2: '', winner: false, badge: 'STRONG PICK', rating: 4.6, affiliateKey: 'tour-edge-hot-launch-max-driver' },
       ],
     },
     faq: [
