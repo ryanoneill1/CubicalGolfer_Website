@@ -85,6 +85,15 @@ jobs:
           DELAY_MS: '3000'
         run: npm run check-listings
 
+      - name: Check PlayBetter prices
+        id: playbetter
+        continue-on-error: true
+        run: npm run check-playbetter
+
+      - name: Refresh the sweep priority queue
+        continue-on-error: true
+        run: npm run sweep
+      
       - name: Commit reports
         run: |
           git config user.name  "github-actions[bot]"
