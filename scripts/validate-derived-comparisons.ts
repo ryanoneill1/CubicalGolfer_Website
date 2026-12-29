@@ -72,7 +72,19 @@ import path from 'path';
  *
  * Only ever edit downward.
  */
-const CEILING = 13;
+// Ceiling lowered 13 -> 4 on 29 Dec 2026 after Sprint AV cleared nine real drifts.
+// The 4 that remain are all this check MIS-PAIRING, not wrong copy. It pairs a record's
+// productA/productB and subtracts, so a sentence comparing something else trips it:
+//   - best-golf-simulator-projectors: "$150 more than the BenQ" is Optoma vs BenQ ($999.99-$849),
+//     but the record pairs two Optomas.
+//   - srixon-q-star-tour-vs-callaway-chrome-soft: "$18 more" is a premium ball, not the
+//     Chrome Soft; the Chrome Soft comparison in the next clause ("$5 more") is correct.
+//   - flightscope-mevo-gen2-vs-square-golf: "$449.01" is today's prices ($1,149.00-$699.99),
+//     which the specs table states; the check uses registry list prices.
+//   - the Ping G430 vs TaylorMade Stealth HD record: OPEN, see task #315 — the page is built
+//     on a $450 gap the registry puts at ~$49. Needs an editorial decision, not a renumber.
+// Do NOT raise this back up to absorb a new failure: recompute the figure instead.
+const CEILING = 4;
 
 const A = AFFILIATE as Record<string, any>;
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
