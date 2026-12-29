@@ -136,15 +136,16 @@ export const AFFILIATE: Record<string, {
   // ── ADDED Aug 2026 — genuine sub-$300 drivers for /best-golf-driver-under-300/ ──
   // Both verified live at Golf Galaxy at $299.99 on 2 Aug 2026.
   'srixon-z-785': {
-    heroVerdictLine: 'A tour-profile, low-spin head at a clearance price — the most driver you can buy under $300.',
-    heroWhoFor: 'Players with an aggressive tempo who want low spin and a compact look at address.',
+    heroVerdictLine: 'Discontinued in 2019 and sold used only \u2014 a tour-profile, low-spin head for well under half its original price.',
+    heroWhoFor: 'Players with an aggressive tempo who want low spin and a compact look at address, and who are happy buying used.',
     url: 'https://www.tkqlhce.com/click-101736949-17026083?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fp%2Fsrixon-z-785-driver-19clemz785drvrxxxdrv%2F19clemz785drvrxxxdrv',
     program: 'golfgalaxy',
     golfGalaxyUrl: 'https://www.amazon.com/s?k=srixon+z+785+driver&tag=cubicalgolfer-20',
     retailer: 'Golf Galaxy',
-    price: '~$299',
+    price: '~$125 used',
     primaryRetailer: 'direct',
-    priceNote: 'Marked down from $499.99 — clearance pricing on a previous-generation head.',
+    verifiedOn: '2026-12-29',
+    priceNote: 'Discontinued. A 2018-19 release, and Golf Galaxy no longer keeps an active product page for it. Still sold used \u2014 2nd Swing listed several on 29 December 2026 between $119.99 and $129.99, against a $499.99 original price. We have no partnership with 2nd Swing, so a link there would earn us nothing.',
     label: 'Check Price at Golf Galaxy →',
     imgSrc: '/images/products/Srixon_Z_785_Driver.webp',
     imgAlt: 'Srixon Z 785 Driver',
@@ -164,7 +165,8 @@ export const AFFILIATE: Record<string, {
     retailer: 'Golf Galaxy',
     price: '~$299',
     primaryRetailer: 'direct',
-    priceNote: 'Marked down from $549.99. 2024 Golf Digest Hot List Gold winner.',
+    verifiedOn: '2026-12-29',
+    priceNote: 'Read on Golf Galaxy\u2019s own product page on 29 December 2026: $299.99, marked down from a $549.99 list price. A discounted 2024 flagship rather than a budget driver, so the under-$300 figure holds only while the markdown does. 2024 Golf Digest Hot List Gold winner.',
     label: 'Check Price at Golf Galaxy →',
     imgSrc: '/images/products/Cobra_DARKSPEED_X_Driver.webp',
     imgAlt: 'Cobra DARKSPEED X Driver',
@@ -1840,7 +1842,8 @@ export const AFFILIATE: Record<string, {
     program: 'amazon',
     retailer: 'Amazon',
     price: '$299.00',
-    verifiedOn: '2026-11-07',
+    verifiedOn: '2026-12-29',
+    priceNote: 'Read on Cobra\u2019s own product page on 29 December 2026: $299.00 sale price against a $549.00 regular price, in stock. Another discounted flagship rather than a value-tier driver.',
     priceNote: 'Current-generation head at a previous-generation price.',
     label: 'Check Price at Amazon →',
     imgSrc: '/images/products/cobra-ds-adapt-max-k.webp',
@@ -5318,7 +5321,8 @@ export const AFFILIATE: Record<string, {
     url: 'https://www.amazon.com/Cleveland-Golf-Launcher-Graphite-Regular/dp/B0CP9WFMJW?crid=1LMWKUO4CG20Q&dib_tag=se&keywords=Cleveland%2BLauncher%2BXL2&qid=1785683001&sprefix=cleveland%2Blauncher%2Bxl2%2Caps%2C219&sr=8-1&th=1&linkCode=ll2&tag=cubicalgolfer-20&linkId=b3cd6c7f0d39405e7cb6e120cccb8c88&language=en_US&ref_=as_li_ss_tl',
     program: 'amazon',
     retailer: 'Amazon',
-    verifiedOn: '2026-09-07',
+    verifiedOn: '2026-12-29',
+    priceNote: 'Confirmed in stock at $299.99 on 29 December 2026. Worth knowing: Cleveland no longer lists any driver in its own catalogue, so this is remaining retail stock rather than a current line.',
     price: '~$299',
     priceNote: 'Previous-year models drop 30-40% when new models release each January.',
     label: 'Check Price at Amazon →',
@@ -5780,16 +5784,16 @@ export const AFFILIATE: Record<string, {
     // Replaced callaway-rogue-st-max in Sprint R2g. The Rogue ST Max has no right-handed
     // regular-flex listing under $300 left on Amazon — only a left-handed one and an LS
     // (low-spin, XStiff) at $350. Verified 2026-09-12: B0GR1FGV4J, Hand Orientation Right,
-    // 12 degrees, Aldila Ascent Regular, $299.95, in stock.
+    // 12 degrees, Aldila Ascent Regular, in stock. Re-read on Tour Edge\u2019s own
+    // site 2026-12-29: $299.99 REGULAR price (the earlier $299.95 was slightly off).
     url: 'https://www.amazon.com/dp/B0GR1FGV4J?tag=cubicalgolfer-20',
     verifiedOn: '2026-09-12',
     program: 'amazon',
     retailer: 'Amazon',
-    price: '~$300',
-    priceNote: 'Driver prices drop 30-40% when the next model lands each January.',
+    price: '$299.99',
+    priceNote: 'Read on Tour Edge\u2019s own site on 29 December 2026: $299.99 REGULAR price, not a sale. The only driver on this page whose normal price is genuinely under $300 \u2014 Tour Edge\u2019s whole driver line tops out at $499.99, so Hot Launch is a value tier rather than a markdown.',
     label: 'Check Price at Amazon \u2192',
     imgSrc: '/images/products/tour-edge-hot-launch-max-driver.webp',
-    imgAlt: 'Tour Edge Hot Launch Max Driver',
     imgAlt: 'Tour Edge Hot Launch Max driver',
     benefits: [
       '12-degree loft is the highest-launch spec in its price band',

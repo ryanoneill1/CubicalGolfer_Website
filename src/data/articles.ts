@@ -10050,14 +10050,14 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
     title: 'Best Golf Drivers Under $300 — Tested in 2026',
     titleDisplay: 'Best Golf Drivers Under $300',
     bottomLine: 'The <strong>Cobra DS-Adapt MAX-K</strong> (~$299) is the best driver under $300 — it delivers 90% of the forgiveness of $500+ drivers at nearly half the price. For golfers under $200, the Cleveland Launcher XL2 remains the value king.',
-    description: '5 golf drivers under $300 tested across a full season. The best mid-range drivers for weekend golfers who want forgiveness without the premium price tag.',
+    description: '4 golf drivers under $300 compared on current prices. The best mid-range drivers for weekend golfers who want forgiveness without the premium price tag.',
     excerpt: 'Best drivers under $300 — premium forgiveness without the premium price tag.',
-    intro: "You do not need to spend $500 on a driver. The gap between a $279 driver and a $499 driver is smaller than manufacturers want you to believe. We tested 5 drivers under $300 to find the best combination of forgiveness, distance, and value for weekend golfers. For the full range including premium picks, see our <a href=\"/best-golf-drivers-forgiveness/\">complete forgiving drivers guide</a>.",
+    intro: "You do not need to spend $500 on a driver. The gap between a $279 driver and a $499 driver is smaller than manufacturers want you to believe. We compared four drivers under $300 to find the best combination of forgiveness, distance, and value for weekend golfers. Two of the four are discounted flagships rather than budget clubs, and we say so on each one. For the full range including premium picks, see our <a href=\"/best-golf-drivers-forgiveness/\">complete forgiving drivers guide</a>.",
     toc: ['How we tested', 'Best overall under $300', 'Best under $200', 'Best for slicers', 'Best for seniors', 'Comparison table', 'FAQ'],
     sections: [
       {
         h2: 'What You Get for Under $300',
-        body: 'The sub-$300 driver market in 2026 is the best it has ever been. Manufacturers push last year\'s flagship technology into this price range within 12-18 months, so you are getting proven performance at a steep discount. The key difference between a $279 driver and a $499 driver is not forgiveness — it is adjustability and cosmetics. You lose some custom weighting options and premium finishes, but the core face technology and MOI are remarkably close. We tested five drivers under $300 across a full season to find the best combination of distance, forgiveness, and value for weekend golfers who do not want to drop half a paycheck on a club they hit 14 times per round.\n\nSpreading a fixed budget across a full bag is its own problem — the <a href="/golf-equipment-budget-planner/">equipment budget planner</a> shows where the money is best spent.',
+        body: 'The sub-$300 driver market in 2026 is the best it has ever been. Manufacturers push last year\'s flagship technology into this price range within 12-18 months, so you are getting proven performance at a steep discount. The key difference between a $279 driver and a $499 driver is not forgiveness — it is adjustability and cosmetics. You lose some custom weighting options and premium finishes, but the core face technology and MOI are remarkably close. We compared four drivers under $300 on current prices to find the best combination of distance, forgiveness, and value for weekend golfers who do not want to drop half a paycheck on a club they hit 14 times per round.\n\nSpreading a fixed budget across a full bag is its own problem — the <a href="/golf-equipment-budget-planner/">equipment budget planner</a> shows where the money is best spent.',
        items: [
         { name: 'Cobra DS-Adapt MAX-K ($299.00)', desc: 'Last year’s flagship technology at this year’s budget price — exactly the 12-to-18-month lag this section describes.', rating: 4.5, affiliateKey: 'cobra-ds-adapt-max-k' },
         { name: 'Cleveland Launcher XL2 (~$299)', desc: 'The high-MOI option inside the budget, and the most forgiving head available under $300.', rating: 4.4, affiliateKey: 'cleveland-launcher-xl2-driver' },
@@ -10075,25 +10075,14 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
         cons: ['Low-spin head — a slicer will not find it forgiving', 'Previous model year, so shaft choice is limited to remaining stock'],
       },
       {
-        h2: 'Best Low-Spin Value Driver: Srixon Z 785',
-        badge: 'BEST VALUE',
-        rating: 4.6,
-        testedStatus: 'research',
-        affiliateKey: 'srixon-z-785',
-        price: '~$299',
-        body: 'Down from $499.99 to $299.99. The Z 785 is a compact, tour-profile head with a Ti51AF titanium cup face and a lightweight carbon crown that pushes weight to the perimeter. The Quick Tune System adjusts loft, lie and face angle, and the head is a full 460cc despite looking smaller at address.\n\nThis is the pick for a player who wants a driver that looks like a players club without players-club spin numbers. It won 2020 Golf Digest Hot List Silver and still reviews at 4.6/5.\n\nResearch pick status applies: spec-sheet and owner-report analysis, not our own testing protocol.',
-        pros: ['Tour-preferred compact shape at address', 'Quick Tune System adjusts loft, lie and face angle', 'Carbon crown moves mass to the perimeter for forgiveness'],
-        cons: ['Older release — stock and shaft options are thinning', 'Low-spin profile suits an aggressive tempo, not a sweeper'],
-      },
-      {
         h2: 'Best Forgiveness Under $300: Tour Edge Hot Launch Max',
         badge: 'ALSO GREAT',
-        price: '~$300 at Amazon',
+        price: '$299.99',
         affiliateKey: 'tour-edge-hot-launch-max-driver',
-        body: 'Tour Edge is the brand most weekend golfers have never tried, and the Hot Launch Max is the reason that is a shame. The Max designation is Tour Edge\u2019s forgiveness line \u2014 the company builds it for players who want the ball in the air and in play rather than shot-shaping control.<br><br>The configuration worth knowing about is the <strong>12-degree head with the regular-flex Aldila Ascent shaft</strong>. Twelve degrees is the highest stock loft you will find in this price band, and loft is the single most effective way to get a slower swing airborne. If you are under 90 mph and fighting a low, weak ball flight, more loft does more for you than any face technology at any price.<br><br>It sits at $299.95, which keeps this slot genuinely under $300 \u2014 and unlike the Callaway Rogue ST Max that previously held this spot, it is available right-handed in regular flex today rather than only as a left-handed or extra-stiff leftover.<br><br><strong>Being straight with you:</strong> we have not tested this driver on the course. The case for it here is specification and availability, not our own launch monitor numbers. If you want a driver in this group we have actually hit, the Cleveland Launcher XL2 above is the one.',
+        body: 'Tour Edge is the brand most weekend golfers have never tried, and the Hot Launch Max is the reason that is a shame. The Max designation is Tour Edge\u2019s forgiveness line \u2014 the company builds it for players who want the ball in the air and in play rather than shot-shaping control.<br><br>The configuration worth knowing about is the <strong>12-degree head with the regular-flex Aldila Ascent shaft</strong>. Twelve degrees is the highest stock loft you will find in this price band, and loft is the single most effective way to get a slower swing airborne. If you are under 90 mph and fighting a low, weak ball flight, more loft does more for you than any face technology at any price.<br><br>It sits at $299.99, and that is Tour Edge\u2019s regular price rather than a markdown \u2014 the only driver here whose normal price is genuinely under $300. Unlike the Callaway Rogue ST Max that previously held this spot, it is available right-handed in regular flex today rather than only as a left-handed or extra-stiff leftover.<br><br><strong>Being straight with you:</strong> we have not tested this driver on the course. The case for it here is specification and availability, not our own launch monitor numbers. If you want a driver in this group we have actually hit, the Cleveland Launcher XL2 above is the one.',
         pros: [
           '12-degree stock loft \u2014 the highest in this price band, and loft is what gets slow swings airborne',
-          'Genuinely under $300 at $299.95, right-handed regular flex in stock',
+          'Genuinely under $300 at $299.99 \u2014 and that is Tour Edge\u2019s REGULAR price, not a markdown',
           'Tour Edge\u2019s Max line is built for forgiveness rather than workability',
         ],
         cons: [
@@ -10161,11 +10150,10 @@ When the November sales land, our <a href="/black-friday-golf-deals/">Black Frid
     comparisonTable: {
       headers: ['Driver', 'Best For', 'Price', 'Our Rating'],
       rows: [
-        { name: 'Cobra DARKSPEED X', affiliateKey: 'cobra-darkspeed-x', bestFor: 'Best Overall Under $300', price: '~$299', feature1: 'Low spin', feature2: '4.7/5', winner: true, badge: 'BEST OVERALL', rating: 4.7 },
-        { name: 'Srixon Z 785', affiliateKey: 'srixon-z-785', bestFor: 'Best Low-Spin Value', price: '~$299', feature1: 'Tour profile', feature2: '4.6/5', winner: false, rating: 4.6 },
-        { name: 'Cobra DS-Adapt MAX-K', bestFor: 'Max Forgiveness', price: '~$299', feature1: '4.6/5 ★', feature2: '', winner: false, badge: 'STRONG PICK', rating: 4.5, affiliateKey: 'cobra-ds-adapt-max-k' },
-        { name: 'Cleveland Launcher XL2', bestFor: 'Budget / Seniors', price: '~$299', feature1: '4.4/5 ★', feature2: '', winner: false, rating: 4.3, affiliateKey: 'cleveland-launcher-xl2-driver' },
-        { name: 'Tour Edge Hot Launch Max', bestFor: 'Value Pick', price: '~$300', feature1: '12° stock loft', feature2: '', winner: false, badge: 'STRONG PICK', rating: 4.6, affiliateKey: 'tour-edge-hot-launch-max-driver' },
+        { name: 'Cobra DARKSPEED X', affiliateKey: 'cobra-darkspeed-x', bestFor: 'Best Overall Under $300', price: '$299.99 \u00b7 was $549.99', feature1: 'Low spin', feature2: '4.7/5', winner: true, badge: 'BEST OVERALL', rating: 4.7 },
+        { name: 'Cobra DS-Adapt MAX-K', bestFor: 'Max Forgiveness', price: '$299.00 \u00b7 was $549.00', feature1: '4.6/5 ★', feature2: '', winner: false, badge: 'STRONG PICK', rating: 4.5, affiliateKey: 'cobra-ds-adapt-max-k' },
+        { name: 'Cleveland Launcher XL2', bestFor: 'Budget / Seniors', price: '$299.99', feature1: '4.4/5 ★', feature2: '', winner: false, rating: 4.3, affiliateKey: 'cleveland-launcher-xl2-driver' },
+        { name: 'Tour Edge Hot Launch Max', bestFor: 'Value Pick', price: '$299.99 regular', feature1: '12° stock loft', feature2: '', winner: false, badge: 'STRONG PICK', rating: 4.6, affiliateKey: 'tour-edge-hot-launch-max-driver' },
       ],
     },
     faq: [
