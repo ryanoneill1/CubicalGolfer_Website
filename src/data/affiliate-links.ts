@@ -2028,7 +2028,7 @@ export const AFFILIATE: Record<string, {
   // was a truncation of 'MAX Fast' all along. Search URL until the MAX Fast ASIN
   // is in hand — B0CJ3WQRCQ is the STANDARD set and must not be used here.
   'callaway-paradym-ai-smoke-max-irons': {
-    url: 'https://www.amazon.com/s?k=Callaway%20Paradym%20Ai%20Smoke%20MAX%20Fast%20Irons&linkCode=ll2&tag=cubicalgolfer-20&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/dp/B0CJW54VDQ?linkCode=ll1&tag=cubicalgolfer-20&language=en_US&ref_=as_li_ss_tl',
     usedUrl: 'https://www.awin1.com/cread.php?awinmid=95935&awinaffid=3205622&ued=https%3A%2F%2Fwww.2ndswing.com%2Fcatalogsearch%2Fresult%2F%3Fq%3DCallaway%2BParadym%2BAi%2BSmoke%2BMax%2BIrons',
     program: 'amazon',
     golfGalaxyUrl: 'https://www.tkqlhce.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DCallaway%2520Paradym%2520AI%2520Smoke%2520Max%2520Irons%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
@@ -3443,7 +3443,7 @@ export const AFFILIATE: Record<string, {
 
   // ── New: gift guides + junior golf ────────────────────────────────────────
   'callaway-xj-junior-set': {
-    url: 'https://www.amazon.com/s?k=Callaway%20XJ%20Junior%20Set&crid=34FFNM49JMUWP&sprefix=callaway-xj-junior-set%2Caps%2C228&linkCode=ll2&tag=cubicalgolfer-20&linkId=a51a505ea395f371acb4367f21a849c7&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/dp/B0FH5W21KP?linkCode=ll1&tag=cubicalgolfer-20&language=en_US&ref_=as_li_ss_tl',
     verifiedOn: '2026-09-17',
     program: 'amazon',
     golfGalaxyUrl: 'https://www.dpbolvw.net/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DCallaway%2520XJ%2520Junior%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
@@ -3477,7 +3477,7 @@ export const AFFILIATE: Record<string, {
     ],
   },
   'taylormade-team-tm-junior': {
-    url: 'https://www.amazon.com/s?k=TaylorMade%20Team%20TM%20Junior&crid=1XV7QEXEITCL1&sprefix=taylormade-team-tm-junior%2Caps%2C197&linkCode=ll2&tag=cubicalgolfer-20&linkId=da82011f67d7a798838a2728ffabc031&language=en_US&ref_=as_li_ss_tl',
+    url: 'https://www.amazon.com/dp/B0CX3JBX2C?linkCode=ll1&tag=cubicalgolfer-20&language=en_US&ref_=as_li_ss_tl',
     verifiedOn: '2026-09-17',
     program: 'amazon',
     golfGalaxyUrl: 'https://www.anrdoezrs.net/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3Fcjdata%3DMXxOfDB8WXww%26searchTerm%3DTaylorMade%2520Team%2520TM%2520Junior%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
@@ -3796,9 +3796,10 @@ export const AFFILIATE: Record<string, {
     url: 'https://www.anrdoezrs.net/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DLAB%2520Golf%2520DF3i%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     program: 'golfgalaxy',
     retailer: 'Golf Galaxy',
-    price: '~$469',
+    price: '~$499',
+    verifiedOn: '2026-12-30',
     primaryRetailer: 'direct',
-    priceNote: 'Putter prices are stable. Used/like-new saves 25% with no performance loss.',
+    priceNote: 'L.A.B. launched the DF3i in January 2026 at \$499 for the stock model, and it was \$499.00 at Golf Discount on 30 December 2026. Budget \$499. Golf Galaxy\u2019s price for the same putter can differ.',
     label: 'Check Price at Golf Galaxy →',
     imgSrc: '/images/products/lab-golf-df3i.webp',
     imgAlt: 'LAB Golf DF3i putter',
@@ -3830,8 +3831,9 @@ export const AFFILIATE: Record<string, {
     program: 'golfgalaxy',
     retailer: 'Golf Galaxy',
     price: '~$449',
+    verifiedOn: '2026-12-30',
     primaryRetailer: 'direct',
-    priceNote: 'Putter prices are stable. Used/like-new saves 25% with no performance loss.',
+    priceNote: '\$399.00 at Fairway Jockey on 30 December 2026, marked down from the \$449 list that Scheels and other retailers still show. \$449 is the figure to budget for if the markdown ends.',
     label: 'Check Price at Golf Galaxy →',
     imgSrc: '/images/products/lab-golf-oz1.webp',
     imgAlt: 'LAB Golf OZ1 putter',
@@ -5354,7 +5356,7 @@ export const AFFILIATE: Record<string, {
     ],
   },
   'cobra-aerojet-max-irons': {
-    url: 'https://www.amazon.com/s?k=Cobra+Aerojet+Max+Irons&tag=cubicalgolfer-20',
+    url: 'https://www.amazon.com/dp/B0BJ4XVRRD?linkCode=ll1&tag=cubicalgolfer-20&language=en_US&ref_=as_li_ss_tl',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DCobra%2520Aerojet%2520Max%2520Irons%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     program: 'amazon',
     retailer: 'Amazon',
