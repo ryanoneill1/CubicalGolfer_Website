@@ -38,21 +38,36 @@ const W = 1000, H = 1500;
 const HEAD_H = 268, FOOT_H = 136;
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-interface Pin { src: string; out: string; line1: string; line2: string; kicker: string; url: string }
+interface Pin { src: string; out: string; line1: string; line2: string; kicker: string; url: string; campaign: string }
+
+// ── Why a destination URL lives here ──────────────────────────────────────
+// `url` above is only DRAWN on the image as footer text. The address a pin
+// actually opens is typed into Pinterest by hand at publish time, so this
+// script cannot enforce it. What it CAN do is print the exact tagged string to
+// copy, so the campaign tag is never mistyped or quietly dropped.
+//
+// Without these parameters Pinterest traffic arrives in GA4 indistinguishable
+// from organic search, which is the state the site was in until Dec 2026: the
+// channel could not be measured at all, so "is Pinterest worth it" had no
+// answerable form. utm_medium is 'organic' deliberately — these are unpaid
+// pins, and calling them anything else corrupts the paid/unpaid split.
+const UTM = (campaign: string) =>
+  `?utm_source=pinterest&utm_medium=organic&utm_campaign=${campaign}`;
+const destOf = (p: Pin) => `https://www.${p.url}${UTM(p.campaign)}`;
 
 const PINS: Pin[] = [
   { src: 'golf-ball-compression-chart-2026.webp', out: 'golf-ball-compression-chart-pin.webp',
     kicker: 'FREE REFERENCE CHART', line1: 'Golf Ball', line2: 'Compression Chart',
-    url: 'cubicalgolfer.com/golf-ball-compression-chart/' },
+    url: 'cubicalgolfer.com/golf-ball-compression-chart/', campaign: 'ball_compression_chart' },
   { src: 'golf-club-distance-chart-2026-full.webp', out: 'golf-club-distance-chart-pin.webp',
     kicker: 'FREE REFERENCE CHART', line1: 'Golf Club', line2: 'Distance Chart',
-    url: 'cubicalgolfer.com/golf-club-distance-chart/' },
+    url: 'cubicalgolfer.com/golf-club-distance-chart/', campaign: 'club_distance_chart' },
   { src: 'golf-swing-speed-chart-2026-full.webp', out: 'golf-swing-speed-chart-pin.webp',
     kicker: 'FREE REFERENCE CHART', line1: 'Swing Speed', line2: 'to Distance Chart',
-    url: 'cubicalgolfer.com/golf-swing-speed-chart/' },
+    url: 'cubicalgolfer.com/golf-swing-speed-chart/', campaign: 'swing_speed_chart' },
   { src: 'average-golf-handicap-by-age-2026.webp', out: 'average-golf-handicap-pin.webp',
     kicker: 'FREE REFERENCE CHART', line1: 'Average Handicap', line2: 'by Age and Gender',
-    url: 'cubicalgolfer.com/average-golf-handicap/' },
+    url: 'cubicalgolfer.com/average-golf-handicap/', campaign: 'average_handicap' },
 ];
 
 function chrome(p: Pin): Buffer {
@@ -102,4 +117,21 @@ for (const p of PINS) {
   made++;
 }
 if (made !== PINS.length) { console.error('FAIL: not every pin was written'); process.exit(1); }
+// Every pin must carry a unique, well-formed campaign tag. A duplicate tag
+// would merge two pins into one GA4 row and silently destroy the comparison
+// the tagging exists to make.
+{
+  const seen = new Set<string>();
+  for (const p of PINS) {
+    const d = destOf(p);
+    if (!/^https:\/\/www\.cubicalgolfer\.com\//.test(d)) { console.error(`FAIL: ${p.out} destination is not a cubicalgolfer.com page: ${d}`); process.exit(1); }
+    for (const need of ['utm_source=pinterest', 'utm_medium=organic', 'utm_campaign=']) {
+      if (!d.includes(need)) { console.error(`FAIL: ${p.out} destination is missing ${need}`); process.exit(1); }
+    }
+    if (!p.campaign || seen.has(p.campaign)) { console.error(`FAIL: ${p.out} has a missing or duplicate campaign tag: '${p.campaign}'`); process.exit(1); }
+    seen.add(p.campaign);
+  }
+}
 console.log(`\u2705 Pinterest pins: ${made} pin(s) at ${W}x${H} (2:3), all under 300KB, every link a cubicalgolfer.com page.`);
+console.log('   Paste these as the pin destinations (the image footer shows the bare URL by design):');
+for (const p of PINS) console.log(`     ${p.out.padEnd(40)} ${destOf(p)}`);
