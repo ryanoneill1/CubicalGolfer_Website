@@ -4159,6 +4159,7 @@ export const AFFILIATE: Record<string, {
   },
   'cobra-ds-adapt-x-driver': {
     url: 'https://www.amazon.com/dp/B0DC7Y2JHW?linkCode=ll1&tag=cubicalgolfer-20&language=en_US&ref_=as_li_ss_tl',
+    usedUrl: 'https://www.awin1.com/cread.php?awinmid=95935&awinaffid=3205622&ued=https%3A%2F%2Fwww.2ndswing.com%2Fcatalogsearch%2Fresult%2F%3Fq%3DCobra%2BDS-Adapt%2BX%2Bdriver',
     verifiedOn: '2026-08-27',
     program: 'amazon',
     retailer: 'Amazon',
