@@ -12,6 +12,7 @@ import type { ComparisonProduct } from '../../lib/schema';
 import { getAffiliateLink, AFFILIATE } from '../../data/affiliate-links';
 import { productName, PRODUCT_DISPLAY } from '../../data/product-names';
 import { getProductImage } from '../../lib/image-map';
+import { retailerName, retailerOf } from '../../lib/retailer';
 import { AUTHOR_PROFILE } from '../../data/author';
 import type { Comparison } from '../../data/types';
 import { compareHref } from '../../lib/sitemap-utils';
@@ -334,7 +335,14 @@ import Icon from '../../components/Icon.astro';
               <a href={(affA as any).golfGalaxyUrl} class="btn-buy-affiliate btn-buy-gg" target="_blank"
                 rel="nofollow noopener sponsored"
                 style="background:#fff;color:#1E3A28;border:2px solid #1E3A28;margin-top:8px;font-size:13px;">
-                <span class="btn-buy-cta">Check Price at {(affA as any).golfGalaxyUrl?.includes('amazon') ? 'Amazon' : (affA as any).golfGalaxyUrl?.includes('playbetter') ? 'PlayBetter' : 'Golf Galaxy'} →</span>
+                <span class="btn-buy-cta">Check Price at {retailerName((affA as any).golfGalaxyUrl)} →</span>
+              </a>
+            )}
+            {(affA as any).usedUrl && (
+              <a href={(affA as any).usedUrl} class="btn-buy-affiliate btn-buy-used" target="_blank"
+                rel="nofollow noopener sponsored"
+                data-outbound={retailerOf((affA as any).usedUrl)} data-aff-name={nameA}>
+                <span class="btn-buy-cta">See Used at 2nd Swing →</span>
               </a>
             )}
             {priceCheckedLabel((affA as any).verifiedOn) && <span class="compare-buy-urgency">Price checked {priceCheckedLabel((affA as any).verifiedOn)}</span>}
@@ -356,7 +364,14 @@ import Icon from '../../components/Icon.astro';
               <a href={(affB as any).golfGalaxyUrl} class="btn-buy-affiliate btn-buy-gg" target="_blank"
                 rel="nofollow noopener sponsored"
                 style="background:#fff;color:#1E3A28;border:2px solid #1E3A28;margin-top:8px;font-size:13px;">
-                <span class="btn-buy-cta">Check Price at {(affB as any).golfGalaxyUrl?.includes('amazon') ? 'Amazon' : (affB as any).golfGalaxyUrl?.includes('playbetter') ? 'PlayBetter' : 'Golf Galaxy'} →</span>
+                <span class="btn-buy-cta">Check Price at {retailerName((affB as any).golfGalaxyUrl)} →</span>
+              </a>
+            )}
+            {(affB as any).usedUrl && (
+              <a href={(affB as any).usedUrl} class="btn-buy-affiliate btn-buy-used" target="_blank"
+                rel="nofollow noopener sponsored"
+                data-outbound={retailerOf((affB as any).usedUrl)} data-aff-name={nameB}>
+                <span class="btn-buy-cta">See Used at 2nd Swing →</span>
               </a>
             )}
             {priceCheckedLabel((affB as any).verifiedOn) && <span class="compare-buy-urgency">Price checked {priceCheckedLabel((affB as any).verifiedOn)}</span>}
@@ -381,7 +396,7 @@ import Icon from '../../components/Icon.astro';
         <a href={(winnerAff as any).golfGalaxyUrl} class="btn-buy-affiliate btn-buy-gg"
           target="_blank" rel="nofollow noopener sponsored"
           style="background:#fff;color:#1E3A28;border:2px solid #1E3A28;margin-top:8px;font-size:13px;">
-          <span class="btn-buy-cta">Check Price at {(winnerAff as any)?.golfGalaxyUrl?.includes('amazon') ? 'Amazon' : (winnerAff as any)?.golfGalaxyUrl?.includes('playbetter') ? 'PlayBetter' : 'Golf Galaxy'} →</span>
+          <span class="btn-buy-cta">Check Price at {retailerName((winnerAff as any)?.golfGalaxyUrl)} →</span>
         </a>
       )}
     </div>

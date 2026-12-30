@@ -983,6 +983,14 @@ footer { background: var(--text); padding: 56px clamp(1.5rem,5vw,4rem) 32px; }
   border: none; cursor: pointer;
 }
 .btn-buy-affiliate:hover { background: var(--gold-dark); transform: translateY(-1px); }
+/* Used-market line on a comparison card. The quietest of the three buy paths:
+   a used club is an alternative worth knowing about, not a competing CTA, and
+   it is never promoted to primary because condition and spec vary per unit. */
+.btn-buy-used {
+  background: #fff; color: #4a5a50; border: 1px solid #c3cfc7;
+  margin-top: 8px; font-size: 13px;
+}
+.btn-buy-used:hover { background: #f5f8f6; border-color: #1E3A28; }
 .btn-buy-price {
   font-size: 18px; font-weight: 800; color: var(--text); white-space: nowrap;
 }

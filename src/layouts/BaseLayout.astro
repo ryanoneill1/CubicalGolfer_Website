@@ -460,7 +460,11 @@ import Icon from '../components/Icon.astro';
         'tkqlhce.com': 'golfgalaxy',
         'anrdoezrs.net': 'golfgalaxy',
         'kqzyfj.com': 'golfgalaxy',
-        'dpbolvw.net': 'golfgalaxy'
+        'dpbolvw.net': 'golfgalaxy',
+        // Awin redirector — 2nd Swing. Every 2nd Swing link we ship also
+        // carries data-outbound, which wins over this map; this entry is the
+        // safety net for any future link that forgets the attribute.
+        'awin1.com': '2ndswing'
       };
 
       // Generic button text ("Check price →") tells us nothing about which
