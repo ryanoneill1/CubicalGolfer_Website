@@ -202,7 +202,7 @@ export const AFFILIATE: Record<string, {
       ],
   },
 
-  // B3: the base Mevo — distinct from the ~$1,839 Mevo+. The "Most Portable" slot
+  // B3: the base Mevo — distinct from the $1,099 Mevo+. The "Most Portable" slot
   // on /best-golf-launch-monitors-2026/ was headed "Mevo" but linked the Mevo+.
   'flightscope-mevo': {
     imgSrc: '/images/products/flightscope-mevo.webp',
@@ -4782,9 +4782,9 @@ export const AFFILIATE: Record<string, {
     // Labelled explicitly so the button cannot read as 'same product, other shop'.
     golfGalaxyLabel: 'Newer Mevo Gen2 at PlayBetter ($1,299) →',
     retailer: 'Amazon',
-    price: '~$1,839',
+    price: '$1,099',
     primaryRetailer: 'direct',
-    priceNote: '$1,839 at Amazon, checked 3 September 2026, down from $2,199 earlier in the year. PlayBetter no longer stocks the Mevo+ — their current FlightScope monitor is the newer Mevo Gen2 at $1,299.',
+    priceNote: '$1,099 on FlightScope\u2019s own site, read 30 December 2026, cut from a $2,299 list. FlightScope describe the Mevo+ as being in its final sales phase with limited stock and offer a trade-in to the newer Mevo Gen2, so this is end-of-line pricing rather than a seasonal sale. It ships owning 12 E6 Connect courses on iOS and PC with nothing to renew. PlayBetter no longer stocks it \u2014 their current FlightScope monitor is the Mevo Gen2 at $1,299.',
     label: 'Check Price at Amazon →',
     imgSrc: '/images/products/flightscope-mevo-plus.webp',
     imgAlt: 'Flightscope Mevo+ launch monitor',
