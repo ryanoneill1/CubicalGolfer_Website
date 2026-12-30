@@ -230,6 +230,12 @@ export interface AffiliateLink {
   imgSrc?:  string;
   imgAlt?:  string;
   golfGalaxyUrl?: string; // Alternative retailer link
+  // A USED-market link, kept separate from golfGalaxyUrl on purpose. The
+  // secondary slot above already carries new-stock partners and has swap logic
+  // that can promote it to primary; a used listing must never be promoted that
+  // way, because condition and configuration vary per unit. This renders as its
+  // own third line and is never swapped.
+  usedUrl?: string;
   benefits?: string[];
   primaryRetailer?: 'direct' | 'amazon'; // Which button renders first
 }

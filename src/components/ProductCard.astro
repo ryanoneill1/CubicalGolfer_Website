@@ -27,6 +27,8 @@ interface Props {
   verdict?: string;
   whoFor?: string;
   golfGalaxyUrl?: string;
+  /** Used-market search link (2nd Swing). Own line, never promoted. */
+  usedUrl?: string;
   golfGalaxyLabel?: string;
   priceNote?: string;
   /** True when this entry earns nothing (program: 'direct'). Suppresses the
@@ -50,7 +52,7 @@ const {
   label = 'Check Today\'s Price',
   imgSrc, imgAlt, badge, benefits, description,
   emoji = '🏌️', winner = false,
-  verdict, whoFor, golfGalaxyUrl = '', golfGalaxyLabel = '', priceNote = '', unmonetised = false,
+  verdict, whoFor, golfGalaxyUrl = '', golfGalaxyLabel = '', usedUrl = '', priceNote = '', unmonetised = false,
   verifiedOn,
   handsOn,
 } = Astro.props;
@@ -143,6 +145,14 @@ import Icon from './Icon.astro';
     );
   })()}
 
+  {usedUrl && (
+    <a href={usedUrl} class="product-card__cta product-card__cta--used"
+       target="_blank" rel="nofollow noopener sponsored" data-outbound="2ndswing" data-aff-name={name}
+       aria-label={`See used ${name} at 2nd Swing`}>
+      <span class="product-card__cta-text">See Used at 2nd Swing ↗</span>
+    </a>
+  )}
+
 </div>
 
 <style>
@@ -203,7 +213,7 @@ import Icon from './Icon.astro';
   font-weight: 600;
   color: var(--green, #1E3A28);
   background: rgba(30, 58, 40, 0.08);
-  border-radius: var(--r1, 4px);
+  border-radius: var(--r1);
   padding: 2px 8px;
   margin: 0 0 4px;
 }
@@ -214,4 +224,10 @@ import Icon from './Icon.astro';
   margin-top: 0; padding: 12px 20px; font-size: 16px;
 }
 .product-card__cta--gg:hover { background: #f0f7f2; }
+/* Quietest of the three buy lines — see AffiliateCTA for the rationale. */
+.product-card__cta--used {
+  background: #fff; color: #4a5a50; border: 1px solid #c3cfc7;
+  margin-top: 0; padding: 12px 20px; font-size: 15px; font-weight: 600;
+}
+.product-card__cta--used:hover { background: #f5f8f6; border-color: #1E3A28; }
 </style>

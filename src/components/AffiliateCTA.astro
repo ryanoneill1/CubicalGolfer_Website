@@ -28,6 +28,11 @@ interface Props {
   isWinner?: boolean;
   golfGalaxyUrl?: string;
   golfGalaxyLabel?: string;
+  /** Used-market search link (2nd Swing via Awin). Rendered as its own third
+   *  line and NEVER promoted into the primary slot: a used club varies by
+   *  condition, flex and loft, so it is an alternative to consider rather than
+   *  a substitute for the new-stock buy path. */
+  usedUrl?: string;
   primaryRetailer?: 'direct' | 'amazon';
 }
 
@@ -45,6 +50,7 @@ const {
   isWinner = false,
   golfGalaxyUrl = '',
   golfGalaxyLabel = '',
+  usedUrl = '',
   primaryRetailer,
   unmonetised = false,
 } = Astro.props;
@@ -123,6 +129,19 @@ import Icon from './Icon.astro';
     </a>
     );
   })()}
+  {usedUrl && (
+    <a
+      href={usedUrl}
+      class="aff-cta__btn aff-cta__btn--used"
+      data-outbound="2ndswing"
+      target="_blank"
+      rel="nofollow noopener sponsored"
+      aria-label={`See used ${name} at 2nd Swing`}
+      data-aff-name={name}
+    >
+      <span class="aff-cta__btn-text">See Used at 2nd Swing →</span>
+    </a>
+  )}
   {dateLabel && <p class="aff-cta__meta">{dateLabel}</p>}
   {/* Sprint 176 — the per-CTA disclosure line is gone.
       It rendered under EVERY affiliate button: 656 instances across 214 pages,
@@ -191,6 +210,19 @@ import Icon from './Icon.astro';
   background: #f0f7f2 !important;
 }
 .aff-cta__btn--gg .aff-cta__btn-text { font-size: 16px; font-weight: 700; }
+/* Used-market line. Deliberately the quietest of the three: it is an
+   alternative worth knowing about, not a competing buy button. */
+.aff-cta__btn--used {
+  background: #fff !important;
+  color: #4a5a50 !important;
+  border: 1px solid #c3cfc7;
+  padding: 12px 24px;
+}
+.aff-cta__btn--used:hover {
+  background: #f5f8f6 !important;
+  border-color: #1E3A28;
+}
+.aff-cta__btn--used .aff-cta__btn-text { font-size: 15px; font-weight: 600; }
 .aff-cta__btn-text { font-size: 16px; font-weight: 800; line-height: 1.3; }
 
 /* Meta line */

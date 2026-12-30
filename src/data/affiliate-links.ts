@@ -33,6 +33,11 @@ export const AFFILIATE: Record<string, {
   imgAlt?: string;
   golfGalaxyUrl?: string;
   golfGalaxyLabel?: string;
+  // 2nd Swing used-market search link (Awin, merchant 95935). Deliberately a
+  // SEARCH rather than a listing: a used club exists in many conditions, flexes
+  // and lofts, and a single listing dies the moment that unit sells. The search
+  // lands the reader on every example of that model 2nd Swing currently holds.
+  usedUrl?: string;
   // ISO date this entry's price and link were last confirmed against the LIVE
   // retailer page by eye. Verification dates used to live as prose inside
   // priceNote, which meant nothing could compute staleness — so every sweep
@@ -139,13 +144,14 @@ export const AFFILIATE: Record<string, {
     heroVerdictLine: 'Discontinued in 2019 and sold used only \u2014 a tour-profile, low-spin head for well under half its original price.',
     heroWhoFor: 'Players with an aggressive tempo who want low spin and a compact look at address, and who are happy buying used.',
     url: 'https://www.tkqlhce.com/click-101736949-17026083?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fp%2Fsrixon-z-785-driver-19clemz785drvrxxxdrv%2F19clemz785drvrxxxdrv',
+    usedUrl: 'https://www.awin1.com/cread.php?awinmid=95935&awinaffid=3205622&ued=https%3A%2F%2Fwww.2ndswing.com%2Fcatalogsearch%2Fresult%2F%3Fq%3DSrixon%2BZ%2B785%2BDriver',
     program: 'golfgalaxy',
     golfGalaxyUrl: 'https://www.amazon.com/s?k=srixon+z+785+driver&tag=cubicalgolfer-20',
     retailer: 'Golf Galaxy',
     price: '~$125 used',
     primaryRetailer: 'direct',
     verifiedOn: '2026-12-29',
-    priceNote: 'Discontinued. A 2018-19 release, and Golf Galaxy no longer keeps an active product page for it. Still sold used \u2014 2nd Swing listed several on 29 December 2026 between $119.99 and $129.99, against a $499.99 original price. We have no partnership with 2nd Swing, so a link there would earn us nothing.',
+    priceNote: 'Discontinued. A 2018-19 release, and Golf Galaxy no longer keeps an active product page for it. Still sold used \u2014 2nd Swing listed several on 29 December 2026 between $119.99 and $129.99, against a $499.99 original price. The used link below searches their current stock, because condition, flex and loft all change what you pay.',
     label: 'Check Price at Golf Galaxy →',
     imgSrc: '/images/products/Srixon_Z_785_Driver.webp',
     imgAlt: 'Srixon Z 785 Driver',
@@ -1876,6 +1882,7 @@ export const AFFILIATE: Record<string, {
   // Ping G430 Max Driver — search (shaft/loft variants)
   'ping-g430-max-driver': {
     url: 'https://www.dpbolvw.net/click-101736949-17026083?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fp%2Fping-g430-max-driver-22pngmg430mxdrltcdrv%2F22pngmg430mxdrltcdrv',
+    usedUrl: 'https://www.awin1.com/cread.php?awinmid=95935&awinaffid=3205622&ued=https%3A%2F%2Fwww.2ndswing.com%2Fcatalogsearch%2Fresult%2F%3Fq%3DPing%2BG430%2BMax%2BDriver',
     program: 'golfgalaxy',
     golfGalaxyUrl: 'https://www.amazon.com/s?k=Ping%20G430%20Max%20Driver&crid=1HU7Q4J68VJSR&sprefix=ping-g430-irons%2Caps%2C266&linkCode=ll2&tag=cubicalgolfer-20&linkId=851dc1f118c6e16c2e9e00068f21d081&language=en_US&ref_=as_li_ss_tl',
     retailer: 'Golf Galaxy',
@@ -2022,6 +2029,7 @@ export const AFFILIATE: Record<string, {
   // is in hand — B0CJ3WQRCQ is the STANDARD set and must not be used here.
   'callaway-paradym-ai-smoke-max-irons': {
     url: 'https://www.amazon.com/s?k=Callaway%20Paradym%20Ai%20Smoke%20MAX%20Fast%20Irons&linkCode=ll2&tag=cubicalgolfer-20&language=en_US&ref_=as_li_ss_tl',
+    usedUrl: 'https://www.awin1.com/cread.php?awinmid=95935&awinaffid=3205622&ued=https%3A%2F%2Fwww.2ndswing.com%2Fcatalogsearch%2Fresult%2F%3Fq%3DCallaway%2BParadym%2BAi%2BSmoke%2BMax%2BIrons',
     program: 'amazon',
     golfGalaxyUrl: 'https://www.tkqlhce.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DCallaway%2520Paradym%2520AI%2520Smoke%2520Max%2520Irons%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     retailer: 'Amazon',
@@ -2077,6 +2085,7 @@ export const AFFILIATE: Record<string, {
   // Ping G430 Irons — search (shaft variants)
   'ping-g430-irons': {
     url: 'https://www.dpbolvw.net/click-101736949-17026083?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fp%2Fping-g430-irons-22pngmg430gph4pwlirn%2F22pngmg430gph4pwlirn',
+    usedUrl: 'https://www.awin1.com/cread.php?awinmid=95935&awinaffid=3205622&ued=https%3A%2F%2Fwww.2ndswing.com%2Fcatalogsearch%2Fresult%2F%3Fq%3DPing%2BG430%2BIrons',
     program: 'golfgalaxy',
     retailer: 'Golf Galaxy',
     primaryRetailer: 'direct',
@@ -2781,6 +2790,7 @@ export const AFFILIATE: Record<string, {
   // ── PUTTERS ───────────────────────────────────────────────────────────────
   'odyssey-white-hot-og': {
     url: 'https://www.amazon.com/s?k=Odyssey+White+Hot+OG&crid=3TGMI16L8I0LH&sprefix=odyssey+white+hot+og%2Caps%2C239&linkCode=ll2&tag=cubicalgolfer-20&linkId=73469fdc4301706d071e948e5bbcef16&language=en_US&ref_=as_li_ss_tl',
+    usedUrl: 'https://www.awin1.com/cread.php?awinmid=95935&awinaffid=3205622&ued=https%3A%2F%2Fwww.2ndswing.com%2Fcatalogsearch%2Fresult%2F%3Fq%3DOdyssey%2BWhite%2BHot%2BOG',
     program: 'amazon',
     golfGalaxyUrl: 'https://www.anrdoezrs.net/click-101736949-17026083?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DOdyssey%2520White%2520Hot%2520OG%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26pageSize%3D48%26selectedStore%3D1521',
     retailer: 'Amazon', golfGalaxyLabel: 'Also at Golf Galaxy →',
@@ -2798,6 +2808,7 @@ export const AFFILIATE: Record<string, {
   },
   'scotty-cameron-phantom': {
     url: 'https://www.amazon.com/s?k=Scotty%20Cameron%20Phantom&crid=16726EA46FP7R&sprefix=rypstick-trainer%2Caps%2C243&linkCode=ll2&tag=cubicalgolfer-20&linkId=1464eccecd943e0623bab127841e999e&language=en_US&ref_=as_li_ss_tl',
+    usedUrl: 'https://www.awin1.com/cread.php?awinmid=95935&awinaffid=3205622&ued=https%3A%2F%2Fwww.2ndswing.com%2Fcatalogsearch%2Fresult%2F%3Fq%3DScotty%2BCameron%2BPhantom',
     program: 'amazon',
     golfGalaxyUrl: 'https://www.tkqlhce.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DScotty%2520Cameron%2520Phantom%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     retailer: 'Amazon', price: '~$399',
@@ -2829,6 +2840,7 @@ export const AFFILIATE: Record<string, {
   'taylormade-spider-tour': {
     verifiedOn: '2026-09-12',
     url: 'https://www.amazon.com/dp/B0D366DLTW?linkCode=ll1&tag=cubicalgolfer-20&language=en_US&ref_=as_li_ss_tl',
+    usedUrl: 'https://www.awin1.com/cread.php?awinmid=95935&awinaffid=3205622&ued=https%3A%2F%2Fwww.2ndswing.com%2Fcatalogsearch%2Fresult%2F%3Fq%3DTaylorMade%2BSpider%2BTour',
     program: 'amazon',
     golfGalaxyUrl: 'https://www.anrdoezrs.net/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DTaylorMade%2520Spider%2520Tour%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     retailer: 'Amazon', price: '~$350',
@@ -3644,6 +3656,7 @@ export const AFFILIATE: Record<string, {
   },
   'callaway-reva-driver': {
     url: 'https://www.amazon.com/s?k=Callaway%20Reva%20Driver&crid=2EXRQ37CMNGO4&sprefix=callaway-reva-driver%2Caps%2C260&linkCode=ll2&tag=cubicalgolfer-20&linkId=daac30540553e88cd0d623d76195f6c6&language=en_US&ref_=as_li_ss_tl',
+    usedUrl: 'https://www.awin1.com/cread.php?awinmid=95935&awinaffid=3205622&ued=https%3A%2F%2Fwww.2ndswing.com%2Fcatalogsearch%2Fresult%2F%3Fq%3DCallaway%2BReva%2BDriver',
     verifiedOn: '2026-09-03',
     program: 'amazon',
     golfGalaxyUrl: 'https://www.kqzyfj.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DCallaway%2520Reva%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
@@ -3928,6 +3941,7 @@ export const AFFILIATE: Record<string, {
   // ── New: Wedge cluster products ───────────────────────────────────────
   'vokey-sm10-52': {
     url: 'https://www.amazon.com/s?k=Vokey%20SM10%2052&crid=2K0IGHSTPKV0I&sprefix=vice-drive%2Caps%2C281&linkCode=ll2&tag=cubicalgolfer-20&linkId=8058d42dd8839d1af62fca8fe3ddef15&language=en_US&ref_=as_li_ss_tl',
+    usedUrl: 'https://www.awin1.com/cread.php?awinmid=95935&awinaffid=3205622&ued=https%3A%2F%2Fwww.2ndswing.com%2Fcatalogsearch%2Fresult%2F%3Fq%3DVokey%2BSM10',
     program: 'amazon',
     golfGalaxyUrl: 'https://www.anrdoezrs.net/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DVokey%2520SM10%2520Wedge%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     retailer: 'Amazon',
@@ -3975,6 +3989,7 @@ export const AFFILIATE: Record<string, {
   },
   'mizuno-t24-52': {
     url: 'https://www.amazon.com/s?k=Mizuno%20T24%2052&crid=185CU5VGFRRJ7&sprefix=mizuno-t24-52%2Caps%2C233&linkCode=ll2&tag=cubicalgolfer-20&linkId=d8f1b625a25719f3813b2abba76be970&language=en_US&ref_=as_li_ss_tl',
+    usedUrl: 'https://www.awin1.com/cread.php?awinmid=95935&awinaffid=3205622&ued=https%3A%2F%2Fwww.2ndswing.com%2Fcatalogsearch%2Fresult%2F%3Fq%3DMizuno%2BT24',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DMizuno%2520T24%252052%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     verifiedOn: '2026-09-17',
     program: 'amazon',
@@ -4109,6 +4124,7 @@ export const AFFILIATE: Record<string, {
   'callaway-big-bertha-b21-driver': {
     asin: 'B08BQDPPS9',
     url: 'https://www.amazon.com/Callaway-Bertha-Graphite-Regular-Degrees/dp/B08BQDPPS9?crid=IJS2IOANMCC5&dib_tag=se&keywords=Callaway%2BBig%2BBertha%2BB21%2BDriver&qid=1785683140&sprefix=callaway%2Bbig%2Bbertha%2Bb21%2Bdriver%2Caps%2C328&sr=8-1&linkCode=ll2&tag=cubicalgolfer-20&linkId=2f05dd5820757ea6bcffff91881eaf33&language=en_US&ref_=as_li_ss_tl',
+    usedUrl: 'https://www.awin1.com/cread.php?awinmid=95935&awinaffid=3205622&ued=https%3A%2F%2Fwww.2ndswing.com%2Fcatalogsearch%2Fresult%2F%3Fq%3DCallaway%2BBig%2BBertha%2BB21%2BDriver',
     program: 'amazon',
     retailer: 'Amazon',
     verifiedOn: '2026-09-10',
@@ -4187,6 +4203,7 @@ export const AFFILIATE: Record<string, {
   },
   'odyssey-stroke-lab': {
     url: 'https://www.anrdoezrs.net/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3Dodyssey%2520STROKE%2520LAB%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
+    usedUrl: 'https://www.awin1.com/cread.php?awinmid=95935&awinaffid=3205622&ued=https%3A%2F%2Fwww.2ndswing.com%2Fcatalogsearch%2Fresult%2F%3Fq%3DOdyssey%2BStroke%2BLab',
     program: 'golfgalaxy',
     retailer: 'Golf Galaxy',
     price: '~$199',
@@ -5294,6 +5311,7 @@ export const AFFILIATE: Record<string, {
   },
   'taylormade-stealth-hd-irons': {
     url: 'https://www.amazon.com/s?k=taylormade+stealth+hd+irons&tag=cubicalgolfer-20',
+    usedUrl: 'https://www.awin1.com/cread.php?awinmid=95935&awinaffid=3205622&ued=https%3A%2F%2Fwww.2ndswing.com%2Fcatalogsearch%2Fresult%2F%3Fq%3DTaylorMade%2BStealth%2BHD%2BIrons',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DTaylorMade%2520Stealth%2520HD%2520Irons%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     verifiedOn: '2026-12-29',
     program: 'amazon',
@@ -5319,6 +5337,7 @@ export const AFFILIATE: Record<string, {
   'cleveland-launcher-xl2-driver': {
     asin: 'B0CP9WFMJW',
     url: 'https://www.amazon.com/Cleveland-Golf-Launcher-Graphite-Regular/dp/B0CP9WFMJW?crid=1LMWKUO4CG20Q&dib_tag=se&keywords=Cleveland%2BLauncher%2BXL2&qid=1785683001&sprefix=cleveland%2Blauncher%2Bxl2%2Caps%2C219&sr=8-1&th=1&linkCode=ll2&tag=cubicalgolfer-20&linkId=b3cd6c7f0d39405e7cb6e120cccb8c88&language=en_US&ref_=as_li_ss_tl',
+    usedUrl: 'https://www.awin1.com/cread.php?awinmid=95935&awinaffid=3205622&ued=https%3A%2F%2Fwww.2ndswing.com%2Fcatalogsearch%2Fresult%2F%3Fq%3DCleveland%2BLauncher%2BXL2%2BDriver',
     program: 'amazon',
     retailer: 'Amazon',
     verifiedOn: '2026-12-29',
@@ -5350,6 +5369,7 @@ export const AFFILIATE: Record<string, {
   },
   'taylormade-sim2-max-irons': {
     url: 'https://www.amazon.com/s?k=taylormade+sim2+max+irons&tag=cubicalgolfer-20',
+    usedUrl: 'https://www.awin1.com/cread.php?awinmid=95935&awinaffid=3205622&ued=https%3A%2F%2Fwww.2ndswing.com%2Fcatalogsearch%2Fresult%2F%3Fq%3DTaylorMade%2BSiM2%2BMax%2BIrons',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DTaylorMade%2520SIM2%2520Max%2520Irons%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     program: 'amazon',
     retailer: 'Amazon',
@@ -5475,6 +5495,7 @@ export const AFFILIATE: Record<string, {
   },
   'cleveland-cbx4-wedge': {
     url: 'https://www.amazon.com/s?k=cleveland+cbx4+wedge&tag=cubicalgolfer-20',
+    usedUrl: 'https://www.awin1.com/cread.php?awinmid=95935&awinaffid=3205622&ued=https%3A%2F%2Fwww.2ndswing.com%2Fcatalogsearch%2Fresult%2F%3Fq%3DCleveland%2BCBX4',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DCleveland%2520CBX4%2520Wedge%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     program: 'amazon',
     retailer: 'Amazon',
@@ -5491,6 +5512,7 @@ export const AFFILIATE: Record<string, {
   'callaway-paradym-hybrid': {
     verifiedOn: '2026-09-12',
     url: 'https://www.amazon.com/dp/B0FVB4WKLJ?linkCode=ll1&tag=cubicalgolfer-20&language=en_US&ref_=as_li_ss_tl',
+    usedUrl: 'https://www.awin1.com/cread.php?awinmid=95935&awinaffid=3205622&ued=https%3A%2F%2Fwww.2ndswing.com%2Fcatalogsearch%2Fresult%2F%3Fq%3DCallaway%2BParadym%2Bhybrid',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DCallaway%2520Paradym%2520Hybrid%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     program: 'amazon',
     retailer: 'Amazon',
@@ -5506,6 +5528,7 @@ export const AFFILIATE: Record<string, {
   },
   'ping-g430-hybrid': {
     url: 'https://www.amazon.com/s?k=ping+g430+hybrid&tag=cubicalgolfer-20',
+    usedUrl: 'https://www.awin1.com/cread.php?awinmid=95935&awinaffid=3205622&ued=https%3A%2F%2Fwww.2ndswing.com%2Fcatalogsearch%2Fresult%2F%3Fq%3DPing%2BG430%2Bhybrid',
     golfGalaxyUrl: 'https://www.jdoqocy.com/click-101736949-17037566?url=https%3A%2F%2Fwww.golfgalaxy.com%2Fsearch%2FSearchDisplay%3FsearchTerm%3DPing%2520G430%2520Hybrid%26storeId%3D10701%26catalogId%3D10051%26langId%3D-1%26sType%3DSimpleSearch%26resultCatEntryType%3D2%26showResultsPage%3Dtrue%26fromPage%3DSearch%26searchSource%3DQ%26pageView%3D%26beginIndex%3D0%26DSGsearchType%3DKeyword%26selectedStore%3D1521',
     verifiedOn: '2026-09-17',
     program: 'amazon',

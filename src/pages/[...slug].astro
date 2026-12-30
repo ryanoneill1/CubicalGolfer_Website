@@ -1091,6 +1091,7 @@ import Icon from '../components/Icon.astro';
               name={affName(section.affiliateKey, section.h2)}
               retailer={aff.retailer} label={aff.label}
               golfGalaxyUrl={aff.golfGalaxyUrl || ''}
+                      usedUrl={(aff as any).usedUrl || ''}
               golfGalaxyLabel={aff.golfGalaxyLabel || ''}
               primaryRetailer={aff.primaryRetailer}
               priceNote={aff.priceNote || ''}
