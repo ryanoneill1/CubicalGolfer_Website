@@ -16,8 +16,8 @@
 //
 // RATES ARE NOT ALL EQUALLY TRUE (Sprint 290). Every program now carries
 // `rateConfidence`, `rateSource` and `caveats`. Read them before quoting any
-// revenue figure. As at 28 November 2026 only three of eight rates are
-// merchant-published (amazon, carlsplace, shopindoorgolf); Golf Galaxy — 88
+// revenue figure. As at 28 December 2026 four of eight rates are
+// merchant-published (amazon, carlsplace, shopindoorgolf, 2ndswing); Golf Galaxy — 88
 // products, a quarter of the catalogue — rests on a sub-network listing whose
 // peers disagree with it by 5x.
 //
@@ -215,14 +215,26 @@ export const PROGRAMS: Record<ProgramKey, AffiliateProgram> = {
   },
   '2ndswing': {
     name: '2nd Swing',
-    commissionPct: 15, // 15% on new releases, 5% otherwise — headline is 15
-    cookieDays: 30, // TODO verify Awin window
-    rateConfidence: 'unconfirmed',
-    rateSource: 'Not researched as of Sprint 290. Figures are from the original sprint that added the program.',
+    // 5%, not 15%. Two rates exist: 15% on NEW RELEASES with a 14-day cookie,
+    // and 5% on everything else with a 30-day cookie. Virtually every link we
+    // run is a used-club search, which is the 5% side, so 5% is the figure the
+    // revenue model should use. The old 15% here was the top of the range read
+    // as the headline — the same mistake recorded against Shop Indoor Golf.
+    commissionPct: 5,
+    cookieDays: 30, // The 30-day window belongs to the 5% rate; new releases get 14.
+    rateConfidence: 'published',
+    rateSource: '2ndswing.com affiliate page, read 28 Dec 2026: 5% / 30-day cookie standard, 15% / 14-day on new releases. NOTE: their own programme terms document (updated 15 Dec 2026, read 28 Dec 2026) states no rate at all, so these figures come from the public affiliate page and not from the terms. Confirm against the rate shown in the Awin dashboard.',
     baseUrl: 'https://www.2ndswing.com',
-    trackingParam: '', // TODO: paste Awin affiliate ID (awinaffid) here after approval
+    trackingParam: '3205622', // Awin publisher ID. Approved Dec 2026. Merchant is 95935.
     signupUrl: 'https://www.awin.com/',
     network: 'Awin',
+    caveats: [
+      'ANY COUPON VOIDS THE COMMISSION. Their terms: "If you as an affiliate send us traffic and a buyer uses a coupon we will not honor your affiliate sale." Not our coupon — ANY coupon, from anywhere. On a retailer that discounts often this is the single biggest haircut in the programme, and it is invisible in click data.',
+      'Commission is calculated AFTER sales tax and shipping are removed, so the payable base is smaller than the order total a buyer sees.',
+      'Commission is reversed on returns, including PARTIAL returns. Used clubs are a higher-return category than new.',
+      'Deduplicated against five of their own channels, so a buyer who also arrives by their email or paid search may not count as ours.',
+      'Our links are deliberately SEARCHES, not product listings: a used club exists in many conditions, flexes and lofts, and a single listing dies the moment that unit sells. This costs some conversion against a direct listing link and is a chosen trade.',
+    ],
   },
   vice: {
     name: 'Vice Golf',
@@ -270,8 +282,11 @@ export function buildUrl(program: ProgramKey, productPath: string): string {
       // AvantLink deep link (merchant 29797); pw = publisher/affiliate id
       return `https://www.avantlink.com/click.php?tt=cl&mi=29797&pw=${p.trackingParam}&url=${encodeURIComponent(target)}`;
     case '2ndswing':
-      // Awin deep link
-      return `https://www.awin1.com/cread.php?awinaffid=${p.trackingParam}&ued=${encodeURIComponent(target)}`;
+      // Awin deep link. awinmid is the MERCHANT and is required — without it the
+      // click has no advertiser to resolve to and the link does not work. It was
+      // missing here until Dec 2026; harmless only because trackingParam was
+      // empty, so the guard blocked every product from using this path.
+      return `https://www.awin1.com/cread.php?awinmid=95935&awinaffid=${p.trackingParam}&ued=${encodeURIComponent(target)}`;
     case 'bushnell':
     case 'vice':
     default:
