@@ -68,6 +68,21 @@ const PINS: Pin[] = [
   { src: 'average-golf-handicap-by-age-2026.webp', out: 'average-golf-handicap-pin.webp',
     kicker: 'FREE REFERENCE CHART', line1: 'Average Handicap', line2: 'by Age and Gender',
     url: 'cubicalgolfer.com/average-golf-handicap/', campaign: 'average_handicap' },
+  // Added 30 Dec 2026. Picked on GSC 1-28 Dec: these were the three
+  // highest-impression pages that are genuinely printable TABLES and had no
+  // pin -- green speed 3,688 imp, temperature 3,489, wind 2,808. Each already
+  // ships a PDF that ranks on its own. /driver-loft-guide/ has more
+  // impressions (4,632) and is deliberately NOT here: it converts at 0.22%,
+  // the shopping shape rather than the document shape.
+  { src: 'golf-distance-temperature-chart-2026.webp', out: 'golf-distance-temperature-chart-pin.webp',
+    kicker: 'FREE REFERENCE CHART', line1: 'Golf Distance', line2: 'by Temperature',
+    url: 'cubicalgolfer.com/golf-distance-temperature-chart/', campaign: 'distance_temperature_chart' },
+  { src: 'golf-wind-adjustment-chart-2026.webp', out: 'golf-wind-adjustment-chart-pin.webp',
+    kicker: 'FREE REFERENCE CHART', line1: 'Golf Wind', line2: 'Adjustment Chart',
+    url: 'cubicalgolfer.com/golf-wind-adjustment-chart/', campaign: 'wind_adjustment_chart' },
+  { src: 'golf-green-speed-chart-2026.webp', out: 'golf-green-speed-chart-pin.webp',
+    kicker: 'FREE REFERENCE CHART', line1: 'Green Speed', line2: 'to Putt Distance',
+    url: 'cubicalgolfer.com/golf-green-speed-chart/', campaign: 'green_speed_chart' },
 ];
 
 function chrome(p: Pin): Buffer {
@@ -99,6 +114,13 @@ for (const p of PINS) {
     .resize({ width: BODY_W, withoutEnlargement: false })
     .toBuffer();
   const cm = await sharp(chart).metadata();
+  // A chart taller than the body box would be composited at a negative offset
+  // and silently cropped top and bottom. The chart generators cap their aspect
+  // for exactly this reason; this is the check on the other side of that cap.
+  if ((cm.height ?? 0) > BODY_H) {
+    console.error(`FAIL: ${p.src} is ${cm.width}x${cm.height} after width-fit, taller than the ${BODY_H}px pin body \u2014 it would be cropped`);
+    process.exit(1);
+  }
 
   let q = 86, buf: Buffer = Buffer.alloc(0);
   for (;;) {
