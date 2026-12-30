@@ -28,7 +28,10 @@
 /** CJ affiliate-network hosts. They wrap a real destination in ?url=. */
 const CJ_HOSTS = /^(www\.)?(tkqlhce|anrdoezrs|jdoqocy|kqzyfj|dpbolvw)\.(com|net)$/i;
 
-export type Retailer = 'amazon' | 'golfgalaxy' | 'playbetter' | 'bushnell' | 'other';
+/** Awin's redirect host. Wraps its destination in ?ued= rather than CJ's ?url=. */
+const AWIN_HOSTS = /^(www\.)?awin1\.com$/i;
+
+export type Retailer = 'amazon' | 'golfgalaxy' | 'playbetter' | 'bushnell' | '2ndswing' | 'other';
 
 /** The URL a click actually lands on, unwrapping one layer of CJ redirect. */
 export function destinationOf(url: string | null | undefined): string {
@@ -38,6 +41,14 @@ export function destinationOf(url: string | null | undefined): string {
     if (CJ_HOSTS.test(u.hostname)) {
       const inner = u.searchParams.get('url');
       if (inner) return inner;            // searchParams already decodes it
+    }
+    // Awin uses a different parameter name for the same idea. Until Dec 2026
+    // this function knew only CJ, so every 2nd Swing link classified as
+    // 'other' and validate-outbound-attribution skipped it — the tag on those
+    // links was never checked against where they actually go.
+    if (AWIN_HOSTS.test(u.hostname)) {
+      const inner = u.searchParams.get('ued');
+      if (inner) return inner;
     }
     return url;
   } catch {
@@ -58,6 +69,7 @@ export function retailerOf(url: string | null | undefined): Retailer {
   if (host.includes('golfgalaxy') || host.includes('dickssportinggoods')) return 'golfgalaxy';
   if (host.includes('playbetter')) return 'playbetter';
   if (host.includes('bushnell')) return 'bushnell';
+  if (host.includes('2ndswing')) return '2ndswing';
   return 'other';
 }
 
@@ -68,6 +80,7 @@ export function retailerName(url: string | null | undefined): string {
     case 'golfgalaxy': return 'Golf Galaxy';
     case 'playbetter': return 'PlayBetter';
     case 'bushnell':   return 'Bushnell';
+    case '2ndswing':   return '2nd Swing';
     default:           return 'the retailer';
   }
 }

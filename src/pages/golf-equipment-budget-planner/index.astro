@@ -2,6 +2,14 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { effectiveDateModified } from '../../lib/freshness';
 import { getAffiliateLink } from '../../data/affiliate-links';
+import { buildUrl } from '../../data/affiliate-programs';
+import { retailerOf } from '../../lib/retailer';
+
+// Used-market search for the "where to find used clubs" paragraph below. A
+// search rather than a listing: condition, flex and loft all vary per unit, and
+// a single listing dies the moment that club sells. buildUrl() supplies the
+// Awin merchant and publisher ids so they live in one place, not in this page.
+const usedClubsUrl = buildUrl('2ndswing', '/catalogsearch/result/?q=used+golf+clubs');
 import { articleSchema, faqSchema, breadcrumbSchema , webApplicationSchema } from '../../lib/schema';
 
 import { ROBOTS_INDEX } from '../../lib/seo';
@@ -137,7 +145,8 @@ const products = {
       <h2>New vs Used: Where to Save and Where to Spend</h2>
       <p><strong>Buy used:</strong> Drivers (2-3 year old models perform within 3-5 yards of current models), irons (technology changes slowly — a 2022 iron is 95% as good as 2026), and bags (function doesn't degrade).</p>
       <p><strong>Buy new:</strong> Putters (feel is personal — you need to hold it first), wedges (grooves wear out and affect spin — used wedges may have 50% less spin), and golf balls (compression and cover degrade in storage).</p>
-      <p><strong>Where to find used clubs:</strong> GlobalGolf, 2nd Swing, and Callaway Pre-Owned are the most reliable. Facebook Marketplace and OfferUp have the best prices but zero buyer protection. PGA Tour Superstore's used section is underrated — they verify condition and offer returns.</p>
+      <p><strong>Where to find used clubs:</strong> GlobalGolf, <a href={usedClubsUrl} target="_blank" rel="nofollow noopener sponsored" data-outbound={retailerOf(usedClubsUrl)} data-aff-name="2nd Swing used clubs">2nd Swing</a>, and Callaway Pre-Owned are the most reliable. Facebook Marketplace and OfferUp have the best prices but zero buyer protection. PGA Tour Superstore's used section is underrated — they verify condition and offer returns.</p>
+      <p><a href={usedClubsUrl} class="btn-buy-affiliate" target="_blank" rel="nofollow noopener sponsored" data-outbound={retailerOf(usedClubsUrl)} data-aff-name="2nd Swing used clubs" data-cta-location="new-vs-used">Browse Used Clubs at 2nd Swing →</a></p>
       <p>A smart $800 budget spent on a used driver ($180), new putter ($200), new wedge set ($150), and used iron set ($270) will outperform a $1,500 budget blown on a brand-new driver and new iron set with a box-set putter.</p>
     </section>
 
