@@ -445,6 +445,28 @@ import Icon from '../components/Icon.astro';
         window.gtag('config', GA4_ID, { send_page_view: true });
       }
 
+      // ──────────────────────────────────────────────────────────────────────
+      // PINTEREST TAG — base code, pageview only.
+      // Tag ID read from the Pinterest conversions dashboard on 31 Dec 2026.
+      // Enhanced Match (the `em` parameter in Pinterest's snippet) is
+      // DELIBERATELY OMITTED: it passes a visitor's email address to
+      // Pinterest, we have no email at pageview, and sending one would be a
+      // bigger privacy step than this site has disclosed.
+      // Loaded on the same terms as GA4 above. Disclosed in /cookie-policy/.
+      // ──────────────────────────────────────────────────────────────────────
+      var PINTEREST_TAG_ID = '2612459254379';
+
+      if (PINTEREST_TAG_ID) {
+        !function(e){if(!window.pintrk){window.pintrk = function () {
+          window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var
+          n=window.pintrk;n.queue=[],n.version="3.0";var
+          t=document.createElement("script");t.async=!0,t.src=e;var
+          r=document.getElementsByTagName("script")[0];
+          r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
+        window.pintrk('load', PINTEREST_TAG_ID);
+        window.pintrk('page');
+      }
+
       // ── Affiliate Click tracking ──
       // Delegated listener. Sprint 110: this used to require a data-outbound
       // attribute, which only 46.8% of affiliate links actually carried — so
